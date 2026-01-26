@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" type="text/css" href="main.css" />
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <title>Game Lobby</title>
+  </head>
+    <body class="bg-example vh-100 d-flex flex-column text-center text-light justify-content-center container">
+    <i class="bi bi-controller display-1"></i>
+    <p class="fw-bold display-1 ">Game Lobby</p>
+    <p class="fw-light fst-italic">Share the code below with players to join</p>
+
+    <div class="row">
+        <div class="col">
+            <div class="card bg-secondary text-white h-100">
+                <div class="card-header"> Game Settings</div>
+                <p class="card-subtitle p-2 fst-italic" style="font-size: 0.8rem;">Configure your game before starting</p>
+                <div class="card-body">
+                    <div class="card mb-1 inner-card bg-secondary text-white">
+                        <div class="card-header">
+                            Time per question
+                        </div>
+                        <div class="card-body">
+                            <div class="btn-group" role="group">
+                                <input type="radio" class="btn-check" name="time" id="time1" autocomplete="off" checked>
+                                <label class="btn btn-dark rounded-2" for="time1">30s</label>
+
+                                <input type="radio" class="btn-check" name="time" id="time2" autocomplete="off">
+                                <label class="btn btn-dark rounded-2" for="time2">60s</label>
+
+                                <input type="radio" class="btn-check" name="time" id="time3" autocomplete="off">
+                                <label class="btn btn-dark rounded-2" for="time3">90s</label>
+                            </div>
+                        </div>
+                    </div>
+                        <div class="card inner-card bg-secondary text-white">
+                            <div class="card-header">
+                                Number of questions
+                            </div>
+                        <div class="card-body">
+                            <div class="btn-group" role="group">
+                                <input type="radio" class="btn-check" name="questions" id="question1" autocomplete="off" checked>
+                                <label class="btn btn-dark rounded-2" for="question1">10</label>
+
+                                <input type="radio" class="btn-check" name="questions" id="question2" autocomplete="off">
+                                <label class="btn btn-dark rounded-2" for="question2">20</label>
+
+                                <input type="radio" class="btn-check" name="questions" id="question3" autocomplete="off">
+                                <label class="btn btn-dark rounded-2" for="question3">30</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>  
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card bg-secondary text-white h-100">
+                <div class="card-header">
+                    Lobby Code
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-lobbycode" id="LobbyCode" onclick="navigator.clipboard.writeText(this.innerText)">LoBbYcOdE</button>
+                    <img src="dummyQRCode.png" style="width: 80%; border-radius: 10%; margin: 10%;"></img>
+                </div>  
+            </div>
+        </div>
+            
+        <div class="col">
+            <div class="card bg-secondary text-white h-100" >
+                <div class="card-header">
+                    Players
+                </div>
+                <div class="card-body">
+                    <div class="card inner-card overflow-auto h-75">
+                        <div class="d-flex flex-column m-2">
+                            <div class="d-flex ">
+                                <i class="bi bi-person-circle px-2"></i>
+                                <p>Player 1</p>
+                            </div>
+                            <div class="d-flex ">
+                                <i class="bi bi-person-circle px-2"></i>
+                                <p>Player 2</p>
+                            </div>
+                            <div class="d-flex ">
+                                <i class="bi bi-person-circle px-2"></i>
+                                <p>Player 2</p>
+                            </div>
+                            <div class="d-flex ">
+                                <i class="bi bi-person-circle px-2"></i>
+                                <p>Player 2</p>
+                            </div>
+                            <div class="d-flex ">
+                                <i class="bi bi-person-circle px-2"></i>
+                                <p>Player 2</p>
+                            </div>
+                            <div class="d-flex ">
+                                <i class="bi bi-person-circle px-2"></i>
+                                <p>Player 2</p>
+                            </div>
+                            <div class="d-flex ">
+                                <i class="bi bi-person-circle px-2"></i>
+                                <p>Player 2</p>
+                            </div>
+                            
+                    
+
+                        </div>
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-success align-self-center m-2"> Start game</button>
+    </div>
+    </body>
+</html>
