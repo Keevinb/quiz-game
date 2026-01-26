@@ -1,15 +1,83 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
+
 <head>
   <title>[Title of your project]</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" type="text/css" href="main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 </head>
-<body>
-  <h1>Welcome to [Title of your project]</h1>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  <a class="btn btn-primary">bootstrap test</a>
+
+<body class="d-flex justify-content-center text-center min-vh-100">
+
+  <main class="container align-content-center">
+
+    <h1 class="font-monospace text-center display-1 text-white fw-bold"> 0-100</h1>
+
+    <div class="badge text-bg-secondary">Quiz Game</div>
+    <div class="badge text-bg-secondary">2-10 players</div>
+    
+
+    <div class="card">
+      <div class="card-header fw-medium">
+        <div class="fw-medium p-2">
+          Answer questions where every answer is a number between <small class="text-info fw-bold">0 and 100</small>
+        </h5>
+      </div>
+      <div class="card-body">
+        <h6>How it works</h6>
+
+        <div class="row">
+          <div class="col">
+            <div class="card inner-card h-100">
+              <div class="card-header">
+                <h2 class="bi bi-bullseye" style="color: fuchsia"></h2>
+                <h6 class="fw-bold">Guess Close</h6>
+              </div>
+              <div class="card-body">
+                <p class="fw-medium" style="font-size:small">Points = distance from answer</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card inner-card h-100">
+              <div class="card-header">
+                <h2 class="bi bi-lightning-charge" style="color:fuchsia;"></h2>
+                <h6 class="fw-bold">Exact Bonus</h6>
+              </div>
+              <div class="card-body">
+                <p class="fw-medium" style="font-size:small"> Exactly right = -10 points</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card inner-card h-100">
+              <div class="card-header">
+                <h2 class="bi bi-trophy" style="color: fuchsia"></h2>
+                <h6 class="fw-bold">Lowest Wins</h6>
+              </div>
+              <div class="card-body">
+                <p class="fw-medium" style="font-size:small">Lowest total score wins</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="card-footer"></div>
+    </div>
+
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
 </body>
+
 </html>

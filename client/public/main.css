@@ -1,0 +1,20 @@
+body {
+background-color: #1a1a2e;
+background-image: 
+    radial-gradient(at 80% 0%, rgba(128, 90, 213, 0.3) 0px, transparent 50%),
+    radial-gradient(at 0% 80%, rgba(59, 130, 246, 0.25) 0px, transparent 50%);
+}
+
+.card {
+    background: linear-gradient(145deg, #2d2d2d 0%, #1a1a1a 100%);
+    color: white;
+}
+
+.inner-card {
+    background: linear-gradient(145deg, #363a4d 0%, #2a2e3d 100%);
+    color: white;
+}
+
+.card-header {
+    border-bottom-color: #6366f1;
+}
