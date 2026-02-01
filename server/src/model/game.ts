@@ -44,3 +44,15 @@ export interface GameState {
     rounds: Round[];
     currentRoundIndex: number;
 }
+
+export interface ClientGameState {
+    code: string;
+    phase: GamePhase;
+    settings: GameSettings;
+    host: Host;
+    players: Player[];
+    currentRoundIndex: number;
+    currentQuestion: string | null;
+    endsAt: number | null;
+    correctAnswer: number | null;
+}
