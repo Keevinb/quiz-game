@@ -1,4 +1,4 @@
-import { GameSettings, Player } from "../server/src/model"
+import type { GameSettings, Player } from "../server/src/model"
 
 export interface ClientEvents {
     "answer-submitted": { answer: number };

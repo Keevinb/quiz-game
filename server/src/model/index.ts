@@ -1,2 +1,2 @@
-export * from "./game";
-export * from "./question"
+export * from "./game.js";
+export * from "./question.js"

@@ -1,4 +1,4 @@
-import { Question } from "./question";
+import type { Question } from "./question.js";
 
 export enum GameMode {
     Quiz = "quiz",
