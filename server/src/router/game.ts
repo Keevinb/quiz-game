@@ -1,16 +1,16 @@
 import express, { type Request, type Response } from "express";
 import { GameService } from "../service/game.js";
-import { HttpError } from "./httperror.js";
-import type { GameSettings } from "../model/game.js";
+import { HttpError } from "./httpError.js";
+import type { ClientGameState, GameSettings } from "../model/game.js";
 
 const gameService = new GameService();
 
 export const gameRouter = express.Router();
 
-gameRouter.post("/create", async (_, res: Response<string>) => {
+gameRouter.post("/create", async (_, res: Response<{code:string} | string>) => {
     try {
         const code = gameService.createGame()
-        res.status(200).send(code)
+        res.status(201).send({code})
     } catch (e: any){
         if(e instanceof HttpError){
             res.status(e.statusCode).send(e.message)
@@ -21,12 +21,12 @@ gameRouter.post("/create", async (_, res: Response<string>) => {
     }
 })
 
-gameRouter.post("/join/:code", async (req: Request<{code: string}, {}, {playerName: string}>, res: Response) => {
+gameRouter.post("/join/:code", async (req: Request<{code: string}, {}, {playerName: string}>, res: Response<{state:ClientGameState} | string>) => {
     try {
         const code = req.params.code;
         const name = req.body.playerName
-        gameService.joinGame(code, {name: name, score: 0})
-        res.status(200).send()
+        const clientState = gameService.joinGame(code, {name: name, score: 0})
+        res.status(200).send({state:clientState})
     } catch (e: any){
         if(e instanceof HttpError){
             res.status(e.statusCode).send(e.message)
@@ -40,7 +40,7 @@ gameRouter.post("/start/:code", async (req: Request<{code: string},{},{settings:
     try {
         const code = req.params.code
         const settings = req.body.settings
-        gameService.startGame(code, settings)
+        await gameService.startGame(code, settings)
         res.status(200).send()
     } catch (e: any){
         if(e instanceof HttpError){

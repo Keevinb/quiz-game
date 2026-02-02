@@ -13,7 +13,7 @@ import {
   GamePhase,
 } from "../model/game.js";
 import { customAlphabet } from "nanoid";
-import { HttpError } from "../router/httperror.js";
+import { HttpError } from "../router/httpError.js";
 
 export class GameService {
   private gameStates: Map<string, GameState> = new Map();
@@ -38,15 +38,13 @@ export class GameService {
     };
 
     this.gameStates.set(code, state);
-    for(const v of this.gameStates.values()){
-        console.log(v)
-    }
+
     return code;
   }
 
   async startGame(code: string, settings: GameSettings): Promise<boolean> {
     //TODO: add logic for websocket broadcasting
-    console.log("reached startgame")
+    //TODO: Questions...
     const state = this.gameStates.get(code);
     if (!state) throw new HttpError("Game code does not exist", 404);
 
@@ -58,7 +56,7 @@ export class GameService {
     return true;
   }
 
-  async joinGame(code: string, player: Player): Promise<ClientGameState> {
+  joinGame(code: string, player: Player): ClientGameState {
     //TODO: Add logic to add websocket connection for player.
     const state = this.gameStates.get(code);
     if (!state) throw new HttpError("Game code does not exist", 404);
@@ -107,5 +105,9 @@ export class GameService {
           : null,
     };
     return clientState;
+  }
+
+  getStates():Map<string, GameState>{
+    return new Map(structuredClone(Array.from(this.gameStates)))
   }
 }
