@@ -1,5 +1,6 @@
 import type { Question } from "./question.js";
 
+
 export enum GameMode {
     Quiz = "quiz",
     Interval = "interval"
@@ -30,16 +31,10 @@ export interface Round {
     endsAt: number; // unix timestamp
 }
 
-export interface Host {
-    name: string;
-    isPlayer: boolean;
-}
-
 export interface GameState {
     code: string;
     phase: GamePhase;
     settings: GameSettings;
-    host: Host;
     players: Map<string, Player>;
     rounds: Round[];
     currentRoundIndex: number;
@@ -49,10 +44,10 @@ export interface ClientGameState {
     code: string;
     phase: GamePhase;
     settings: GameSettings;
-    host: Host;
     players: Player[];
     currentRoundIndex: number;
     currentQuestion: string | null;
     endsAt: number | null;
     correctAnswer: number | null;
+    roundScores: Map<string, number> | null;
 }
