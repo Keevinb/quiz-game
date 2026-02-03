@@ -1,3 +1,13 @@
-# DAT076 / DIT127 Web applications 2026: Project repository
+## Real-time multiplayer quiz web app for 0-100 style questions
 
-Use this repository for your project work.
+Quiz game with Vue frontend and Express + Socket.io backend
+
+### Structure
+
+```
+server/ # Express + Socket.io backend
+client/ # Vue frontend
+shared/ # Shared types
+```
+
+See READMEs in server/client for setup instructions
