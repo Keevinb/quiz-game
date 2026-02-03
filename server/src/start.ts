@@ -9,9 +9,9 @@ import { SocketIOManager } from "./realtime/socketIOManager.js";
 export const app = express();
 export const httpServer = createServer(app);
 export const io = new Server(httpServer, {
-    cors: { origin: "*" }
+    cors: { origin: "*" },
 });
 export const realtimeManager = new SocketIOManager(io);
 
-app.use(express.json())
-app.use("/game", gameRouter)
+app.use(express.json());
+app.use("/game", gameRouter);

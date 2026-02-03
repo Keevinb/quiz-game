@@ -1,29 +1,5 @@
+import type { GamePhase, GameSettings, Player } from "../../../shared/model/game.js";
 import type { Question } from "./question.js";
-
-
-export enum GameMode {
-    Quiz = "quiz",
-    Interval = "interval"
-}
-
-export enum GamePhase {
-    Lobby = "lobby",
-    Playing = "playing",
-    RoundResult = "round-result",
-    Finished = "finished"
-}
-
-export interface Player {
-    name: string;
-    score: number;
-    // idk if we need a websocket per player but i don't see why we need it atm
-}
-
-export interface GameSettings {
-    mode: GameMode,
-    roundCount: number,
-    roundDurationSeconds: number;
-}
 
 export interface Round {
     question: Question;
@@ -38,16 +14,4 @@ export interface GameState {
     players: Map<string, Player>;
     rounds: Round[];
     currentRoundIndex: number;
-}
-
-export interface ClientGameState {
-    code: string;
-    phase: GamePhase;
-    settings: GameSettings;
-    players: Player[];
-    currentRoundIndex: number;
-    currentQuestion: string | null;
-    endsAt: number | null;
-    correctAnswer: number | null;
-    roundScores: Map<string, number> | null;
 }

@@ -8,13 +8,13 @@ export interface RealtimeManager {
     sendToRoom<K extends keyof ServerEvents>(
         code: string,
         event: K,
-        payload: ServerEvents[K]
+        payload: ServerEvents[K],
     ): void;
 
     onPlayerEvent<K extends keyof ClientEvents>(
         code: string,
         event: K,
-        listener: (playerName: string, payload: ClientEvents[K]) => void
+        listener: (playerName: string, payload: ClientEvents[K]) => void,
     ): void;
 
     getPlayerName(connectionId: string): string | undefined;

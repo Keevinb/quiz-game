@@ -32,9 +32,9 @@ export class SocketIOManager implements RealtimeManager {
 
     joinRoom(code: string, playerName: string, socketID: string): void {
         const room = this.getOrCreateRoom(code);
-        room.socketToPlayer.set(socketID, playerName)
-        room.playerToSocket.set(playerName, socketID)
-        this.io.sockets.sockets.get(socketID)?.join(code)
+        room.socketToPlayer.set(socketID, playerName);
+        room.playerToSocket.set(playerName, socketID);
+        this.io.sockets.sockets.get(socketID)?.join(code);
     }
 
     leaveRoom(code: string, playerName: string): void {
@@ -52,32 +52,34 @@ export class SocketIOManager implements RealtimeManager {
     sendToRoom<K extends keyof ServerEvents>(
         code: string,
         event: K,
-        payload: ServerEvents[K]
+        payload: ServerEvents[K],
     ): void {
-        this.io.to(code).emit(event as string, payload)
+        this.io.to(code).emit(event as string, payload);
     }
 
     onPlayerEvent<K extends keyof ClientEvents>(
         code: string,
         event: K,
-        listener: (playerName: string, payload: ClientEvents[K]) => void
+        listener: (playerName: string, payload: ClientEvents[K]) => void,
     ): void {
-        this.io.in(code).fetchSockets().then(remoteSockets => {
-            for (const remoteSocket of remoteSockets) {
+        this.io
+            .in(code)
+            .fetchSockets()
+            .then((remoteSockets) => {
+                for (const remoteSocket of remoteSockets) {
+                    const socket = this.io.sockets.sockets.get(remoteSocket.id);
+                    if (!socket) continue;
 
-                const socket = this.io.sockets.sockets.get(remoteSocket.id);
-                if (!socket) continue;
+                    socket.on(event as string, (data: ClientEvents[K]) => {
+                        const room = this.rooms.get(code);
+                        const playerName = room?.socketToPlayer.get(socket.id);
 
-                socket.on(event as string, (data: ClientEvents[K]) => {
-                    const room = this.rooms.get(code);
-                    const playerName = room?.socketToPlayer.get(socket.id);
-
-                    if (playerName) {
-                        listener(playerName, data)
-                    }
-                });
-            }
-        });
+                        if (playerName) {
+                            listener(playerName, data);
+                        }
+                    });
+                }
+            });
     }
     getPlayerName(socketID: string): string | undefined {
         for (const room of this.rooms.values()) {
@@ -102,5 +104,4 @@ export class SocketIOManager implements RealtimeManager {
             }
         }
     }
-
 }
