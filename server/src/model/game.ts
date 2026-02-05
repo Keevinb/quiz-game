@@ -7,6 +7,7 @@ export interface Round {
     endsAt: number; // unix timestamp
 }
 
+// TODO: add hostID
 export interface GameState {
     code: string;
     phase: GamePhase;
@@ -14,4 +15,5 @@ export interface GameState {
     players: Map<string, Player>;
     rounds: Round[];
     currentRoundIndex: number;
+    hostID: number;
 }

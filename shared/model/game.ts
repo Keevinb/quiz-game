@@ -10,9 +10,17 @@ export enum GamePhase {
     Finished = "finished",
 }
 
+export enum PlayerStatus {
+    Lobby = "lobby",
+    Playing = "playing",
+}
+
+// TODO: refactor player to use ID instead of playername -> endpoints/socketmanager maps etc..
 export interface Player {
+    id: number;
     name: string;
     score: number;
+    status: PlayerStatus;
 }
 
 export interface GameSettings {

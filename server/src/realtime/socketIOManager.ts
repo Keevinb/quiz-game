@@ -7,6 +7,8 @@ interface RoomMappings {
     playerToSocket: Map<string, string>;
 }
 
+// TODO: what happens when host goes between player-presenter with maps/playernames
+
 export class SocketIOManager implements RealtimeManager {
     private rooms = new Map<string, RoomMappings>(); // code : room mappings
 

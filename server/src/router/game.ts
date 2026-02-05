@@ -20,6 +20,7 @@ gameRouter.post("/create", async (_, res: Response<{ code: string } | string>) =
     }
 });
 
+// TODO: return player ID
 gameRouter.post(
     "/join/:code",
     async (
