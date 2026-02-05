@@ -15,9 +15,8 @@ export enum PlayerStatus {
     Playing = "playing",
 }
 
-// TODO: refactor player to use ID instead of playername -> endpoints/socketmanager maps etc..
 export interface Player {
-    id: number;
+    id: string;
     name: string;
     score: number;
     status: PlayerStatus;

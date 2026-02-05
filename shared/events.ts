@@ -1,15 +1,17 @@
-import type { GameSettings, Player } from "./model/game.js";
+import type { Player, GameSettings } from "./game/model.js";
 
 export interface ClientEvents {
-    "answer-submitted": { answer: number };
-    "next-round": {};
+    register: (code: string, playerId: string) => void;
+
+    // testing
+    "join-test": (code: string, playerName: string) => void;
 }
 
 export interface ServerEvents {
-    "player-joined": { player: Player };
-    "player-left": { playerName: string };
-    "settings-updated": { settings: GameSettings }; // if we want everyone in the lobby to get real time updates for the current settings
-    "round-started": { questionText: string; endsAt: number };
-    "round-ended": { correctAnswer: number; scores: Record<string, number> };
-    "game-finished": { finalScores: Record<string, number> };
+    "player-joined": (player: Player) => void;
+    "player-left": (playerId: string) => void;
+    "settings-updated": (settings: GameSettings) => void;
+    "round-started": (questionText: string, endsAt: number) => void;
+    "round-ended": (correctAnswer: number, scores: Record<string, number>) => void;
+    "game-finished": (finalScores: Record<string, number>) => void;
 }

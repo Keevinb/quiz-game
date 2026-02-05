@@ -1,4 +1,4 @@
-import type { GamePhase, GameSettings, Player } from "../../../shared/model/game.js";
+import type { GamePhase, GameSettings, Player } from "../../../shared/game/model.js";
 import type { Question } from "./question.js";
 
 export interface Round {
@@ -7,7 +7,6 @@ export interface Round {
     endsAt: number; // unix timestamp
 }
 
-// TODO: add hostID
 export interface GameState {
     code: string;
     phase: GamePhase;
@@ -15,5 +14,5 @@ export interface GameState {
     players: Map<string, Player>;
     rounds: Round[];
     currentRoundIndex: number;
-    hostID: number;
+    hostId: string;
 }

@@ -1,49 +1,59 @@
 import {
+    CODE_LENGTH,
+    DEFAULT_DURATION,
+    DEFAULT_ROUNDS,
     MAX_DURATION_SEC,
+    MAX_PLAYERS,
     MAX_ROUNDS,
     MIN_DURATION_SEC,
     MIN_ROUNDS,
 } from "../../../shared/constants.js";
-import { customAlphabet } from "nanoid";
+import { customAlphabet, nanoid } from "nanoid";
 import { HttpError } from "../router/httpError.js";
 import type { GameState } from "../model/game.js";
 import {
     GameMode,
     GamePhase,
+    PlayerStatus,
     type ClientGameState,
     type GameSettings,
     type Player,
-} from "../../../shared/model/game.js";
+} from "../../../shared/game/model.js";
+import type { Broadcaster } from "../realtime/broadcaster.js";
 
 export class GameService {
     private gameStates: Map<string, GameState> = new Map();
 
-    createGame(): string {
-        const nanoid = customAlphabet("BCDFGHJKLMNPQRSTVWXYZ", 6);
-        let code = nanoid();
+    constructor(private broadcaster: Broadcaster) {}
+
+    createGame(): [string, string] {
+        const hostId = nanoid();
+
+        const codeid = customAlphabet("23456789", CODE_LENGTH);
+        let code = codeid();
         while (this.gameStates.has(code)) {
-            code = nanoid();
+            code = codeid();
         }
+
         const state = {
             code: code,
             phase: GamePhase.Lobby,
             settings: {
                 mode: GameMode.Quiz,
-                roundCount: 10,
-                roundDurationSeconds: 60,
+                roundCount: DEFAULT_ROUNDS,
+                roundDurationSeconds: DEFAULT_DURATION,
             },
             players: new Map(),
             rounds: [],
             currentRoundIndex: 0,
+            hostId,
         };
-
         this.gameStates.set(code, state);
 
-        return code;
+        return [code, hostId];
     }
 
     async startGame(code: string, settings: GameSettings): Promise<boolean> {
-        //TODO: add logic for websocket broadcasting
         //TODO: Questions...
         const state = this.gameStates.get(code);
         if (!state) throw new HttpError("Game code does not exist", 404);
@@ -52,20 +62,36 @@ export class GameService {
 
         state.settings = settings;
         state.phase = GamePhase.Playing;
+
+        this.broadcaster.sendToRoom(
+            code,
+            "round-started",
+            state.rounds[0]!.question.text,
+            state.rounds[0]!.endsAt,
+        );
         return true;
     }
 
-    joinGame(code: string, player: Player): ClientGameState {
-        //TODO: Add logic to add websocket connection for player.
+    joinGame(code: string, playerName: string): string {
         const state = this.gameStates.get(code);
+
         if (!state) throw new HttpError("Game code does not exist", 404);
+        if (state.players.size >= MAX_PLAYERS) throw new HttpError("Lobby is full", 409);
+        if (state.players.has(playerName)) throw new HttpError("Playername already exists", 409);
 
-        if (state.players.has(player.name)) throw new HttpError("Playername already exists", 409);
+        const playerId = nanoid();
+        const player: Player = {
+            id: playerId,
+            name: playerName,
+            score: 0,
+            status: PlayerStatus.Lobby,
+        };
 
-        if (state.phase !== GamePhase.Lobby) throw new HttpError("Game has already started", 409);
+        state.players.set(playerId, player);
 
-        state.players.set(player.name, player);
-        return this.createClientState(state);
+        // technically the player doesn't join the websocket room until they get back their playerId and emit a register event
+        this.broadcaster.sendToRoom(code, "player-joined", player);
+        return playerId;
     }
 
     gameSettingsValid(settings: GameSettings): boolean {
@@ -102,6 +128,13 @@ export class GameService {
                     : null,
         };
         return clientState;
+    }
+
+    getClientState(code: string): ClientGameState {
+        const state = this.gameStates.get(code);
+        if (!state) throw new HttpError("Game code does not exist", 404);
+
+        return this.createClientState(state);
     }
 
     getStates(): Map<string, GameState> {

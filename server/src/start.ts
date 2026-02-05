@@ -1,17 +1,17 @@
 import express from "express";
-import { gameRouter } from "./router/game.js";
+import { gameRouter, initGameRouter } from "./router/game.js";
 import { createServer } from "http";
 import { Server } from "socket.io";
 import { SocketIOManager } from "./realtime/socketIOManager.js";
-// import { lobbyRouter } from "./router/lobby";
-// import { gameRouter } from "./router/lobby";
+import type { ClientEvents, ServerEvents } from "../../shared/events.js";
 
 export const app = express();
 export const httpServer = createServer(app);
-export const io = new Server(httpServer, {
+export const io = new Server<ClientEvents, ServerEvents>(httpServer, {
     cors: { origin: "*" },
 });
-export const realtimeManager = new SocketIOManager(io);
+export const broadcaster = new SocketIOManager(io);
+initGameRouter(broadcaster);
 
 app.use(express.json());
 app.use("/game", gameRouter);

@@ -1,107 +1,82 @@
 import { Server } from "socket.io";
-import type { RealtimeManager } from "./realtimeManager.js";
 import type { ClientEvents, ServerEvents } from "../../../shared/events.js";
+import type { Broadcaster } from "./broadcaster.js";
 
-interface RoomMappings {
-    socketToPlayer: Map<string, string>;
-    playerToSocket: Map<string, string>;
-}
+export class SocketIOManager implements Broadcaster {
+    private socketToPlayer = new Map<string, string>(); // socketId : playerId
+    private playerToSocket = new Map<string, string>(); // playerId : socketId
+    private roomPlayers = new Map<string, Set<string>>(); // code : playerIds
 
-// TODO: what happens when host goes between player-presenter with maps/playernames
-
-export class SocketIOManager implements RealtimeManager {
-    private rooms = new Map<string, RoomMappings>(); // code : room mappings
-
-    constructor(private io: Server) {
+    constructor(private io: Server<ClientEvents, ServerEvents>) {
         this.io.on("connection", (socket) => {
+            socket.on("register", (code, playerId) => {
+                this.joinRoom(code, playerId, socket.id);
+            });
+
             socket.on("disconnect", () => {
                 this.handleDisconnect(socket.id);
             });
         });
     }
 
-    private getOrCreateRoom(code: string): RoomMappings {
-        const existing = this.rooms.get(code);
-        if (existing) return existing;
+    joinRoom(code: string, playerId: string, socketId: string): void {
+        this.socketToPlayer.set(socketId, playerId);
+        this.playerToSocket.set(playerId, socketId);
+        this.io.sockets.sockets.get(socketId)?.join(code);
 
-        const room: RoomMappings = {
-            socketToPlayer: new Map(),
-            playerToSocket: new Map(),
-        };
-        this.rooms.set(code, room);
-        return room;
+        if (!this.roomPlayers.has(code)) {
+            this.roomPlayers.set(code, new Set());
+        }
+        this.roomPlayers.get(code)?.add(playerId);
     }
 
-    joinRoom(code: string, playerName: string, socketID: string): void {
-        const room = this.getOrCreateRoom(code);
-        room.socketToPlayer.set(socketID, playerName);
-        room.playerToSocket.set(playerName, socketID);
-        this.io.sockets.sockets.get(socketID)?.join(code);
-    }
+    leaveRoom(code: string, playerId: string): void {
+        const socketId = this.playerToSocket.get(playerId);
+        if (!socketId) return;
 
-    leaveRoom(code: string, playerName: string): void {
-        const room = this.rooms.get(code);
-        if (!room) return;
-
-        const socketID = room.playerToSocket.get(playerName);
-        if (!socketID) return;
-
-        this.io.sockets.sockets.get(socketID)?.leave(code);
-        room.socketToPlayer.delete(socketID);
-        room.playerToSocket.delete(playerName);
+        this.io.sockets.sockets.get(socketId)?.leave(code);
+        this.socketToPlayer.delete(socketId);
+        this.playerToSocket.delete(playerId);
+        this.roomPlayers.get(code)?.delete(playerId);
     }
 
     sendToRoom<K extends keyof ServerEvents>(
         code: string,
         event: K,
-        payload: ServerEvents[K],
+        ...args: Parameters<ServerEvents[K]>
     ): void {
-        this.io.to(code).emit(event as string, payload);
+        this.io.to(code).emit(event, ...args);
     }
 
-    onPlayerEvent<K extends keyof ClientEvents>(
-        code: string,
-        event: K,
-        listener: (playerName: string, payload: ClientEvents[K]) => void,
-    ): void {
-        this.io
-            .in(code)
-            .fetchSockets()
-            .then((remoteSockets) => {
-                for (const remoteSocket of remoteSockets) {
-                    const socket = this.io.sockets.sockets.get(remoteSocket.id);
-                    if (!socket) continue;
-
-                    socket.on(event as string, (data: ClientEvents[K]) => {
-                        const room = this.rooms.get(code);
-                        const playerName = room?.socketToPlayer.get(socket.id);
-
-                        if (playerName) {
-                            listener(playerName, data);
-                        }
-                    });
-                }
-            });
-    }
-    getPlayerName(socketID: string): string | undefined {
-        for (const room of this.rooms.values()) {
-            const name = room.socketToPlayer.get(socketID);
-            if (name) return name;
-        }
-        return undefined;
+    getPlayerId(socketId: string): string | undefined {
+        return this.socketToPlayer.get(socketId);
     }
 
     cleanUpRoom(code: string): void {
-        this.rooms.delete(code);
+        const playerIds = this.roomPlayers.get(code);
+        if (!playerIds) return;
+
+        for (const playerId of playerIds) {
+            const socketId = this.playerToSocket.get(playerId);
+            if (socketId) {
+                this.socketToPlayer.delete(socketId);
+                this.playerToSocket.delete(playerId);
+            }
+        }
+        this.roomPlayers.delete(code);
     }
 
-    private handleDisconnect(socketID: string): void {
-        for (const [code, room] of this.rooms) {
-            const playerName = room.socketToPlayer.get(socketID);
-            if (playerName) {
-                room.socketToPlayer.delete(socketID);
-                room.playerToSocket.delete(playerName);
-                this.io.to(code).emit("player-left", { playerName });
+    private handleDisconnect(socketId: string): void {
+        const playerId = this.socketToPlayer.get(socketId);
+        if (!playerId) return;
+
+        this.socketToPlayer.delete(socketId);
+        this.playerToSocket.delete(playerId);
+
+        for (const [code, players] of this.roomPlayers) {
+            if (players.has(playerId)) {
+                players.delete(playerId);
+                this.sendToRoom(code, "player-left", playerId);
                 break;
             }
         }

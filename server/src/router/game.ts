@@ -1,40 +1,53 @@
 import express, { type Request, type Response } from "express";
 import { GameService } from "../service/game.js";
 import { HttpError } from "./httpError.js";
-import type { ClientGameState, GameSettings } from "../../../shared/model/game.js";
+import type {
+    CreateResponse,
+    ErrorResponse,
+    JoinRequest,
+    JoinResponse,
+    StartRequest,
+} from "../../../shared/game/api.js";
+import type { Broadcaster } from "../realtime/broadcaster.js";
 
-const gameService = new GameService();
+let gameService: GameService;
+
+export function initGameRouter(broadcaster: Broadcaster) {
+    gameService = new GameService(broadcaster);
+}
 
 export const gameRouter = express.Router();
 
-gameRouter.post("/create", async (_, res: Response<{ code: string } | string>) => {
+gameRouter.post("/create", async (_, res: Response<CreateResponse | ErrorResponse>) => {
     try {
-        const code = gameService.createGame();
-        res.status(201).send({ code });
+        const [code, hostId] = gameService.createGame();
+        res.status(201).send({ code, hostId });
     } catch (e: unknown) {
         if (e instanceof HttpError) {
-            res.status(e.statusCode).send(e.message);
+            res.status(e.statusCode).send({ error: e.message });
         } else {
             res.status(500).send();
         }
     }
 });
 
-// TODO: return player ID
 gameRouter.post(
     "/join/:code",
     async (
-        req: Request<{ code: string }, never, { playerName: string }>,
-        res: Response<{ state: ClientGameState } | string>,
+        req: Request<{ code: string }, never, JoinRequest>,
+        res: Response<JoinResponse | ErrorResponse>,
     ) => {
         try {
             const code = req.params.code;
             const name = req.body.playerName;
-            const clientState = gameService.joinGame(code, { name: name, score: 0 });
-            res.status(200).send({ state: clientState });
+
+            const playerId = gameService.joinGame(code, name);
+            const clientState = gameService.getClientState(code);
+
+            res.status(200).send({ playerId, state: clientState });
         } catch (e: unknown) {
             if (e instanceof HttpError) {
-                res.status(e.statusCode).send(e.message);
+                res.status(e.statusCode).send({ error: e.message });
             } else {
                 res.status(500).send();
             }
@@ -44,7 +57,10 @@ gameRouter.post(
 
 gameRouter.post(
     "/start/:code",
-    async (req: Request<{ code: string }, never, { settings: GameSettings }>, res: Response) => {
+    async (
+        req: Request<{ code: string }, never, StartRequest>,
+        res: Response<void | ErrorResponse>,
+    ) => {
         try {
             const code = req.params.code;
             const settings = req.body.settings;
@@ -52,7 +68,7 @@ gameRouter.post(
             res.status(200).send();
         } catch (e: unknown) {
             if (e instanceof HttpError) {
-                res.status(e.statusCode).send(e.message);
+                res.status(e.statusCode).send({ error: e.message });
             } else {
                 res.status(500).send();
             }
