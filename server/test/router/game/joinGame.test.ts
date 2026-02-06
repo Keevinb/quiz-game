@@ -20,3 +20,8 @@ test("End-to-end test", async () => {
     expect(state.code === code).toBeTruthy();
     expect(state.players.some((p) => p.name === "Kevin")).toBeTruthy();
 });
+
+test("Game not found", async () => {
+    const res2 = await request.post(`/game/join/1234`).send({ playerName: "Kevin" });
+    expect(res2.statusCode).toEqual(404);
+});
