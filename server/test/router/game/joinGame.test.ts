@@ -16,9 +16,9 @@ test("End-to-end test", async () => {
     const code = res1.body.code;
     const res2 = await request.post(`/game/join/${code}`).send({ playerName: "Kevin" });
     expect(res2.statusCode).toEqual(200);
-    const state: ClientGameState = res2.body.state;
-    expect(state.code === code).toBeTruthy();
-    expect(state.players.some((p) => p.name === "Kevin")).toBeTruthy();
+    const clientState: ClientGameState = res2.body.clientState;
+    expect(clientState.code === code).toBeTruthy();
+    expect(clientState.players.some((p) => p.name === "Kevin")).toBeTruthy();
 });
 
 test("Game not found", async () => {

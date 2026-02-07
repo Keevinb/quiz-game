@@ -7,6 +7,7 @@ import type { ClientEvents, ServerEvents } from "../../shared/events.js";
 import { ErrorHandler } from "./middleware/errorHandler.js";
 import { GameManager } from "./service/gameManager.js";
 import { GameService } from "./service/game.js";
+import { LobbyService } from "./service/lobby.js";
 
 export const app = express();
 export const httpServer = createServer(app);
@@ -17,8 +18,9 @@ export const broadcaster = new SocketIOManager(io);
 
 export const gameManager = new GameManager();
 export const gameService = new GameService(broadcaster, gameManager);
+export const lobbyService = new LobbyService(broadcaster, gameManager);
 
-initGameRouter(gameService);
+initGameRouter(lobbyService, gameService);
 
 app.use(express.json());
 app.use("/game", gameRouter);

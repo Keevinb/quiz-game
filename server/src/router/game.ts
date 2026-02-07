@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from "express";
 import { GameService } from "../service/game.js";
+import { LobbyService } from "../service/lobby.js";
 import asyncHandler from "express-async-handler";
 
 import type {
@@ -10,10 +11,12 @@ import type {
     StartRequest,
 } from "../../../shared/game/api.js";
 
+let lobbyService: LobbyService;
 let gameService: GameService;
 
-export function initGameRouter(service: GameService) {
-    gameService = service;
+export function initGameRouter(lobby: LobbyService, game: GameService) {
+    lobbyService = lobby;
+    gameService = game;
 }
 
 export const gameRouter = express.Router();
@@ -21,7 +24,7 @@ export const gameRouter = express.Router();
 gameRouter.post(
     "/create",
     asyncHandler((_, res: Response<CreateResponse | ErrorResponse>) => {
-        const [code, hostId] = gameService.createGame();
+        const [code, hostId] = lobbyService.createGame();
         res.status(201).send({ code, hostId });
     }),
 );
@@ -36,10 +39,9 @@ gameRouter.post(
             const code = req.params.code;
             const name = req.body.playerName;
 
-            const playerId = gameService.joinGame(code, name);
-            const clientState = gameService.getClientState(code);
+            const { playerId, clientState } = lobbyService.joinGame(code, name);
 
-            res.status(200).send({ playerId, state: clientState });
+            res.status(200).send({ playerId, clientState });
         },
     ),
 );

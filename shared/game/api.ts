@@ -17,7 +17,7 @@ export interface JoinRequest {
 
 export interface JoinResponse {
     playerId: string;
-    state: ClientGameState;
+    clientState: ClientGameState;
 }
 
 // /start/:code
