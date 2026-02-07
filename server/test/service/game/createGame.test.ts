@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { GameService } from "../../../src/service/game";
 import { Broadcaster } from "../../../src/realtime/broadcaster";
+import { GameManager } from "../../../src/service/gameManager";
 
 const mockBroadcaster: Broadcaster = {
     joinRoom: () => {},
@@ -11,9 +12,9 @@ const mockBroadcaster: Broadcaster = {
 };
 
 test("If a game is created it should exist in the Map of game states", async () => {
-    const gameService = new GameService(mockBroadcaster);
+    const gameManager = new GameManager();
+    const gameService = new GameService(mockBroadcaster, gameManager);
     const [code, hostId] = gameService.createGame();
-    const states = gameService.getStates();
-    expect(states.has(code)).toBeTruthy();
-    expect(states.get(code)?.hostId == hostId).toBeTruthy();
+    expect(gameManager.has(code)).toBeTruthy();
+    expect(gameManager.get(code)?.hostId == hostId).toBeTruthy();
 });

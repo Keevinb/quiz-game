@@ -6,6 +6,7 @@ import { SocketIOManager } from "./realtime/socketIOManager.js";
 import type { ClientEvents, ServerEvents } from "../../shared/events.js";
 import { ErrorHandler } from "./middleware/errorHandler.js";
 import { GameManager } from "./service/gameManager.js";
+import { GameService } from "./service/game.js";
 
 export const app = express();
 export const httpServer = createServer(app);
@@ -15,8 +16,9 @@ export const io = new Server<ClientEvents, ServerEvents>(httpServer, {
 export const broadcaster = new SocketIOManager(io);
 
 export const gameManager = new GameManager();
+export const gameService = new GameService(broadcaster, gameManager);
 
-initGameRouter(broadcaster);
+initGameRouter(gameService);
 
 app.use(express.json());
 app.use("/game", gameRouter);

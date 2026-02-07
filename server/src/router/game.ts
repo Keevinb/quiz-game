@@ -9,19 +9,18 @@ import type {
     JoinResponse,
     StartRequest,
 } from "../../../shared/game/api.js";
-import type { Broadcaster } from "../realtime/broadcaster.js";
 
 let gameService: GameService;
 
-export function initGameRouter(broadcaster: Broadcaster) {
-    gameService = new GameService(broadcaster);
+export function initGameRouter(service: GameService) {
+    gameService = service;
 }
 
 export const gameRouter = express.Router();
 
 gameRouter.post(
     "/create",
-    asyncHandler(async (_, res: Response<CreateResponse | ErrorResponse>) => {
+    asyncHandler((_, res: Response<CreateResponse | ErrorResponse>) => {
         const [code, hostId] = gameService.createGame();
         res.status(201).send({ code, hostId });
     }),
@@ -30,7 +29,7 @@ gameRouter.post(
 gameRouter.post(
     "/join/:code",
     asyncHandler(
-        async (
+        (
             req: Request<{ code: string }, never, JoinRequest>,
             res: Response<JoinResponse | ErrorResponse>,
         ) => {
@@ -39,7 +38,7 @@ gameRouter.post(
 
             const playerId = gameService.joinGame(code, name);
             const clientState = gameService.getClientState(code);
-            
+
             res.status(200).send({ playerId, state: clientState });
         },
     ),
@@ -59,25 +58,52 @@ gameRouter.post(
         },
     ),
 );
-/* 
-gameRouter.post(
-    "/settings",
-    asyncHandler(async (req: Request, res: Response) => {
-        //TODO: implement
-    }),
-);
 
-gameRouter.get(
-    "/state",
-    asyncHandler(async (req: Request, res: Response) => {
-        //TODO: implement
-    }),
-);
+// gameRouter.post(
+//     "/settings",
+//     asyncHandler((req: Request, res: Response) => {
+//         //TODO: implement
+//     }),
+// );
 
-gameRouter.post(
-    "/next-round",
-    asyncHandler(async (req: Request, res: Response) => {
-        //TODO: implement
-    }),
-);
- */
+// gameRouter.get(
+//     "/state",
+//     asyncHandler((req: Request, res: Response) => {
+//         //TODO: implement
+//     }),
+// );
+
+// gameRouter.post(
+//     "/next-round",
+//     asyncHandler((req: Request, res: Response) => {
+//         //TODO: implement
+//     }),
+// );
+
+// gameRouter.post(
+//     "/submit-answer",
+//     asyncHandler((req: Request, res: Response) => {
+//         //TODO: implement
+//     }),
+// );
+
+// gameRouter.post(
+//     "/play-again",
+//     asyncHandler((req: Request, res: Response) => {
+//         //TODO: implement
+//     }),
+// );
+
+// gameRouter.post(
+//     "/host-presenter",
+//     asyncHandler((req: Request, res: Response) => {
+//         //TODO: implement
+//     }),
+// );
+
+// gameRouter.post(
+//     "/host-player",
+//     asyncHandler((req: Request, res: Response) => {
+//         //TODO: implement
+//     }),
+// );

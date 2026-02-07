@@ -20,18 +20,20 @@ import {
     type Player,
 } from "../../../shared/game/model.js";
 import type { Broadcaster } from "../realtime/broadcaster.js";
+import type { GameManager } from "./gameManager.js";
 
 export class GameService {
-    private gameStates: Map<string, GameState> = new Map();
-
-    constructor(private broadcaster: Broadcaster) {}
+    constructor(
+        private broadcaster: Broadcaster,
+        private gameManager: GameManager,
+    ) {}
 
     createGame(): [string, string] {
         const hostId = nanoid();
 
         const codeid = customAlphabet("23456789", CODE_LENGTH);
         let code = codeid();
-        while (this.gameStates.has(code)) {
+        while (this.gameManager.has(code)) {
             code = codeid();
         }
 
@@ -48,14 +50,14 @@ export class GameService {
             currentRoundIndex: 0,
             hostId,
         };
-        this.gameStates.set(code, state);
+        this.gameManager.create(code, state);
 
         return [code, hostId];
     }
 
     async startGame(code: string, settings: GameSettings): Promise<boolean> {
         //TODO: Questions...
-        const state = this.gameStates.get(code);
+        const state = this.gameManager.get(code);
         if (!state) throw new HttpError("Game code does not exist", 404);
 
         if (!this.gameSettingsValid(settings)) throw new HttpError("Settings invalid", 400);
@@ -73,7 +75,7 @@ export class GameService {
     }
 
     joinGame(code: string, playerName: string): string {
-        const state = this.gameStates.get(code);
+        const state = this.gameManager.get(code);
 
         if (!state) throw new HttpError("Game code does not exist", 404);
         if (state.players.size >= MAX_PLAYERS) throw new HttpError("Lobby is full", 409);
@@ -131,13 +133,9 @@ export class GameService {
     }
 
     getClientState(code: string): ClientGameState {
-        const state = this.gameStates.get(code);
+        const state = this.gameManager.get(code);
         if (!state) throw new HttpError("Game code does not exist", 404);
 
         return this.createClientState(state);
-    }
-
-    getStates(): Map<string, GameState> {
-        return new Map(structuredClone(Array.from(this.gameStates)));
     }
 }
