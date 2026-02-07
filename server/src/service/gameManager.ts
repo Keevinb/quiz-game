@@ -1,14 +1,14 @@
-import type { GameState } from "../model/game.js";
+import type { Game } from "../model/game.js";
 
 export class GameManager {
-    private games: Map<string, GameState> = new Map();
+    private games: Map<string, Game> = new Map();
 
-    get(code: string): GameState | undefined {
+    get(code: string): Game | undefined {
         return this.games.get(code);
     }
 
-    create(code: string, state: GameState) {
-        this.games.set(code, state);
+    create(code: string, game: Game) {
+        this.games.set(code, game);
     }
 
     delete(code: string): void {
@@ -19,7 +19,7 @@ export class GameManager {
         return this.games.has(code);
     }
 
-    getAllGames(): GameState[] {
+    getAllGames(): Game[] {
         return Array.from(this.games.values());
     }
 

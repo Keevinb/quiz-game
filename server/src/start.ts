@@ -8,16 +8,19 @@ import { ErrorHandler } from "./middleware/errorHandler.js";
 import { GameManager } from "./service/gameManager.js";
 import { GameService } from "./service/game.js";
 import { LobbyService } from "./service/lobby.js";
+import { GameModeProvider } from "./service/gameModeProvider.js";
 
 export const app = express();
 export const httpServer = createServer(app);
 export const io = new Server<ClientEvents, ServerEvents>(httpServer, {
-    cors: { origin: "*" },
+    cors: { origin: "*" }, // TODO: change to secure cors (only traffic from our client should be accepted)
 });
 export const broadcaster = new SocketIOManager(io);
 
 export const gameManager = new GameManager();
-export const gameService = new GameService(broadcaster, gameManager);
+export const gameModeProvider = new GameModeProvider(broadcaster);
+
+export const gameService = new GameService(gameManager, gameModeProvider);
 export const lobbyService = new LobbyService(broadcaster, gameManager);
 
 initGameRouter(lobbyService, gameService);

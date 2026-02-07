@@ -1,0 +1,9 @@
+import type { Game } from "../../model/game.js";
+
+export interface GameModeStrategy {
+    initialize(game: Game): Promise<void>;
+    startRound(game: Game): void;
+    submitAnswer(game: Game, playerId: string, answer: number): void;
+    endRound(game: Game): void;
+    isFinished(game: Game): boolean;
+}

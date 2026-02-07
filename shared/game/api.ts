@@ -1,4 +1,4 @@
-import type { ClientGameState, GameSettings } from "./model.js";
+import type { ClientGameState } from "./model.js";
 
 export interface ErrorResponse {
     error: string;
@@ -23,5 +23,4 @@ export interface JoinResponse {
 // /start/:code
 export interface StartRequest {
     hostId: string;
-    settings: GameSettings;
 }

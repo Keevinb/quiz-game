@@ -5,17 +5,23 @@ import {
     CODE_LENGTH,
     DEFAULT_DURATION,
     DEFAULT_ROUNDS,
+    MAX_DURATION_SEC,
     MAX_PLAYERS,
+    MAX_ROUNDS,
+    MIN_DURATION_SEC,
+    MIN_ROUNDS,
 } from "../../../shared/constants.js";
 import {
     GameMode,
     GamePhase,
     PlayerStatus,
     type ClientGameState,
+    type GameSettings,
     type Player,
 } from "../../../shared/game/model.js";
 import { HttpError } from "../router/httpError.js";
 import { StateMapper } from "../mapper/stateMapper.js";
+import type { QuizModeState } from "../model/game.js";
 
 export class LobbyService {
     constructor(
@@ -32,7 +38,12 @@ export class LobbyService {
             code = codeid();
         }
 
-        const state = {
+        const quizModeState: QuizModeState = {
+            mode: GameMode.Quiz,
+            rounds: [],
+        };
+
+        const game = {
             code: code,
             phase: GamePhase.Lobby,
             settings: {
@@ -41,21 +52,20 @@ export class LobbyService {
                 roundDurationSeconds: DEFAULT_DURATION,
             },
             players: new Map(),
-            rounds: [],
-            currentRoundIndex: 0,
+            currentRoundIndex: -1,
             hostId,
+            modeState: quizModeState,
         };
-        this.gameManager.create(code, state);
+        this.gameManager.create(code, game);
 
         return [code, hostId];
     }
 
     joinGame(code: string, playerName: string): { playerId: string; clientState: ClientGameState } {
-        const state = this.gameManager.get(code);
-
-        if (!state) throw new HttpError("Game code does not exist", 404);
-        if (state.players.size >= MAX_PLAYERS) throw new HttpError("Lobby is full", 409);
-        if (state.players.has(playerName)) throw new HttpError("Playername already exists", 409);
+        const game = this.gameManager.get(code);
+        if (!game) throw new HttpError("Game code does not exist", 404);
+        if (game.players.size >= MAX_PLAYERS) throw new HttpError("Lobby is full", 409);
+        if (game.players.has(playerName)) throw new HttpError("Playername already exists", 409);
 
         const playerId = nanoid();
         const player: Player = {
@@ -65,11 +75,20 @@ export class LobbyService {
             status: PlayerStatus.Lobby,
         };
 
-        state.players.set(playerId, player);
-        const clientState = StateMapper.toClientState(state);
+        game.players.set(playerId, player);
+        const clientState = StateMapper.toClientState(game);
 
         // technically the player doesn't join the websocket room until they get back their playerId and emit a register event
         this.broadcaster.sendToRoom(code, "player-joined", player);
         return { playerId, clientState };
+    }
+
+    gameSettingsValid(settings: GameSettings): boolean {
+        return (
+            settings.roundCount >= MIN_ROUNDS &&
+            settings.roundCount <= MAX_ROUNDS &&
+            settings.roundDurationSeconds >= MIN_DURATION_SEC &&
+            settings.roundDurationSeconds <= MAX_DURATION_SEC
+        );
     }
 }

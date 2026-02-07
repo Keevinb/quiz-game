@@ -54,8 +54,7 @@ gameRouter.post(
             res: Response<void | ErrorResponse>,
         ) => {
             const code = req.params.code;
-            const settings = req.body.settings;
-            await gameService.startGame(code, settings);
+            await gameService.startGame(code);
             res.status(200).send();
         },
     ),
@@ -64,7 +63,7 @@ gameRouter.post(
 // gameRouter.post(
 //     "/settings",
 //     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement
+//         //TODO: implement should use LobbyService since settings can only be changed in lobby
 //     }),
 // );
 
@@ -99,13 +98,13 @@ gameRouter.post(
 // gameRouter.post(
 //     "/host-presenter",
 //     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement
+//         //TODO: implement should use LobbyService since host can only swap in lobby
 //     }),
 // );
 
 // gameRouter.post(
 //     "/host-player",
 //     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement
+//         //TODO: implement should use LobbyService since host can only swap in lobby
 //     }),
 // );
