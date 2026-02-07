@@ -5,6 +5,7 @@ import { Server } from "socket.io";
 import { SocketIOManager } from "./realtime/socketIOManager.js";
 import type { ClientEvents, ServerEvents } from "../../shared/events.js";
 import { ErrorHandler } from "./middleware/errorHandler.js";
+import { GameManager } from "./service/gameManager.js";
 
 export const app = express();
 export const httpServer = createServer(app);
@@ -12,6 +13,9 @@ export const io = new Server<ClientEvents, ServerEvents>(httpServer, {
     cors: { origin: "*" },
 });
 export const broadcaster = new SocketIOManager(io);
+
+export const gameManager = new GameManager();
+
 initGameRouter(broadcaster);
 
 app.use(express.json());
