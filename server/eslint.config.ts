@@ -9,7 +9,7 @@ export default defineConfig([
         ignores: ["dist/**"],
     },
     {
-        files: ["src/**/*.ts"],
+        files: ["src/**/*.ts", "test/**/*.ts"],
         extends: [eslint.configs.recommended, ...tseslint.configs.recommended],
         languageOptions: {
             globals: globals.node,

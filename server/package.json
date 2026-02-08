@@ -10,7 +10,7 @@
         "test": "vitest",
         "dev": "tsx watch src/index.ts",
         "build": "tsc",
-        "lint": "eslint src",
+        "lint": "eslint src test",
         "lint:fix": "eslint src --fix",
         "format": "prettier --write \"src/**/*.ts\"",
         "format:check": "prettier --check \"src/**/*.ts\""
