@@ -64,7 +64,7 @@ gameRouter.post(
 );
 
 gameRouter.post(
-    "/settings",
+    "/settings/:code",
     asyncHandler((req: Request<{ code: string }, never, SettingsRequest>, res: Response) => {
         const code = req.params.code;
         const hostId = req.body.hostId;
