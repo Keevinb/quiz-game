@@ -27,3 +27,136 @@ npm run build       # fix build errors
 ### Editor
 
 Recommend VS Code with extensions in ../.vscode/extensions
+
+# Server architecture
+
+## Game
+
+### Overview
+
+```mermaid
+classDiagram
+    class GameRouter {
+        <<router>>
+        HTTP endpoints
+    }
+
+    class LobbyService {
+        Lobby phase
+    }
+
+    class GameService {
+        Playing phase
+    }
+
+    class GameManager {
+        Game storage
+    }
+
+    class Game {
+        <<interface>>
+        Game state
+    }
+
+    GameRouter --> LobbyService
+    GameRouter --> GameService
+
+    LobbyService --> GameManager
+    GameService --> GameManager
+
+    GameManager --> Game : stores
+```
+
+### Game Mode Strategy pattern
+
+```mermaid
+classDiagram
+    class GameService {
+        Uses modes
+    }
+
+    class GameModeProvider {
+        Selects mode
+    }
+
+    class GameModeStrategy {
+        <<interface>>
+    }
+
+    class QuizGameMode {
+        Quiz logic
+    }
+
+    class IntervalGameMode {
+        Interval logic
+    }
+
+    class Game {
+        <<interface>>
+    }
+
+    class QuizModeState {
+        <<interface>>
+    }
+
+    class IntervalModeState {
+        <<interface>>
+    }
+
+    GameService --> GameModeProvider
+    GameModeProvider --> QuizGameMode
+    GameModeProvider --> IntervalGameMode
+
+    QuizGameMode ..|> GameModeStrategy
+    IntervalGameMode ..|> GameModeStrategy
+
+    QuizGameMode --> Game : operates on
+    IntervalGameMode --> Game : operates on
+
+    Game --> QuizModeState
+    Game --> IntervalModeState
+```
+
+### Broadcasting
+
+```mermaid
+classDiagram
+    class LobbyService {
+        player-joined
+        settings-updated
+    }
+
+    class GameService {
+        game-finished
+    }
+
+    class QuizGameMode {
+        round-started
+        round-ended
+    }
+
+    class IntervalGameMode {
+        round-started
+        round-ended
+    }
+
+    class Broadcaster {
+        <<interface>>
+    }
+
+    class SocketIOManager {
+        Socket.IO implementation
+        Sends WebSocket events
+    }
+
+    %% uses
+    LobbyService --> Broadcaster
+    GameService --> Broadcaster
+    QuizGameMode --> Broadcaster
+    IntervalGameMode --> Broadcaster
+
+    %% implements
+    Broadcaster <|.. SocketIOManager : implements
+```
+
+###
