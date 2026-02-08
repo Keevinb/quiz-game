@@ -83,7 +83,18 @@ export class LobbyService {
         return { playerId, clientState };
     }
 
-    gameSettingsValid(settings: GameSettings): boolean {
+    updateSettings(code: string, hostId: string, mode: GameMode, settings: GameSettings): void {
+        const game = this.gameManager.get(code);
+        if (!game) throw new HttpError("Game code does not exist", 404);
+        if (hostId !== game.hostId) throw new HttpError("Only the host can change settings", 403);
+        if (!this.settingsValid(settings)) throw new HttpError("invalid settings", 400);
+        game.modeState.mode = mode;
+        game.settings = settings;
+
+        this.broadcaster.sendToRoom(code, "settings-updated", mode, settings);
+    }
+
+    private settingsValid(settings: GameSettings): boolean {
         return (
             settings.roundCount >= MIN_ROUNDS &&
             settings.roundCount <= MAX_ROUNDS &&

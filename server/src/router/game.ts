@@ -8,6 +8,7 @@ import type {
     ErrorResponse,
     JoinRequest,
     JoinResponse,
+    SettingsRequest,
     StartRequest,
     StateRequest,
     StateResponse,
@@ -62,12 +63,17 @@ gameRouter.post(
     ),
 );
 
-// gameRouter.post(
-//     "/settings",
-//     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement should use LobbyService since settings can only be changed in lobby
-//     }),
-// );
+gameRouter.post(
+    "/settings",
+    asyncHandler((req: Request<{ code: string }, never, SettingsRequest>, res: Response) => {
+        const code = req.params.code;
+        const hostId = req.body.hostId;
+        const mode = req.body.mode;
+        const settings = req.body.settings;
+        lobbyService.updateSettings(code, hostId, mode, settings);
+        res.status(200).send();
+    }),
+);
 
 gameRouter.get(
     "/state/:code",
