@@ -23,13 +23,17 @@ export class QuizGameMode implements GameModeStrategy {
         await new Promise((resolve) => setTimeout(resolve, 300)); // simulate DB latency
         const rounds: Round[] = [];
         for (let i = 0; i < game.settings.roundCount; i++) {
-            rounds[i]!.question = {
-                id: i,
-                text: `temp question ${i}?`,
-                answer: i,
-                difficulty: Difficulty.Easy,
-            };
-            rounds[i]!.answers = new Map();
+            rounds.push({
+                question: {
+                    id: i,
+                    text: `question ${i}?`,
+                    answer: i,
+                    difficulty: Difficulty.Easy,
+                },
+                answers: new Map(),
+                scores: new Map(),
+                endsAt: 0,
+            });
         }
     }
 

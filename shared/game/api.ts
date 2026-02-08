@@ -24,3 +24,12 @@ export interface JoinResponse {
 export interface StartRequest {
     hostId: string;
 }
+
+// /state/:code
+export interface StateRequest {
+    playerId: string;
+}
+
+export interface StateResponse {
+    state: ClientGameState;
+}

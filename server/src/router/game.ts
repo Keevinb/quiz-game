@@ -9,6 +9,8 @@ import type {
     JoinRequest,
     JoinResponse,
     StartRequest,
+    StateRequest,
+    StateResponse,
 } from "../../../shared/game/api.js";
 
 let lobbyService: LobbyService;
@@ -67,12 +69,20 @@ gameRouter.post(
 //     }),
 // );
 
-// gameRouter.get(
-//     "/state",
-//     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement
-//     }),
-// );
+gameRouter.get(
+    "/state/:code",
+    asyncHandler(
+        (
+            req: Request<{ code: string }, never, StateRequest>,
+            res: Response<StateResponse | ErrorResponse>,
+        ) => {
+            const code = req.params.code;
+            const playerId = req.body.playerId;
+            const state = gameService.getClientState(code, playerId);
+            res.status(200).send({ state });
+        },
+    ),
+);
 
 // gameRouter.post(
 //     "/next-round",

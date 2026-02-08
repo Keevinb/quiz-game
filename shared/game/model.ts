@@ -26,7 +26,6 @@ export interface Player {
 }
 
 export interface GameSettings {
-    mode: GameMode;
     roundCount: number;
     roundDurationSeconds: number;
 }
