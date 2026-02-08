@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-import { GameService } from "../../../src/service/game";
 import { Broadcaster } from "../../../src/realtime/broadcaster";
 import { GameManager } from "../../../src/service/gameManager";
 import { LobbyService } from "../../../src/service/lobby";
