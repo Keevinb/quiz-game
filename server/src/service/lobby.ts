@@ -1,0 +1,106 @@
+import { customAlphabet, nanoid } from "nanoid";
+import type { Broadcaster } from "../realtime/broadcaster.js";
+import type { GameManager } from "./gameManager.js";
+import {
+    CODE_LENGTH,
+    DEFAULT_DURATION,
+    DEFAULT_ROUNDS,
+    MAX_DURATION_SEC,
+    MAX_PLAYERS,
+    MAX_ROUNDS,
+    MIN_DURATION_SEC,
+    MIN_ROUNDS,
+} from "../../../shared/constants.js";
+import {
+    GameMode,
+    GamePhase,
+    PlayerStatus,
+    type ClientGameState,
+    type GameSettings,
+    type Player,
+} from "../../../shared/game/model.js";
+import { HttpError } from "../router/httpError.js";
+import { StateMapper } from "../mapper/stateMapper.js";
+import type { QuizModeState } from "../model/game.js";
+
+export class LobbyService {
+    constructor(
+        private broadcaster: Broadcaster,
+        private gameManager: GameManager,
+    ) {}
+
+    createGame(): [string, string] {
+        const hostId = nanoid();
+
+        const codeid = customAlphabet("23456789", CODE_LENGTH);
+        let code = codeid();
+        while (this.gameManager.has(code)) {
+            code = codeid();
+        }
+
+        const quizModeState: QuizModeState = {
+            mode: GameMode.Quiz,
+            rounds: [],
+        };
+
+        const game = {
+            code: code,
+            phase: GamePhase.Lobby,
+            settings: {
+                mode: GameMode.Quiz,
+                roundCount: DEFAULT_ROUNDS,
+                roundDurationSeconds: DEFAULT_DURATION,
+            },
+            players: new Map(),
+            currentRoundIndex: -1,
+            hostId,
+            modeState: quizModeState,
+        };
+        this.gameManager.create(code, game);
+
+        return [code, hostId];
+    }
+
+    joinGame(code: string, playerName: string): { playerId: string; clientState: ClientGameState } {
+        const game = this.gameManager.get(code);
+        if (!game) throw new HttpError("Game code does not exist", 404);
+        if (game.players.size >= MAX_PLAYERS) throw new HttpError("Lobby is full", 409);
+        if (game.players.values().some((p) => p.name === playerName)) {
+            throw new HttpError("Playername already exists", 409);
+        }
+        const playerId = nanoid();
+        const player: Player = {
+            id: playerId,
+            name: playerName,
+            score: 0,
+            status: PlayerStatus.Lobby,
+        };
+
+        game.players.set(playerId, player);
+        const clientState = StateMapper.toClientState(game);
+
+        // technically the player doesn't join the websocket room until they get back their playerId and emit a register event
+        this.broadcaster.sendToRoom(code, "player-joined", player);
+        return { playerId, clientState };
+    }
+
+    updateSettings(code: string, hostId: string, mode: GameMode, settings: GameSettings): void {
+        const game = this.gameManager.get(code);
+        if (!game) throw new HttpError("Game code does not exist", 404);
+        if (hostId !== game.hostId) throw new HttpError("Only the host can change settings", 403);
+        if (!this.settingsValid(settings)) throw new HttpError("invalid settings", 400);
+        game.modeState.mode = mode;
+        game.settings = settings;
+
+        this.broadcaster.sendToRoom(code, "settings-updated", mode, settings);
+    }
+
+    private settingsValid(settings: GameSettings): boolean {
+        return (
+            settings.roundCount >= MIN_ROUNDS &&
+            settings.roundCount <= MAX_ROUNDS &&
+            settings.roundDurationSeconds >= MIN_DURATION_SEC &&
+            settings.roundDurationSeconds <= MAX_DURATION_SEC
+        );
+    }
+}

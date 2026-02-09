@@ -1,0 +1,74 @@
+import { GamePhase, PlayerStatus } from "../../../../shared/game/model.js";
+import type { Game, Round } from "../../model/game.js";
+import { Difficulty } from "../../model/question.js";
+import type { Broadcaster } from "../../realtime/broadcaster.js";
+import { HttpError } from "../../router/httpError.js";
+import type { GameModeStrategy } from "./gameModeStrategy.js";
+
+export class QuizGameMode implements GameModeStrategy {
+    constructor(private broadcaster: Broadcaster) {}
+
+    async initialize(game: Game): Promise<void> {
+        if (game.players.size < 1) throw new HttpError("Can't start game without players", 400);
+
+        game.currentRoundIndex = -1;
+
+        game.players.forEach((p) => {
+            // first kick out people who potentially AFK:d on game finished screen
+            if (p.status === PlayerStatus.Playing) this.broadcaster.leaveRoom(game.code, p.name);
+            else if (p.status === PlayerStatus.Lobby) p.status = PlayerStatus.Playing;
+        });
+
+        // TODO: implement fetching questions from actual DB..
+        await new Promise((resolve) => setTimeout(resolve, 300)); // simulate DB latency
+        const rounds: Round[] = [];
+        for (let i = 0; i < game.settings.roundCount; i++) {
+            rounds.push({
+                question: {
+                    id: i,
+                    text: `question ${i}?`,
+                    answer: i,
+                    difficulty: Difficulty.Easy,
+                },
+                answers: new Map(),
+                scores: new Map(),
+                endsAt: 0,
+            });
+        }
+    }
+
+    startRound(game: Game): void {
+        if (game.phase === GamePhase.Playing) throw new HttpError("Round already started", 400);
+        if (game.phase === GamePhase.Finished) throw new HttpError("Game already finished", 400);
+
+        game.phase = GamePhase.Playing;
+        game.currentRoundIndex++;
+
+        if (game.currentRoundIndex < 0 || game.currentRoundIndex > game.settings.roundCount) {
+            console.log(
+                `currentRoundIndex out of bounds: ${game.currentRoundIndex}, roundCount: ${game.settings.roundCount}`,
+            );
+            throw new HttpError("Something went wrong", 500);
+        }
+
+        const endsAt = Date.now() + game.settings.roundDurationSeconds * 1000;
+        game.modeState.rounds[game.currentRoundIndex]!.endsAt = endsAt;
+
+        this.broadcaster.sendToRoom(
+            game.code,
+            "round-started",
+            game.modeState.rounds[game.currentRoundIndex]!.question.text,
+            endsAt,
+        );
+    }
+    submitAnswer(game: Game, playerId: string, answer: number): void {
+        throw new Error(`Method not implemented. ${game}${playerId}${answer}`);
+    }
+    endRound(game: Game): void {
+        throw new Error(`Method not implemented. ${game}`);
+    }
+
+    isFinished(game: Game): boolean {
+        throw new Error(`Method not implemented. ${game}`);
+    }
+}
