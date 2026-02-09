@@ -65,8 +65,9 @@ export class LobbyService {
         const game = this.gameManager.get(code);
         if (!game) throw new HttpError("Game code does not exist", 404);
         if (game.players.size >= MAX_PLAYERS) throw new HttpError("Lobby is full", 409);
-        if (game.players.has(playerName)) throw new HttpError("Playername already exists", 409);
-
+        if (game.players.values().some((p) => p.name === playerName)) {
+            throw new HttpError("Playername already exists", 409);
+        }
         const playerId = nanoid();
         const player: Player = {
             id: playerId,
