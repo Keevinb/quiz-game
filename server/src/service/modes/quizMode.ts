@@ -40,6 +40,7 @@ export class QuizGameMode implements GameModeStrategy {
     startRound(game: Game): void {
         if (game.phase === GamePhase.Playing) throw new HttpError("Round already started", 400);
         if (game.phase === GamePhase.Finished) throw new HttpError("Game already finished", 400);
+        if (game.players.size < 1) throw new HttpError("No players in game", 400);
 
         game.phase = GamePhase.Playing;
         game.currentRoundIndex++;
