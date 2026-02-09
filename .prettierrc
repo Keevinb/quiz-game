@@ -8,7 +8,7 @@
     "arrowParens": "always",
     "overrides": [
         {
-            "files": "*.vue",
+            "files": "[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,scss,sass,less,styl}]",
             "options": {
                 "tabWidth": 2
             }

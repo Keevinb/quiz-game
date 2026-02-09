@@ -3,6 +3,8 @@
         "esbenp.prettier-vscode",
         "dbaeumer.vscode-eslint",
         "Vue.volar",
-        "bierner.markdown-mermaid"
+        "bierner.markdown-mermaid",
+        "oxc.oxc-vscode",
+        "vitest.explorer"
     ]
 }
