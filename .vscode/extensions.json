@@ -5,6 +5,7 @@
         "Vue.volar",
         "bierner.markdown-mermaid",
         "oxc.oxc-vscode",
-        "vitest.explorer"
+        "vitest.explorer",
+        "bradlc.vscode-tailwindcss"
     ]
 }
