@@ -35,6 +35,7 @@ export class QuizGameMode implements GameModeStrategy {
                 endsAt: 0,
             });
         }
+        game.modeState.rounds = rounds
     }
 
     startRound(game: Game): void {
@@ -57,7 +58,7 @@ export class QuizGameMode implements GameModeStrategy {
 
         this.broadcaster.sendToRoom(
             game.code,
-            "round-started",
+            "game-started",
             game.modeState.rounds[game.currentRoundIndex]!.question.text,
             endsAt,
         );

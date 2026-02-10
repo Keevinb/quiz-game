@@ -10,8 +10,10 @@ export function ErrorHandler(
     _next: NextFunction
     ){
     if (err instanceof HttpError) {
+        console.log(err.message)
         res.status(err.statusCode).send({ error: err.message });
     } else {
+        console.log(err)
         res.status(500).send();
     }
 }

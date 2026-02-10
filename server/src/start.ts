@@ -9,6 +9,7 @@ import { GameManager } from "./service/gameManager.js";
 import { GameService } from "./service/game.js";
 import { LobbyService } from "./service/lobby.js";
 import { GameModeProvider } from "./service/gameModeProvider.js";
+import cors from 'cors'
 
 export const app = express();
 export const httpServer = createServer(app);
@@ -25,6 +26,7 @@ export const lobbyService = new LobbyService(broadcaster, gameManager);
 
 initGameRouter(lobbyService, gameService);
 
+app.use(cors({origin: '*'}))
 app.use(express.json());
 app.use("/game", gameRouter);
 //ErrorHandler must be at the end of file

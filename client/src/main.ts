@@ -1,22 +1,21 @@
-import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
+import { createApp } from "vue";
+import App from "./App.vue";
+import router from "./router";
 import PrimeVue from "primevue/config";
-import Aura from '@primeuix/themes/aura';
+import Aura from "@primeuix/themes/aura";
 
+const app = createApp(App);
 
-const app = createApp(App)
-
-app.use(router)
+app.use(router);
 app.use(PrimeVue, {
     theme: {
         preset: Aura,
         options: {
-            prefix: 'p',
+            prefix: "p",
             darkModeSelector: false,
-            cssLayer: false
-        }
-    }
-})
+            cssLayer: false,
+        },
+    },
+});
 
-app.mount('#app')
+app.mount("#app");

@@ -21,12 +21,12 @@ export interface QuizPlaying extends QuizStateBase {
 export interface QuizResults extends QuizStateBase {
     phase: GamePhase.RoundResult;
     correctAnswer: number;
-    roundScores: Map<string, number>;
+    roundScores: Record<string, number>;
 }
 
 export interface QuizFinished extends QuizStateBase {
     phase: GamePhase.Finished;
-    finalScores: Map<string, number>;
+    finalScores: Record<string, number>;
 }
 
 export type QuizState = QuizLobby | QuizPlaying | QuizResults | QuizFinished;

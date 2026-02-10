@@ -15,7 +15,7 @@ export class GameService {
         if (!game) throw new HttpError("Game code does not exist", 404);
 
         if (game.phase !== GamePhase.Lobby) throw new HttpError("Game already started", 400);
-
+        
         const mode = this.modeProvider.getMode(game.modeState.mode);
         await mode.initialize(game);
         mode.startRound(game);

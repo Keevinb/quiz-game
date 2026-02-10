@@ -14,22 +14,22 @@ export interface IntervalLobby extends IntervalStateBase {
 
 export interface IntervalPlaying extends IntervalStateBase {
     phase: GamePhase.Playing;
-    answerTimeLines: Map<string, number[]>;
+    answerTimeLines: Record<string, number[]>;
     currentQuestion: string;
     endsAt: number;
 }
 
 export interface IntervalResults extends IntervalStateBase {
     phase: GamePhase.RoundResult;
-    answerTimeLines: Map<string, number[]>;
+    answerTimeLines: Record<string, number[]>;
     correctAnswer: number;
-    roundScores: Map<string, number>; // playerId : score for round
+    roundScores: Record<string, number>; // playerId : score for round
 }
 
 export interface IntervalFinished extends IntervalStateBase {
     phase: GamePhase.Finished;
-    answerTimeLines: Map<string, number[]>;
-    finalScores: Map<string, number>;
+    answerTimeLines: Record<string, number[]>;
+    finalScores: Record<string, number>;
 }
 
 export type IntervalState = IntervalLobby | IntervalPlaying | IntervalResults | IntervalFinished;
