@@ -15,7 +15,7 @@ import { createPlayer, createQuizGame } from "../../setup/factories";
 const request = SuperTest(app);
 
 // Happy Paths
-test("Endpoint correctly allows player to join game", async () => {
+test("/game/join correctly allows player to join game", async () => {
     const game = createQuizGame();
     lobbyService["gameManager"].create(game.code, game);
 
@@ -55,7 +55,7 @@ test("Endpoint correctly allows player to join game", async () => {
 });
 
 // Error Paths
-test("Endpoint returns 404 if game doesn't exist", async () => {
+test("/game/join returns 404 if game doesn't exist", async () => {
     const res = await request.post(`/game/join/1234`).send({ playerName: "Kevin" });
     const body = res.body as ErrorResponse;
 
@@ -63,7 +63,7 @@ test("Endpoint returns 404 if game doesn't exist", async () => {
     expect(body.error).toBeDefined();
 });
 
-test("Endpoint return 409 if game is full", async () => {
+test("/game/join return 409 if game is full", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
     const code = body1.code;
@@ -83,7 +83,7 @@ test("Endpoint return 409 if game is full", async () => {
     expect(body2.error).toContain("full");
 });
 
-test("Endpoint return 409 if player name is already taken within game", async () => {
+test("/game/join return 409 if player name is already taken within game", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
     const code = body1.code;

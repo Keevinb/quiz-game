@@ -14,7 +14,7 @@ import { DEFAULT_DURATION, DEFAULT_ROUNDS } from "../../../../shared/constants";
 const request = SuperTest(app);
 
 // Happy Paths
-test("endpoint correctly returns client state", async () => {
+test("/game/state correctly returns client state", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 
@@ -34,7 +34,7 @@ test("endpoint correctly returns client state", async () => {
 });
 
 // Error Paths
-test("endpoint returns 404 Game not found if code doesn't exist", async () => {
+test("/game/state returns 404 Game not found if code doesn't exist", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 
@@ -48,7 +48,7 @@ test("endpoint returns 404 Game not found if code doesn't exist", async () => {
     expect(errorMsg).toBeDefined();
 });
 
-test("endpoint returns 403 if playerId/hostId is invalid", async () => {
+test("/game/state returns 403 if playerId/hostId is invalid", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 

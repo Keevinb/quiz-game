@@ -9,7 +9,7 @@ import { MIN_ROUNDS } from "../../../../shared/constants";
 const request = SuperTest(app);
 
 // Happy Paths
-test("endpoint correctly updates settings and broadcast them", async () => {
+test("/game/settings correctly updates settings and broadcast them", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 
@@ -27,7 +27,7 @@ test("endpoint correctly updates settings and broadcast them", async () => {
 });
 
 // Error Paths
-test("endpoint returns 404 if game is not found", async () => {
+test("/game/settings returns 404 if game is not found", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 
@@ -42,7 +42,7 @@ test("endpoint returns 404 if game is not found", async () => {
     expect((res2.body as ErrorResponse).error).toBeDefined();
 });
 
-test("endpoint returns 403 if hostId is wrong", async () => {
+test("/game/settings returns 403 if hostId is wrong", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 
@@ -57,7 +57,7 @@ test("endpoint returns 403 if hostId is wrong", async () => {
     expect((res2.body as ErrorResponse).error).toBeDefined();
 });
 
-test("endpoint returns 400 if settings are invalid", async () => {
+test("/game/settings returns 400 if settings are invalid", async () => {
     const res1 = await request.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 
