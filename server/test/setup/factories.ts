@@ -10,7 +10,7 @@ import { customAlphabet, nanoid } from "nanoid";
 import { Game, Round } from "../../src/model/game";
 import { Difficulty } from "../../src/model/question";
 
-const codeid = customAlphabet("23456789", CODE_LENGTH);
+const codeid = customAlphabet(CODE_ALPHABET, CODE_LENGTH);
 
 export function createPlayer(overrides: Partial<Player> = {}): Player {
     return {

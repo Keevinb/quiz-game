@@ -25,9 +25,9 @@ async function onCreate() {
     });
 }
 
-function onJoin(username: string, code: string) {
+function onJoin(playerName: string, code: string) {
     const req: JoinRequest = {
-        playerName: username,
+        playerName,
     };
     api.post(`game/join/${code}`, req).then((response) => {
         if (response.status === 200) {

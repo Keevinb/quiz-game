@@ -8,3 +8,4 @@ export const DEFAULT_ROUNDS = 15;
 export const DEFAULT_DURATION = 60;
 
 export const CODE_LENGTH = 4;
+export const CODE_ALPHABET = "23456789";

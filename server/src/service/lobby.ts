@@ -2,6 +2,7 @@ import { customAlphabet, nanoid } from "nanoid";
 import type { Broadcaster } from "../realtime/broadcaster.js";
 import type { GameManager } from "./gameManager.js";
 import {
+    CODE_ALPHABET,
     CODE_LENGTH,
     DEFAULT_DURATION,
     DEFAULT_ROUNDS,
@@ -32,7 +33,7 @@ export class LobbyService {
     createGame(): [string, string] {
         const hostId = nanoid();
 
-        const codeid = customAlphabet("23456789", CODE_LENGTH);
+        const codeid = customAlphabet(CODE_ALPHABET, CODE_LENGTH);
         let code = codeid();
         while (this.gameManager.has(code)) {
             code = codeid();

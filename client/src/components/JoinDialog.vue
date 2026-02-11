@@ -1,14 +1,29 @@
 <script setup lang="ts">
-import { CODE_LENGTH } from "@shared/constants";
-import { ref } from "vue";
+import { CODE_ALPHABET, CODE_LENGTH } from "@shared/constants";
+import { computed, ref } from "vue";
 
 const visible = defineModel({ required: true, default: false });
 const emit = defineEmits(["join"]);
-const username = ref("");
+const playerName = ref("");
 const code = ref("");
+
+const isCodeValid = computed(() => {
+    const regexPattern = new RegExp(`^[${CODE_ALPHABET}+$]`);
+    return code.value.length === CODE_LENGTH && regexPattern.test(code.value);
+});
+
+const isPlayerNameValid = computed(() => {
+    return playerName.value.trim().length > 0;
+});
+
+const canJoin = computed(() => {
+    return isCodeValid.value && isPlayerNameValid.value;
+});
+
 function handleJoin() {
+    if (!canJoin.value) return;
     visible.value = false;
-    emit("join", username.value, code.value);
+    emit("join", playerName.value, code.value);
 }
 </script>
 
@@ -19,11 +34,12 @@ function handleJoin() {
         >
         <div class="flex items-center gap-4 mb-4">
             <InputText
-                id="username"
-                v-model="username"
+                id="playername"
+                v-model="playerName"
                 class="flex-auto"
                 autocomplete="off"
-                placeholder="Username"
+                placeholder="player name"
+                :invalid="playerName.length > 0 && !isPlayerNameValid"
             />
         </div>
         <div class="flex items-center gap-4 mb-2">
@@ -36,6 +52,7 @@ function handleJoin() {
                 inputmode="numeric"
                 :minlength="CODE_LENGTH"
                 :maxlength="CODE_LENGTH"
+                :invalid="code.length > 0 && !isCodeValid"
             />
         </div>
         <template #footer>
