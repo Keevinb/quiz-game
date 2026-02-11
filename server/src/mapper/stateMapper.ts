@@ -51,12 +51,12 @@ export class StateMapper {
                     ...base,
                     phase: GamePhase.RoundResult,
                     correctAnswer: round.question.answer,
-                    roundScores: round.scores, //TODO: Decide if we want to send score or answer
+                    roundScores: Object.fromEntries(round.scores) as Record<string, number>, //TODO: Decide if we want to send score or answer
                 };
             }
             case GamePhase.Finished: {
-                const finalScores = new Map(
-                    Array.from(game.players.values()).map((p) => [p.id, p.score]),
+                const finalScores: Record<string, number> = Object.fromEntries(
+                    game.players.values().map((p) => [p.id, p.score]),
                 );
 
                 return {
@@ -89,11 +89,14 @@ export class StateMapper {
             case GamePhase.Playing: {
                 const round = intervalState.rounds[game.currentRoundIndex];
                 if (!round) throw new Error("currentRoundIndex out of bounds");
+                const answerTimeLines: Record<string, number[]> = Object.fromEntries(
+                    intervalState.answerTimelines,
+                );
 
                 return {
                     ...base,
                     phase: GamePhase.Playing,
-                    answerTimeLines: intervalState.answerTimelines,
+                    answerTimeLines,
                     currentQuestion: round.question.text,
                     endsAt: round.endsAt,
                 };
@@ -101,24 +104,30 @@ export class StateMapper {
             case GamePhase.RoundResult: {
                 const round = intervalState.rounds[game.currentRoundIndex];
                 if (!round) throw new Error("currentRoundIndex out of bounds");
+                const answerTimeLines: Record<string, number[]> = Object.fromEntries(
+                    intervalState.answerTimelines,
+                );
 
                 return {
                     ...base,
                     phase: GamePhase.RoundResult,
-                    answerTimeLines: intervalState.answerTimelines,
+                    answerTimeLines,
                     correctAnswer: round.question.answer,
-                    roundScores: round.scores,
+                    roundScores: Object.fromEntries(round.scores) as Record<string, number>,
                 };
             }
             case GamePhase.Finished: {
-                const finalScores = new Map(
-                    Array.from(game.players.values().map((p) => [p.id, p.score])),
+                const finalScores: Record<string, number> = Object.fromEntries(
+                    game.players.values().map((p) => [p.id, p.score]),
+                );
+                const answerTimeLines: Record<string, number[]> = Object.fromEntries(
+                    intervalState.answerTimelines,
                 );
 
                 return {
                     ...base,
                     phase: GamePhase.Finished,
-                    answerTimeLines: intervalState.answerTimelines,
+                    answerTimeLines,
                     finalScores,
                 };
             }

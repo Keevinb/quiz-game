@@ -53,7 +53,7 @@ export class LobbyService {
                 roundDurationSeconds: DEFAULT_DURATION,
             },
             players: new Map(),
-            currentRoundIndex: -1,
+            currentRoundIndex: 0,
             hostId,
             modeState: quizModeState,
         };

@@ -26,7 +26,7 @@ test("endpoint correctly returns client state", async () => {
     expect(res2.status).toBe(200);
     expect(state).toBeDefined();
     expect(state.code).toBe(body1.code);
-    expect(state.currentRoundIndex).toBe(-1);
+    expect(state.currentRoundIndex).toBe(0);
     expect(state.mode).toBe(GameMode.Quiz);
     expect(state.phase).toBe(GamePhase.Lobby);
     expect(state.settings.roundCount).toBe(DEFAULT_ROUNDS);

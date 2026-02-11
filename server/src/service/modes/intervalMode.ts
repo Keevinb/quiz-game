@@ -10,6 +10,10 @@ export class IntervalGameMode implements GameModeStrategy {
         throw new Error(`Method not implemented. ${game}${this.broadcaster}`);
     }
 
+    startGame(game: Game): void {
+        throw new Error(`Method not implemented. ${game}`);
+    }
+
     startRound(game: Game): void {
         throw new Error(`Method not implemented. ${game}`);
     }
