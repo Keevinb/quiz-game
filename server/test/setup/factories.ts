@@ -1,4 +1,9 @@
-import { CODE_LENGTH, DEFAULT_DURATION, DEFAULT_ROUNDS } from "../../../shared/constants";
+import {
+    CODE_ALPHABET,
+    CODE_LENGTH,
+    DEFAULT_DURATION,
+    DEFAULT_ROUNDS,
+} from "../../../shared/constants";
 import {
     GameMode,
     GamePhase,
