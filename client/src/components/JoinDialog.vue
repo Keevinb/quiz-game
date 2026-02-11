@@ -8,7 +8,7 @@ const playerName = ref("");
 const code = ref("");
 
 const isCodeValid = computed(() => {
-    const regexPattern = new RegExp(`^[${CODE_ALPHABET}+$]`);
+    const regexPattern = new RegExp(`^[${CODE_ALPHABET}]+$`);
     return code.value.length === CODE_LENGTH && regexPattern.test(code.value);
 });
 
@@ -56,7 +56,7 @@ function handleJoin() {
             />
         </div>
         <template #footer>
-            <Button label="Cancel" text severity="secondary" @click="visible = false" autofocus />
+            <Button label="Cancel" text severity="secondary" @click="visible = false" />
             <Button
                 label="Join"
                 variant="outlined"
