@@ -3,7 +3,7 @@ import SuperTest from "supertest";
 import { createSettings } from "../../setup/factories";
 import { app, lobbyService } from "../../../src/start";
 import { GameMode } from "../../../../shared/game/model";
-import { CreateResponse, SettingsRequest } from "../../../../shared/game/api";
+import { CreateResponse, ErrorResponse, SettingsRequest } from "../../../../shared/game/api";
 import { MIN_ROUNDS } from "../../../../shared/constants";
 
 const request = SuperTest(app);
@@ -39,6 +39,7 @@ test("endpoint returns 404 if game is not found", async () => {
     const res2 = await request.post(`/game/settings/${invalidCode}`).send(settingsRequest);
 
     expect(res2.status).toBe(404);
+    expect((res2.body as ErrorResponse).error).toBeDefined();
 });
 
 test("endpoint returns 403 if hostId is wrong", async () => {
@@ -53,6 +54,7 @@ test("endpoint returns 403 if hostId is wrong", async () => {
     const res2 = await request.post(`/game/settings/${body1.code}`).send(settingsRequest);
 
     expect(res2.status).toBe(403);
+    expect((res2.body as ErrorResponse).error).toBeDefined();
 });
 
 test("endpoint returns 400 if settings are invalid", async () => {
@@ -72,4 +74,5 @@ test("endpoint returns 400 if settings are invalid", async () => {
     const res2 = await request.post(`/game/settings/${body1.code}`).send(settingsRequest);
 
     expect(res2.status).toBe(400);
+    expect((res2.body as ErrorResponse).error).toBeDefined();
 });

@@ -7,11 +7,11 @@ import { CreateResponse } from "../../../../shared/game/api";
 const request = SuperTest(app);
 
 // Happy Paths
-test("Endpoint correctly allows player to join game", async () => {
-    const res1 = await request.post("/game/create").send();
-    const body1 = res1.body as CreateResponse;
-    const code = body1.code;
-    const hostId = body1.hostId;
+test("Endpoint correctly creates a new game and returns code and hostId", async () => {
+    const res = await request.post("/game/create").send();
+    const body = res.body as CreateResponse;
+    const code = body.code;
+    const hostId = body.hostId;
 
     expect(code).toBeDefined();
 
