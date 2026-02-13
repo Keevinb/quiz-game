@@ -96,7 +96,8 @@ export class QuizGameMode implements GameModeStrategy {
     }
 
     submitAnswer(game: Game, playerId: string, answer: number): void {
-        if (game.players.get(playerId)!.status !== PlayerStatus.Playing) {
+        const player = game.players.get(playerId)!;
+        if (player.status !== PlayerStatus.Playing) {
             throw new HttpError("You have to be in the game to answer", 403);
         }
 
@@ -114,7 +115,9 @@ export class QuizGameMode implements GameModeStrategy {
 
         round.answers.set(playerId, answer);
         round.scores.set(playerId, score);
-        game.players.get(playerId)!.score += score;
+        player.score += score;
+
+        this.broadcaster.sendToRoom(game.code, "player-answered", player.id);
     }
 
     endRound(game: Game): void {

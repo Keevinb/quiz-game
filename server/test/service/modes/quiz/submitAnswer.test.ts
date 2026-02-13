@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { QuizGameMode } from "../../../../src/service/modes/quizMode";
 import { createMockBroadcaster } from "../../../setup/mocks";
 import { createPlayer, createQuizGame } from "../../../setup/factories";
@@ -16,6 +16,8 @@ test("quizMode:submitAnswer add answer to round answers, calc. score -> put in r
         currentRoundIndex: 1, // correct answer is 1 for this question
     });
 
+    const broadcastSpy = vi.spyOn(quizMode["broadcaster"], "sendToRoom");
+
     quizMode.submitAnswer(game, player.id, 100);
 
     const round = game.modeState.rounds[game.currentRoundIndex]!;
@@ -24,6 +26,9 @@ test("quizMode:submitAnswer add answer to round answers, calc. score -> put in r
     expect(player.score).toBe(5 + 99); // 100 - 1 = 99,
     expect(round.answers.get(player.id)).toBe(100);
     expect(round.scores.get(player.id)).toBe(99);
+
+    expect(broadcastSpy).toHaveBeenCalledOnce();
+    expect(broadcastSpy).toHaveBeenCalledWith(game.code, "player-answered", player.id);
 });
 
 // // Error paths

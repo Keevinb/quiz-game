@@ -15,4 +15,5 @@ export interface ServerEvents {
     "round-ended": (correctAnswer: number, scores: Record<string, number>) => void;
     "game-finished": (finalScores: Record<string, number>) => void;
     "game-started": (questionText: string, endsAt: number) => void;
+    "player-answered": (playerId: string) => void;
 }
