@@ -3,6 +3,7 @@ import { GamePhase, type ClientGameState } from "../../../shared/game/model.js";
 import type { GameManager } from "./gameManager.js";
 import type { GameModeProvider } from "./gameModeProvider.js";
 import { StateMapper } from "../mapper/stateMapper.js";
+import type { Game } from "../model/game.js";
 
 export class GameService {
     constructor(
@@ -11,8 +12,8 @@ export class GameService {
     ) {}
 
     async startGame(code: string, hostId: string): Promise<void> {
-        const game = this.gameManager.get(code);
-        if (!game) throw new HttpError("Game code does not exist", 404);
+        const game = this.getGameOrThrow(code);
+
         if (hostId !== game.hostId) throw new HttpError("Only host can start game", 403); // TODO: test this case
         if (game.phase !== GamePhase.Lobby) throw new HttpError("Game already started", 400);
 
@@ -21,12 +22,27 @@ export class GameService {
         mode.startGame(game);
     }
 
+    submitAnswer(code: string, playerId: string, answer: number): void {
+        const game = this.getGameOrThrow(code);
+
+        if (!game.players.has(playerId)) throw new HttpError("Player not in game", 403);
+
+        const mode = this.modeProvider.getMode(game.modeState.mode);
+        mode.submitAnswer(game, playerId, answer);
+    }
+
     getClientState(code: string, playerId: string): ClientGameState {
-        const game = this.gameManager.get(code);
-        if (!game) throw new HttpError("Game code does not exist", 404);
+        const game = this.getGameOrThrow(code);
+
         if (!game.players.has(playerId) && playerId != game.hostId) {
             throw new HttpError("Forbidden", 403);
         }
         return StateMapper.toClientState(game);
+    }
+
+    private getGameOrThrow(code: string): Game {
+        const game = this.gameManager.get(code);
+        if (!game) throw new HttpError("Game code does not exist", 404);
+        return game;
     }
 }

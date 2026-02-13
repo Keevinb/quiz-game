@@ -10,6 +10,7 @@ import type {
     JoinResponse,
     SettingsRequest,
     StateResponse,
+    SubmitRequest,
 } from "../../../shared/game/api.js";
 import { requirePlayer } from "../middleware/requirePlayer.js";
 
@@ -60,7 +61,7 @@ gameRouter.post(
         const code = req.params.code;
 
         await gameService.startGame(code, req.session.playerId!);
-        res.status(200).send();
+        res.status(200).send(); // TODO: use 204 No Content
     }),
 );
 
@@ -73,7 +74,7 @@ gameRouter.post(
         const settings = req.body.settings;
 
         lobbyService.updateSettings(code, req.session.playerId!, mode, settings);
-        res.status(200).send();
+        res.status(200).send(); // TODO: use 204 No Content
     }),
 );
 
@@ -88,15 +89,20 @@ gameRouter.get(
     }),
 );
 
-// gameRouter.post(
-//     "/next-round",
-//     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement
-//     }),
-// );
+gameRouter.post(
+    "/submit-answer/:code",
+    requirePlayer,
+    asyncHandler((req: Request<{ code: string }, never, SubmitRequest>, res: Response) => {
+        const code = req.params.code;
+        const answer = req.body.answer;
+
+        gameService.submitAnswer(code, req.session.playerId!, answer);
+        res.status(204).send();
+    }),
+);
 
 // gameRouter.post(
-//     "/submit-answer",
+//     "/next-round",
 //     asyncHandler((req: Request, res: Response) => {
 //         //TODO: implement
 //     }),

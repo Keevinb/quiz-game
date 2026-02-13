@@ -30,3 +30,8 @@ export interface SettingsRequest {
     mode: GameMode;
     settings: GameSettings;
 }
+
+// submit-answer/:code
+export interface SubmitRequest {
+    answer: number;
+}

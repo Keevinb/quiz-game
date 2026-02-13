@@ -96,8 +96,18 @@ export class QuizGameMode implements GameModeStrategy {
     }
 
     submitAnswer(game: Game, playerId: string, answer: number): void {
-        throw new Error(`Method not implemented. ${game}${playerId}${answer}`);
+        if (game.phase !== GamePhase.Playing) {
+            throw new HttpError("Can only submit answer during round", 409);
+        }
+
+        const round = game.modeState.rounds[game.currentRoundIndex]!;
+        const correctAnswer = round.question.answer;
+        const score = Math.abs(correctAnswer - answer);
+
+        round.answers.set(playerId, answer);
+        game.players.get(playerId)!.score += score;
     }
+
     endRound(game: Game): void {
         throw new Error(`Method not implemented. ${game}`);
     }
