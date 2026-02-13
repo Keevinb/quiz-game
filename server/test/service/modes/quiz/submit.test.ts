@@ -72,7 +72,7 @@ test("quizMode:submitAnswer throws HttpError with status 409 if phase isn't Play
     }
 
     const finishedGame = createQuizGame({
-        phase: GamePhase.RoundResult,
+        phase: GamePhase.Finished,
         players: new Map([[player.id, player]]),
     });
 
