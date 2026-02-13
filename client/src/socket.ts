@@ -6,7 +6,6 @@ import { ref } from "vue";
 import router from "./router";
 
 export const connected = ref(false);
-export const playerId = ref();
 
 export const gameState = ref<ClientGameState>({
     mode: GameMode.Quiz,

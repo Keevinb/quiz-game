@@ -20,23 +20,13 @@ export interface JoinResponse {
     clientState: ClientGameState;
 }
 
-// /start/:code
-export interface StartRequest {
-    hostId: string;
-}
-
 // /state/:code
-export interface StateRequest {
-    playerId: string;
-}
-
 export interface StateResponse {
     state: ClientGameState;
 }
 
 // /settings/:code
 export interface SettingsRequest {
-    hostId: string;
     mode: GameMode;
     settings: GameSettings;
 }

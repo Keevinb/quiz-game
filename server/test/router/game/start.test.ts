@@ -2,87 +2,99 @@ import { expect, test } from "vitest";
 import SuperTest from "supertest";
 
 import { app, gameService } from "../../../src/start";
-import { createPlayer, createQuizGame } from "../../setup/factories";
-import { ErrorResponse, StartRequest } from "../../../../shared/game/api";
+import { ErrorResponse, CreateResponse } from "../../../../shared/game/api";
 import { GamePhase } from "../../../../shared/game/model";
-
-const request = SuperTest(app);
 
 // Happy Paths
 test("/game/start correctly allows host to start game returns 200", async () => {
-    const player = createPlayer();
-    const game = createQuizGame({ players: new Map([[player.id, player]]) });
-    gameService["gameManager"].create(game.code, game);
-    const startRequest: StartRequest = { hostId: game.hostId };
+    const hostAgent = SuperTest.agent(app);
 
-    const res = await request.post(`/game/start/${game.code}`).send(startRequest);
+    // create game using host agent saving the hosts playerId in session
+    const res1 = await hostAgent.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    // join game with player agent
+    const playerAgent = SuperTest.agent(app);
+    await playerAgent.post(`/game/join/${code}`).send({ playerName: "Kevin" });
+
+    // start game using host agent which will using the hosts' saved playerId from session
+    const res = await hostAgent.post(`/game/start/${code}`).send();
 
     expect(res.status).toBe(200);
-    expect(game.phase).toBe(GamePhase.Playing);
-    expect(game.modeState.rounds.length).toBeGreaterThan(0);
+
+    const game = gameService["gameManager"].get(code);
+
+    expect(game).toBeDefined();
+    expect(game!.phase).toBe(GamePhase.Playing);
+    expect(game!.modeState.rounds.length).toBeGreaterThan(0);
 });
 
 // Error Paths
 test("/game/start returns 404 if game doesn't exist", async () => {
-    const player = createPlayer();
-    const game = createQuizGame({ players: new Map([[player.id, player]]) });
-    gameService["gameManager"].create(game.code, game);
-    const startRequest: StartRequest = { hostId: game.hostId };
+    const hostAgent = SuperTest.agent(app);
 
+    // create game using host agent saving the hosts playerId in session
+    const res1 = await hostAgent.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    // join game with player agent
+    const playerAgent = SuperTest.agent(app);
+    await playerAgent.post(`/game/join/${code}`).send({ playerName: "Kevin" });
+
+    // try starting game with hostAgent with wrong code
     const invalidCode = "1111";
-    const res = await request.post(`/game/start/${invalidCode}`).send(startRequest);
+    const res2 = await hostAgent.post(`/game/start/${invalidCode}`).send();
 
-    expect(res.status).toBe(404);
-    expect((res.body as ErrorResponse).error).toBeDefined();
+    expect(res2.status).toBe(404);
+    expect((res2.body as ErrorResponse).error).toBeDefined();
 });
 
 test("/game/start returns 409 if game phase isn't lobby", async () => {
-    const player = createPlayer();
+    const hostAgent = SuperTest.agent(app);
 
-    const playingGame = createQuizGame({
-        players: new Map([[player.id, player]]),
-        phase: GamePhase.Playing,
-        hostId: player.id,
-    });
+    // create game using host agent saving the hosts playerId in session
+    const res1 = await hostAgent.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
 
-    const resultGame = createQuizGame({
-        players: new Map([[player.id, player]]),
-        phase: GamePhase.Playing,
-        hostId: player.id,
-    });
+    // join game with player agent
+    const playerAgent = SuperTest.agent(app);
+    await playerAgent.post(`/game/join/${code}`).send({ playerName: "Kevin" });
 
-    const finishedGame = createQuizGame({
-        players: new Map([[player.id, player]]),
-        phase: GamePhase.Playing,
-        hostId: player.id,
-    });
+    const game = gameService["gameManager"].get(code);
 
-    gameService["gameManager"].create(playingGame.code, playingGame);
-    gameService["gameManager"].create(resultGame.code, resultGame);
-    gameService["gameManager"].create(finishedGame.code, finishedGame);
+    expect(game).toBeDefined();
 
-    const startRequest: StartRequest = { hostId: player.id };
-
-    const playingRes = await request.post(`/game/start/${playingGame.code}`).send(startRequest);
-    const resultRes = await request.post(`/game/start/${resultGame.code}`).send(startRequest);
-    const finishedRes = await request.post(`/game/start/${finishedGame.code}`).send(startRequest);
+    // change game phase to Playing and try to start game
+    game!.phase = GamePhase.Playing;
+    const playingRes = await hostAgent.post(`/game/start/${code}`).send();
 
     expect(playingRes.status).toBe(400);
     expect((playingRes.body as ErrorResponse).error).toBeDefined();
 
+    // change game phase to RoundResult and try to start game
+    game!.phase = GamePhase.RoundResult;
+    const resultRes = await hostAgent.post(`/game/start/${code}`).send();
+
     expect(resultRes.status).toBe(400);
     expect((resultRes.body as ErrorResponse).error).toBeDefined();
+
+    // change game phase to Finished and try to start game
+    game!.phase = GamePhase.Finished;
+    const finishedRes = await hostAgent.post(`/game/start/${code}`).send();
 
     expect(finishedRes.status).toBe(400);
     expect((finishedRes.body as ErrorResponse).error).toBeDefined();
 });
 
 test("/game/start returns 400 if game doesn't have any players", async () => {
-    const game = createQuizGame({ hostId: "abcd" });
-    gameService["gameManager"].create(game.code, game);
-    const startRequest: StartRequest = { hostId: "abcd" };
+    const hostAgent = SuperTest.agent(app);
 
-    const res = await request.post(`/game/start/${game.code}`).send(startRequest);
+    // create game using host agent saving the hosts playerId in session
+    const res1 = await hostAgent.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    // try to start without any players in game
+    const res = await hostAgent.post(`/game/start/${code}`).send();
 
     expect(res.status).toBe(400);
     expect((res.body as ErrorResponse).error).toBeDefined();

@@ -9,10 +9,9 @@ import type {
     JoinRequest,
     JoinResponse,
     SettingsRequest,
-    StartRequest,
-    StateRequest,
     StateResponse,
 } from "../../../shared/game/api.js";
+import { requirePlayer } from "../middleware/requirePlayer.js";
 
 let lobbyService: LobbyService;
 let gameService: GameService;
@@ -26,8 +25,11 @@ export const gameRouter = express.Router();
 
 gameRouter.post(
     "/create",
-    asyncHandler((_, res: Response<CreateResponse | ErrorResponse>) => {
+    asyncHandler((req: Request, res: Response<CreateResponse | ErrorResponse>) => {
         const [code, hostId] = lobbyService.createGame();
+
+        req.session.playerId = hostId;
+
         res.status(201).send({ code, hostId });
     }),
 );
@@ -44,6 +46,8 @@ gameRouter.post(
 
             const { playerId, clientState } = lobbyService.joinGame(code, name);
 
+            req.session.playerId = playerId;
+
             res.status(200).send({ playerId, clientState });
         },
     ),
@@ -51,43 +55,37 @@ gameRouter.post(
 
 gameRouter.post(
     "/start/:code",
-    asyncHandler(
-        async (
-            req: Request<{ code: string }, never, StartRequest>,
-            res: Response<void | ErrorResponse>,
-        ) => {
-            const code = req.params.code;
-            await gameService.startGame(code);
-            res.status(200).send();
-        },
-    ),
+    requirePlayer,
+    asyncHandler(async (req: Request<{ code: string }>, res: Response<void | ErrorResponse>) => {
+        const code = req.params.code;
+
+        await gameService.startGame(code, req.session.playerId!);
+        res.status(200).send();
+    }),
 );
 
 gameRouter.post(
     "/settings/:code",
+    requirePlayer,
     asyncHandler((req: Request<{ code: string }, never, SettingsRequest>, res: Response) => {
         const code = req.params.code;
-        const hostId = req.body.hostId;
         const mode = req.body.mode;
         const settings = req.body.settings;
-        lobbyService.updateSettings(code, hostId, mode, settings);
+
+        lobbyService.updateSettings(code, req.session.playerId!, mode, settings);
         res.status(200).send();
     }),
 );
 
 gameRouter.get(
     "/state/:code",
-    asyncHandler(
-        (
-            req: Request<{ code: string }, never, StateRequest>,
-            res: Response<StateResponse | ErrorResponse>,
-        ) => {
-            const code = req.params.code;
-            const playerId = req.body.playerId;
-            const state = gameService.getClientState(code, playerId);
-            res.status(200).send({ state });
-        },
-    ),
+    requirePlayer,
+    asyncHandler((req: Request<{ code: string }>, res: Response<StateResponse | ErrorResponse>) => {
+        const code = req.params.code;
+
+        const state = gameService.getClientState(code, req.session.playerId!);
+        res.status(200).send({ state });
+    }),
 );
 
 // gameRouter.post(

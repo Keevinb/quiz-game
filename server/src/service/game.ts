@@ -10,10 +10,10 @@ export class GameService {
         private modeProvider: GameModeProvider,
     ) {}
 
-    async startGame(code: string): Promise<void> {
+    async startGame(code: string, hostId: string): Promise<void> {
         const game = this.gameManager.get(code);
         if (!game) throw new HttpError("Game code does not exist", 404);
-
+        if (hostId !== game.hostId) throw new HttpError("Only host can start game", 403); // TODO: test this case
         if (game.phase !== GamePhase.Lobby) throw new HttpError("Game already started", 400);
 
         const mode = this.modeProvider.getMode(game.modeState.mode);

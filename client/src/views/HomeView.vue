@@ -2,7 +2,7 @@
 import router from "@/router";
 import { api } from "@/api";
 import type { CreateResponse, JoinRequest, JoinResponse } from "@shared/game/api";
-import { joinRoom, gameState, playerId } from "@/socket";
+import { joinRoom, gameState } from "@/socket";
 import { ref } from "vue";
 import JoinDialog from "@/components/JoinDialog.vue";
 
@@ -14,8 +14,8 @@ async function onCreate() {
             const data = response.data as CreateResponse;
             const code = data.code;
             const hostId = data.hostId;
-            playerId.value = hostId;
             gameState.value.code = code;
+
             joinRoom(code, hostId);
 
             router.push(`/lobby/${code}`);
@@ -25,7 +25,7 @@ async function onCreate() {
     });
 }
 
-function onJoin(playerName: string, code: string) {
+async function onJoin(playerName: string, code: string) {
     const req: JoinRequest = {
         playerName,
     };

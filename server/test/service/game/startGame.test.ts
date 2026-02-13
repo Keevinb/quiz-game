@@ -18,7 +18,7 @@ test("startGame correctly starts the game", async () => {
     const game = createQuizGame({ players: new Map([[player.id, player]]) });
     gameManager.create(game.code, game);
 
-    await gameService.startGame(game.code);
+    await gameService.startGame(game.code, game.hostId);
 
     const startedGame = gameManager.get(game.code);
     expect(startedGame).toBeDefined();
@@ -36,11 +36,13 @@ test("startGame throws HttpError with status 404 if game doesn't exist", async (
     const gameManager = new GameManager();
     const modeProvider = new GameModeProvider(createMockBroadcaster());
     const gameService = new GameService(gameManager, modeProvider);
+    const game = createQuizGame();
+    gameManager.create(game.code, game);
 
     const invalidCode = "1111";
 
     try {
-        await gameService.startGame(invalidCode);
+        await gameService.startGame(invalidCode, game.hostId);
         expect.fail("Expected HttpError to be thrown");
     } catch (error) {
         expect(error).toBeInstanceOf(HttpError);
@@ -55,8 +57,9 @@ test("startGame throws HttpError with status 400 if game isn't in lobby phase wh
 
     const playingGame = createQuizGame({ phase: GamePhase.Playing });
     gameManager.create(playingGame.code, playingGame);
+
     try {
-        await gameService.startGame(playingGame.code);
+        await gameService.startGame(playingGame.code, playingGame.hostId);
         expect.fail("Expected HttpError to be thrown");
     } catch (error) {
         expect(error).toBeInstanceOf(HttpError);
@@ -65,8 +68,9 @@ test("startGame throws HttpError with status 400 if game isn't in lobby phase wh
 
     const roundResultGame = createQuizGame({ phase: GamePhase.RoundResult });
     gameManager.create(roundResultGame.code, roundResultGame);
+
     try {
-        await gameService.startGame(roundResultGame.code);
+        await gameService.startGame(roundResultGame.code, roundResultGame.hostId);
         expect.fail("Expected HttpError to be thrown");
     } catch (error) {
         expect(error).toBeInstanceOf(HttpError);
@@ -75,8 +79,9 @@ test("startGame throws HttpError with status 400 if game isn't in lobby phase wh
 
     const finishedGame = createQuizGame({ phase: GamePhase.Finished });
     gameManager.create(finishedGame.code, finishedGame);
+
     try {
-        await gameService.startGame(finishedGame.code);
+        await gameService.startGame(finishedGame.code, finishedGame.hostId);
         expect.fail("Expected HttpError to be thrown");
     } catch (error) {
         expect(error).toBeInstanceOf(HttpError);

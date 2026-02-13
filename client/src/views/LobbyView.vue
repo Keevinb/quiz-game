@@ -1,18 +1,17 @@
 <script setup lang="ts">
 import { api } from "@/api";
 import PlayerList from "@/components/PlayerList.vue";
-import { gameState, playerId } from "@/socket";
-import type { StartRequest } from "@shared/game/api";
+import { gameState } from "@/socket";
 import { useRoute } from "vue-router";
+
 const route = useRoute();
 const code = route.params.code;
+
 function startGame() {
-    const req: StartRequest = {
-        hostId: playerId.value,
-    };
-    api.post(`/game/start/${code}`, req);
+    api.post(`/game/start/${code}`);
 }
 </script>
+
 <template>
     <div class="flex flex-col items-center justify-center p-5 gap-y-3 h-screen">
         <h1 class="text-4xl">You are in Lobby</h1>
