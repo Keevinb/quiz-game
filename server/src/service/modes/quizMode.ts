@@ -60,6 +60,13 @@ export class QuizGameMode implements GameModeStrategy {
         const endsAt = Date.now() + game.settings.roundDurationSeconds * 1000;
         game.modeState.rounds[game.currentRoundIndex]!.endsAt = endsAt;
 
+        game.roundTimer = setTimeout(
+            () => {
+                this.endRound(game);
+            },
+            (game.settings.roundDurationSeconds + 1) * 1000, // 1 second extra to make up for latency
+        );
+
         this.broadcaster.sendToRoom(
             game.code,
             "game-started",
@@ -86,6 +93,13 @@ export class QuizGameMode implements GameModeStrategy {
 
         const endsAt = Date.now() + game.settings.roundDurationSeconds * 1000;
         game.modeState.rounds[game.currentRoundIndex]!.endsAt = endsAt;
+
+        game.roundTimer = setTimeout(
+            () => {
+                this.endRound(game);
+            },
+            (game.settings.roundDurationSeconds + 1) * 1000, // 1 second extra to make up for latency
+        );
 
         this.broadcaster.sendToRoom(
             game.code,
@@ -118,13 +132,59 @@ export class QuizGameMode implements GameModeStrategy {
         player.score += score;
 
         this.broadcaster.sendToRoom(game.code, "player-answered", player.id);
+
+        if (this.allAnswered(game)) {
+            this.endRound(game);
+        }
     }
 
     endRound(game: Game): void {
-        throw new Error(`Method not implemented. ${game}`);
+        if (game.phase !== GamePhase.Playing) return;
+        if (game.roundTimer) {
+            clearTimeout(game.roundTimer);
+            game.roundTimer = undefined;
+        }
+        game.phase = GamePhase.RoundResult;
+
+        this.setDefaultAnswers(game);
+
+        const round = game.modeState.rounds[game.currentRoundIndex]!;
+
+        this.broadcaster.sendToRoom(
+            game.code,
+            "round-ended",
+            round.question.answer,
+            Object.fromEntries(round.scores),
+            Object.fromEntries(round.answers),
+        );
     }
 
     isFinished(game: Game): boolean {
         throw new Error(`Method not implemented. ${game}`);
+    }
+
+    private allAnswered(game: Game): boolean {
+        const playingCount = [...game.players.values()].filter(
+            (p) => p.status === PlayerStatus.Playing,
+        ).length;
+
+        const round = game.modeState.rounds[game.currentRoundIndex]!;
+
+        return round.answers.size >= playingCount;
+    }
+
+    private setDefaultAnswers(game: Game): void {
+        const round = game.modeState.rounds[game.currentRoundIndex]!;
+        const correctAnswer = round.question.answer;
+
+        for (const [playerId, player] of game.players) {
+            if (player.status !== PlayerStatus.Playing) continue;
+            if (round.answers.has(playerId)) continue;
+
+            const score = Math.abs(correctAnswer - 0);
+            round.answers.set(playerId, 0);
+            round.scores.set(playerId, score);
+            player.score += score;
+        }
     }
 }

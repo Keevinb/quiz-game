@@ -30,6 +30,15 @@ export class GameService {
         mode.submitAnswer(game, playerId, answer);
     }
 
+    startRound(code: string, hostId: string): void {
+        const game = this.getGameOrThrow(code);
+
+        if (hostId !== game.hostId) throw new HttpError("Only host can start round", 403);
+
+        const mode = this.modeProvider.getMode(game.modeState.mode);
+        mode.startRound(game);
+    }
+
     getClientState(code: string, playerId: string): ClientGameState {
         const game = this.getGameOrThrow(code);
 

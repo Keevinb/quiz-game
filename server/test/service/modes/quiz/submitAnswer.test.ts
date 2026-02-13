@@ -10,9 +10,13 @@ const quizMode = new QuizGameMode(createMockBroadcaster());
 // Happy paths
 test("quizMode:submitAnswer add answer to round answers, calc. score -> put in round scores and add to total score", () => {
     const player = createPlayer({ score: 5, status: PlayerStatus.Playing });
+    const extraPlayer = createPlayer({ status: PlayerStatus.Playing });
     const game = createQuizGame({
         phase: GamePhase.Playing,
-        players: new Map([[player.id, player]]),
+        players: new Map([
+            [player.id, player],
+            [extraPlayer.id, extraPlayer],
+        ]),
         currentRoundIndex: 1, // correct answer is 1 for this question
     });
 

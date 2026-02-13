@@ -29,4 +29,5 @@ export interface Game {
     currentRoundIndex: number;
     hostId: string;
     modeState: QuizModeState | IntervalModeState;
+    roundTimer?: ReturnType<typeof setTimeout>;
 }

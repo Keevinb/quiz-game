@@ -101,12 +101,18 @@ gameRouter.post(
     }),
 );
 
-// gameRouter.post(
-//     "/next-round",
-//     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement
-//     }),
-// );
+gameRouter.post(
+    "/next-round/:code",
+    requirePlayer,
+    asyncHandler((req: Request<{ code: string }>, res: Response) => {
+        const code = req.params.code;
+        const hostId = req.session.playerId!;
+
+        gameService.startRound(code, hostId);
+
+        res.status(204).send();
+    }),
+);
 
 // gameRouter.post(
 //     "/play-again",

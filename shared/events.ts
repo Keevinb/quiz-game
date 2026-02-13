@@ -12,7 +12,11 @@ export interface ServerEvents {
     "player-left": (playerId: string) => void;
     "settings-updated": (mode: GameMode, settings: GameSettings) => void;
     "round-started": (questionText: string, endsAt: number) => void;
-    "round-ended": (correctAnswer: number, scores: Record<string, number>) => void;
+    "round-ended": (
+        correctAnswer: number,
+        scores: Record<string, number>,
+        answers: Record<string, number>,
+    ) => void;
     "game-finished": (finalScores: Record<string, number>) => void;
     "game-started": (questionText: string, endsAt: number) => void;
     "player-answered": (playerId: string) => void;

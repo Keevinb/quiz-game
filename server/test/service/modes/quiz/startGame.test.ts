@@ -24,6 +24,7 @@ test("quizMode:startGame moves phase to playing and broadcasts game-started even
     expect(game.phase).toBe(GamePhase.Playing);
     expect(game.currentRoundIndex).toBe(0);
     expect(round.endsAt).toBeGreaterThanOrEqual(now + game.settings.roundDurationSeconds * 1000);
+    expect(game.roundTimer).toBeDefined();
 
     expect(broadcastSpy).toHaveBeenCalledOnce();
     expect(broadcastSpy).toHaveBeenCalledWith(
@@ -32,6 +33,26 @@ test("quizMode:startGame moves phase to playing and broadcasts game-started even
         round.question.text,
         round.endsAt,
     );
+});
+
+test("quizMode:startGame ends round automatically after timer expires", () => {
+    vi.useFakeTimers();
+
+    const player = createPlayer();
+    const game = createQuizGame({
+        players: new Map([[player.id, player]]),
+    });
+
+    quizMode.startGame(game);
+
+    expect(game.phase).toBe(GamePhase.Playing);
+
+    vi.advanceTimersByTime((game.settings.roundDurationSeconds + 1) * 1000);
+
+    expect(game.phase).toBe(GamePhase.RoundResult);
+    expect(game.roundTimer).toBeUndefined();
+
+    vi.useRealTimers();
 });
 
 // // Error paths
