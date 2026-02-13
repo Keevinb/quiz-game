@@ -14,9 +14,13 @@ export class QuizGameMode implements GameModeStrategy {
         game.currentRoundIndex = 0;
 
         game.players.forEach((p) => {
-            // first kick out people who potentially AFK:d on game finished screen
-            if (p.status === PlayerStatus.Playing) this.broadcaster.leaveRoom(game.code, p.name);
-            else if (p.status === PlayerStatus.Lobby) p.status = PlayerStatus.Playing;
+            // kick out people who potentially AFK:d on game finished screen
+            if (p.status === PlayerStatus.Playing) {
+                this.broadcaster.leaveRoom(game.code, p.name);
+                game.players.delete(p.id);
+            } else if (p.status === PlayerStatus.Lobby) {
+                p.status = PlayerStatus.Playing;
+            }
         });
 
         // TODO: implement fetching questions from actual DB..

@@ -69,3 +69,20 @@ export function createQuizGame(overrides: Partial<Game> = {}): Game {
         ...overrides,
     };
 }
+
+export function createGameWithEmptyRounds(overrides: Partial<Game> = {}): Game {
+    const settings = createSettings();
+    return {
+        code: codeid(),
+        settings,
+        players: new Map(),
+        currentRoundIndex: 0,
+        phase: GamePhase.Lobby,
+        hostId: nanoid(),
+        modeState: {
+            mode: GameMode.Quiz,
+            rounds: [],
+        },
+        ...overrides,
+    };
+}
