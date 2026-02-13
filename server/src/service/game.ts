@@ -14,7 +14,7 @@ export class GameService {
     async startGame(code: string, hostId: string): Promise<void> {
         const game = this.getGameOrThrow(code);
 
-        if (hostId !== game.hostId) throw new HttpError("Only host can start game", 403); // TODO: test this case
+        if (hostId !== game.hostId) throw new HttpError("Only host can start game", 403);
         if (game.phase !== GamePhase.Lobby) throw new HttpError("Game already started", 400);
 
         const mode = this.modeProvider.getMode(game.modeState.mode);

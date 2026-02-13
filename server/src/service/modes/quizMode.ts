@@ -96,15 +96,24 @@ export class QuizGameMode implements GameModeStrategy {
     }
 
     submitAnswer(game: Game, playerId: string, answer: number): void {
+        if (game.players.get(playerId)!.status !== PlayerStatus.Playing) {
+            throw new HttpError("You have to be in the game to answer", 403);
+        }
+
         if (game.phase !== GamePhase.Playing) {
             throw new HttpError("Can only submit answer during round", 409);
         }
+        if (answer < 0 || answer > 100) throw new HttpError("Invalid answer", 400);
 
         const round = game.modeState.rounds[game.currentRoundIndex]!;
+
+        if (round.answers.has(playerId)) throw new HttpError("Can only answer once per round", 409);
+
         const correctAnswer = round.question.answer;
         const score = Math.abs(correctAnswer - answer);
 
         round.answers.set(playerId, answer);
+        round.scores.set(playerId, score);
         game.players.get(playerId)!.score += score;
     }
 
