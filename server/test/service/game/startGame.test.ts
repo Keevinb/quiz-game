@@ -88,3 +88,21 @@ test("startGame throws HttpError with status 400 if game isn't in lobby phase wh
         expect((error as HttpError).statusCode).toBe(400);
     }
 });
+
+test("startGame throws HttpError with status 403 if playerId != hostId", async () => {
+    const gameManager = new GameManager();
+    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const gameService = new GameService(gameManager, modeProvider);
+    const game = createQuizGame();
+    gameManager.create(game.code, game);
+
+    const invalidHostId = "abcd";
+
+    try {
+        await gameService.startGame(game.code, invalidHostId);
+        expect.fail("Expected HttpError to be thrown");
+    } catch (error) {
+        expect(error).toBeInstanceOf(HttpError);
+        expect((error as HttpError).statusCode).toBe(403);
+    }
+});
