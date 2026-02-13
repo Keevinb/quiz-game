@@ -1,17 +1,19 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { GameService } from "../../../src/service/game";
 import { GameManager } from "../../../src/service/gameManager";
 import { GameModeProvider } from "../../../src/service/gameModeProvider";
 import { createMockBroadcaster } from "../../setup/mocks";
 import { createPlayer, createQuizGame } from "../../setup/factories";
 import { HttpError } from "../../../src/router/httpError";
-import { GameMode, GamePhase } from "../../../../shared/game/model";
-import { QuizModeState } from "../../../src/model/game";
 
 // Happy paths
 test("startGame correctly starts the game", async () => {
+    const modeSpy = { initialize: vi.fn(), startGame: vi.fn() };
+    const modeProvider = {
+        getMode: vi.fn().mockReturnValue(modeSpy),
+    } as unknown as GameModeProvider;
+
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer();
@@ -20,15 +22,12 @@ test("startGame correctly starts the game", async () => {
 
     await gameService.startGame(game.code, game.hostId);
 
-    const startedGame = gameManager.get(game.code);
-    expect(startedGame).toBeDefined();
+    expect(modeSpy.initialize).toHaveBeenCalledOnce();
+    expect(modeSpy.initialize).toHaveBeenCalledWith(game);
 
-    const modeState = startedGame!.modeState as QuizModeState;
-
-    expect(modeState).toBeDefined();
-    expect(startedGame!.phase).toBe(GamePhase.Playing);
-    expect(modeState.mode).toBe(GameMode.Quiz);
-    expect(modeState.rounds.length).toBeGreaterThan(0);
+    expect(modeSpy.startGame).toHaveBeenCalledAfter(modeSpy.initialize);
+    expect(modeSpy.startGame).toHaveBeenCalledOnce();
+    expect(modeSpy.startGame).toHaveBeenCalledWith(game);
 });
 
 // // Error paths
