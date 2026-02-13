@@ -18,12 +18,12 @@ test("/game/settings correctly updates settings and broadcast them", async () =>
 
     const settings = createSettings({ roundCount: 21, roundDurationSeconds: 45 });
     const mode = GameMode.Interval;
-    const settingsRequest: SettingsRequest = { hostId: body1.hostId, mode, settings };
+    const settingsRequest: SettingsRequest = { mode, settings };
 
     // change setting using the same agent which will have the hosts' id stored in it's session
     const res2 = await agent.post(`/game/settings/${body1.code}`).send(settingsRequest);
 
-    expect(res2.status).toBe(200);
+    expect(res2.status).toBe(204);
     expect(broadcastSpy).toHaveBeenCalledOnce();
     expect(broadcastSpy).toHaveBeenCalledWith(body1.code, "settings-updated", mode, settings);
 });
@@ -32,12 +32,11 @@ test("/game/settings correctly updates settings and broadcast them", async () =>
 test("/game/settings returns 404 if game is not found", async () => {
     const agent = SuperTest.agent(app);
 
-    const res1 = await agent.post("/game/create").send();
-    const body1 = res1.body as CreateResponse;
+    await agent.post("/game/create").send();
 
     const settings = createSettings();
     const mode = GameMode.Interval;
-    const settingsRequest: SettingsRequest = { hostId: body1.hostId, mode, settings };
+    const settingsRequest: SettingsRequest = { mode, settings };
 
     const invalidCode = "1111";
     const res2 = await agent.post(`/game/settings/${invalidCode}`).send(settingsRequest);
@@ -55,37 +54,32 @@ test("/game/settings returns 403 if hostId is wrong", async () => {
 
     const settings = createSettings();
     const mode = GameMode.Interval;
-    const wrongHostId = "1111";
-    const settingsRequest: SettingsRequest = { hostId: wrongHostId, mode, settings };
+    const settingsRequest: SettingsRequest = { mode, settings };
 
-    // join the game with player agent
-    const playerAgent = SuperTest.agent(app);
-    await playerAgent.post(`/game/join/${body1.code}`).send({ playerName: "Kevin" });
+    // join the game with not host agent
+    const notHostAgent = SuperTest.agent(app);
+    await notHostAgent.post(`/game/join/${body1.code}`).send({ playerName: "Kevin" });
 
     // try to start the game with player agent which will use the players' session and the playerId stored in their session
-    const res2 = await playerAgent.post(`/game/settings/${body1.code}`).send(settingsRequest);
+    const res2 = await notHostAgent.post(`/game/settings/${body1.code}`).send(settingsRequest);
 
     expect(res2.status).toBe(403);
     expect((res2.body as ErrorResponse).error).toBeDefined();
 });
 
 test("/game/settings returns 400 if settings are invalid", async () => {
-    const agent = SuperTest.agent(app);
+    const hostAgent = SuperTest.agent(app);
 
-    const res1 = await agent.post("/game/create").send();
+    const res1 = await hostAgent.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 
     const invalidSettings = createSettings({
         roundCount: MIN_ROUNDS - 1,
     });
     const mode = GameMode.Interval;
-    const settingsRequest: SettingsRequest = {
-        hostId: body1.hostId,
-        mode,
-        settings: invalidSettings,
-    };
+    const settingsRequest: SettingsRequest = { mode, settings: invalidSettings };
 
-    const res2 = await agent.post(`/game/settings/${body1.code}`).send(settingsRequest);
+    const res2 = await hostAgent.post(`/game/settings/${body1.code}`).send(settingsRequest);
 
     expect(res2.status).toBe(400);
     expect((res2.body as ErrorResponse).error).toBeDefined();

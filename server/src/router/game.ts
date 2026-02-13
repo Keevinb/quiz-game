@@ -74,7 +74,7 @@ gameRouter.post(
         const settings = req.body.settings;
 
         lobbyService.updateSettings(code, req.session.playerId!, mode, settings);
-        res.status(200).send(); // TODO: use 204 No Content
+        res.status(204).send();
     }),
 );
 
