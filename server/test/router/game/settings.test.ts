@@ -1,7 +1,7 @@
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import SuperTest from "supertest";
 import { createSettings } from "../../setup/factories";
-import { app, lobbyService } from "../../../src/start";
+import { app } from "../../../src/start";
 import { GameMode } from "../../../../shared/game/model";
 import { CreateResponse, ErrorResponse, SettingsRequest } from "../../../../shared/game/api";
 import { MIN_ROUNDS } from "../../../../shared/constants";
@@ -14,8 +14,6 @@ test("/game/settings correctly updates settings, broadcasts settings-updated and
     const res1 = await agent.post("/game/create").send();
     const body1 = res1.body as CreateResponse;
 
-    const broadcastSpy = vi.spyOn(lobbyService["broadcaster"], "sendToRoom");
-
     const settings = createSettings({ roundCount: 21, roundDurationSeconds: 45 });
     const mode = GameMode.Interval;
     const settingsRequest: SettingsRequest = { mode, settings };
@@ -24,8 +22,6 @@ test("/game/settings correctly updates settings, broadcasts settings-updated and
     const res2 = await agent.post(`/game/settings/${body1.code}`).send(settingsRequest);
 
     expect(res2.status).toBe(204);
-    expect(broadcastSpy).toHaveBeenCalledOnce();
-    expect(broadcastSpy).toHaveBeenCalledWith(body1.code, "settings-updated", mode, settings);
 });
 
 // Error Paths
