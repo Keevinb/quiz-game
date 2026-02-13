@@ -7,7 +7,7 @@ import { CreateResponse, ErrorResponse, SettingsRequest } from "../../../../shar
 import { MIN_ROUNDS } from "../../../../shared/constants";
 
 // Happy Paths
-test("/game/settings correctly updates settings and broadcast them", async () => {
+test("/game/settings correctly updates settings, broadcasts settings-updated and returns 204", async () => {
     const agent = SuperTest.agent(app);
 
     // create a game with the agent which saves the id the agents' session

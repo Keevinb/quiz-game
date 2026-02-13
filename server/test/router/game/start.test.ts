@@ -1,13 +1,15 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import SuperTest from "supertest";
 
-import { app, gameService } from "../../../src/start";
+import { app, gameService, lobbyService } from "../../../src/start";
 import { ErrorResponse, CreateResponse } from "../../../../shared/game/api";
 import { GamePhase } from "../../../../shared/game/model";
 
 // Happy Paths
-test("/game/start correctly allows host to start game returns 200", async () => {
+test("/game/start correctly allows host to start game returns 204 and broadcasts game-started", async () => {
     const hostAgent = SuperTest.agent(app);
+
+    const broadcastSpy = vi.spyOn(lobbyService["broadcaster"], "sendToRoom");
 
     // create game using host agent saving the hosts playerId in session
     const res1 = await hostAgent.post("/game/create").send();
@@ -20,13 +22,24 @@ test("/game/start correctly allows host to start game returns 200", async () => 
     // start game using host agent which will using the hosts' saved playerId from session
     const res = await hostAgent.post(`/game/start/${code}`).send();
 
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(204);
 
     const game = gameService["gameManager"].get(code);
 
     expect(game).toBeDefined();
+
+    const round = game!.modeState.rounds[game!.currentRoundIndex]!;
+
     expect(game!.phase).toBe(GamePhase.Playing);
     expect(game!.modeState.rounds.length).toBeGreaterThan(0);
+
+    expect(broadcastSpy).toHaveBeenCalledTimes(2);
+    expect(broadcastSpy).toHaveBeenCalledWith(
+        code,
+        "game-started",
+        round.question.text,
+        round.endsAt,
+    );
 });
 
 // Error Paths

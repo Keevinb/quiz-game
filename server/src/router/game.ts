@@ -61,7 +61,7 @@ gameRouter.post(
         const code = req.params.code;
 
         await gameService.startGame(code, req.session.playerId!);
-        res.status(200).send(); // TODO: use 204 No Content
+        res.status(204).send();
     }),
 );
 
