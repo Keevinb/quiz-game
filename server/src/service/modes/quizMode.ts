@@ -46,7 +46,9 @@ export class QuizGameMode implements GameModeStrategy {
         if (game.phase !== GamePhase.Lobby) {
             throw new HttpError("Game can only be started from lobby", 400);
         }
-        if (game.players.size < 1) throw new HttpError("No players in game", 400);
+        if (!this.hasActivePlayers(game)) {
+            throw new HttpError("No players in game", 400);
+        }
 
         game.phase = GamePhase.Playing;
 
@@ -79,7 +81,9 @@ export class QuizGameMode implements GameModeStrategy {
         if (game.phase !== GamePhase.RoundResult) {
             throw new HttpError("Can't start next round", 400);
         }
-        if (game.players.size < 1) throw new HttpError("No players in game", 400);
+        if (!this.hasActivePlayers(game)) {
+            throw new HttpError("No players in game", 400);
+        }
 
         game.phase = GamePhase.Playing;
         game.currentRoundIndex++;
@@ -186,5 +190,9 @@ export class QuizGameMode implements GameModeStrategy {
             round.scores.set(playerId, score);
             player.score += score;
         }
+    }
+
+    private hasActivePlayers(game: Game): boolean {
+        return [...game.players.values()].some((p) => p.status === PlayerStatus.Playing);
     }
 }

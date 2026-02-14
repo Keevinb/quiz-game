@@ -9,7 +9,7 @@ const quizMode = new QuizGameMode(createMockBroadcaster());
 
 // Happy paths
 test("quizMode:startGame moves phase to playing and broadcasts game-started event", () => {
-    const player = createPlayer();
+    const player = createPlayer({ status: PlayerStatus.Playing });
     const game = createQuizGame({
         players: new Map([[player.id, player]]),
     });
@@ -38,7 +38,7 @@ test("quizMode:startGame moves phase to playing and broadcasts game-started even
 test("quizMode:startGame ends round automatically after timer expires", () => {
     vi.useFakeTimers();
 
-    const player = createPlayer();
+    const player = createPlayer({ status: PlayerStatus.Playing });
     const game = createQuizGame({
         players: new Map([[player.id, player]]),
     });
