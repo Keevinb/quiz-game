@@ -25,7 +25,7 @@ export class QuizGameMode implements GameModeStrategy {
         });
 
         // TODO: implement fetching questions from actual DB..
-        await new Promise((resolve) => setTimeout(resolve, 300)); // simulate DB latency
+        await new Promise((resolve) => setTimeout(resolve, 100)); // simulate DB latency
         const rounds: Round[] = [];
         for (let i = 0; i < game.settings.roundCount; i++) {
             rounds.push({
