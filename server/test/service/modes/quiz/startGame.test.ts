@@ -8,7 +8,7 @@ import { HttpError } from "../../../../src/router/httpError";
 const quizMode = new QuizGameMode(createMockBroadcaster());
 
 // Happy paths
-test("quizMode:startGame moves phase to playing and broadcasts game-started event", () => {
+test("QuizGameMode startGame moves phase to playing and broadcasts game-started event", () => {
     const player = createPlayer({ status: PlayerStatus.Playing });
     const game = createQuizGame({
         players: new Map([[player.id, player]]),
@@ -35,7 +35,7 @@ test("quizMode:startGame moves phase to playing and broadcasts game-started even
     );
 });
 
-test("quizMode:startGame ends round automatically after timer expires", () => {
+test("QuizGameMode startGame ends round automatically after timer expires", () => {
     vi.useFakeTimers();
 
     const player = createPlayer({ status: PlayerStatus.Playing });
@@ -56,7 +56,7 @@ test("quizMode:startGame ends round automatically after timer expires", () => {
 });
 
 // // Error paths
-test("quizMode:startGame throws HttpError with status 400 if phase isn't lobby", () => {
+test("QuizGameMode startGame throws HttpError with status 400 if phase isn't lobby", () => {
     const player = createPlayer({ status: PlayerStatus.Playing });
     const playingGame = createQuizGame({
         phase: GamePhase.Playing,
@@ -98,11 +98,25 @@ test("quizMode:startGame throws HttpError with status 400 if phase isn't lobby",
     }
 });
 
-test("quizMode:startGame throws HttpError with status 400 if there are no players in game", () => {
-    const game = createQuizGame();
+test("QuizGameMode startGame throws HttpError with status 400 if there are no players in game", () => {
+    const noPlayersGame = createQuizGame();
 
     try {
-        quizMode.startGame(game);
+        quizMode.startGame(noPlayersGame);
+        expect.fail("Expected HttpError");
+    } catch (error) {
+        expect(error).toBeInstanceOf(HttpError);
+        expect((error as HttpError).statusCode).toBe(400);
+    }
+
+    const player = createPlayer({ status: PlayerStatus.Lobby });
+    const onlyLobbyPlayersGame = createQuizGame({
+        phase: GamePhase.RoundResult,
+        players: new Map([[player.id, player]]),
+    });
+
+    try {
+        quizMode.startRound(onlyLobbyPlayersGame);
         expect.fail("Expected HttpError");
     } catch (error) {
         expect(error).toBeInstanceOf(HttpError);
