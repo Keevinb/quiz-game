@@ -8,7 +8,7 @@ import { HttpError } from "../../../../src/router/httpError";
 const quizMode = new QuizGameMode(createMockBroadcaster());
 
 // Happy paths
-test("quizMode:submitAnswer add answer to round answers, calc. score -> put in round scores and add to total score", () => {
+test("QuizGameMode submitAnswer add answer to round answers, calc. score -> put in round scores and add to total score", () => {
     const player = createPlayer({ score: 5, status: PlayerStatus.Playing });
     const extraPlayer = createPlayer({ status: PlayerStatus.Playing });
     const game = createQuizGame({
@@ -35,8 +35,30 @@ test("quizMode:submitAnswer add answer to round answers, calc. score -> put in r
     expect(broadcastSpy).toHaveBeenCalledWith(game.code, "player-answered", player.id);
 });
 
+test("QuizGameMode submitAnswer correct answer gives score of -10", () => {
+    const player = createPlayer({ score: 5, status: PlayerStatus.Playing });
+    const extraPlayer = createPlayer({ status: PlayerStatus.Playing });
+    const game = createQuizGame({
+        phase: GamePhase.Playing,
+        players: new Map([
+            [player.id, player],
+            [extraPlayer.id, extraPlayer],
+        ]),
+        currentRoundIndex: 1, // correct answer is 1 for this question
+    });
+
+    quizMode.submitAnswer(game, player.id, 1);
+
+    const round = game.modeState.rounds[game.currentRoundIndex]!;
+
+    expect(round).toBeDefined();
+    expect(player.score).toBe(-5); // 5 + (-10) = -5,
+    expect(round.answers.get(player.id)).toBe(1);
+    expect(round.scores.get(player.id)).toBe(-10);
+});
+
 // // Error paths
-test("quizMode:submitAnswer throws HttpError with status 403 if player's status isn't Playing", () => {
+test("QuizGameMode submitAnswer throws HttpError with status 403 if player's status isn't Playing", () => {
     const player = createPlayer({ status: PlayerStatus.Lobby });
     const game = createQuizGame({
         phase: GamePhase.Playing,
@@ -52,7 +74,7 @@ test("quizMode:submitAnswer throws HttpError with status 403 if player's status 
     }
 });
 
-test("quizMode:submitAnswer throws HttpError with status 409 if phase isn't Playing", () => {
+test("QuizGameMode submitAnswer throws HttpError with status 409 if phase isn't Playing", () => {
     const player = createPlayer({ status: PlayerStatus.Playing });
     const lobbyGame = createQuizGame({
         phase: GamePhase.Lobby,
@@ -94,7 +116,7 @@ test("quizMode:submitAnswer throws HttpError with status 409 if phase isn't Play
     }
 });
 
-test("quizMode:submitAnswer throws HttpError with status 400 if answer isn't 0-100", () => {
+test("QuizGameMode submitAnswer throws HttpError with status 400 if answer isn't 0-100", () => {
     const player = createPlayer({ status: PlayerStatus.Playing });
     const game = createQuizGame({
         phase: GamePhase.Playing,
@@ -118,7 +140,7 @@ test("quizMode:submitAnswer throws HttpError with status 400 if answer isn't 0-1
     }
 });
 
-test("quizMode:submitAnswer throws HttpError with status 409 if player answer same question twice", () => {
+test("QuizGameMode submitAnswer throws HttpError with status 409 if player answer same question twice", () => {
     const player = createPlayer({ status: PlayerStatus.Playing });
     const game = createQuizGame({
         phase: GamePhase.Playing,

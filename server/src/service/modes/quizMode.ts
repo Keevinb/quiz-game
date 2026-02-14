@@ -1,3 +1,4 @@
+import { DEFAULT_ANSWER } from "../../../../shared/constants.js";
 import { GamePhase, PlayerStatus } from "../../../../shared/game/model.js";
 import type { Game, Round } from "../../model/game.js";
 import { Difficulty } from "../../model/question.js";
@@ -129,7 +130,7 @@ export class QuizGameMode implements GameModeStrategy {
         if (round.answers.has(playerId)) throw new HttpError("Can only answer once per round", 409);
 
         const correctAnswer = round.question.answer;
-        const score = Math.abs(correctAnswer - answer);
+        const score = correctAnswer === answer ? -10 : Math.abs(correctAnswer - answer);
 
         round.answers.set(playerId, answer);
         round.scores.set(playerId, score);
@@ -185,8 +186,10 @@ export class QuizGameMode implements GameModeStrategy {
             if (player.status !== PlayerStatus.Playing) continue;
             if (round.answers.has(playerId)) continue;
 
-            const score = Math.abs(correctAnswer - 0);
-            round.answers.set(playerId, 0);
+            const score =
+                correctAnswer === DEFAULT_ANSWER ? -10 : Math.abs(correctAnswer - DEFAULT_ANSWER);
+
+            round.answers.set(playerId, DEFAULT_ANSWER);
             round.scores.set(playerId, score);
             player.score += score;
         }
