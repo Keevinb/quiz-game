@@ -1,5 +1,5 @@
 import { customAlphabet, nanoid } from "nanoid";
-import type { Broadcaster } from "../realtime/broadcaster.js";
+import type { Broadcaster } from "../broadcast/broadcaster.js";
 import type { GameManager } from "./gameManager.js";
 import {
     CODE_ALPHABET,

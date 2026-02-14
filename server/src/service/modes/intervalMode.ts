@@ -1,5 +1,5 @@
 import type { Game } from "../../model/game.js";
-import type { Broadcaster } from "../../realtime/broadcaster.js";
+import type { Broadcaster } from "../../broadcast/broadcaster.js";
 import type { GameModeStrategy } from "./gameModeStrategy.js";
 
 // TODO: implement

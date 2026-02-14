@@ -1,4 +1,4 @@
-import { Broadcaster } from "../../src/realtime/broadcaster";
+import { Broadcaster } from "../../src/broadcast/broadcaster";
 
 export function createMockBroadcaster(overrides: Partial<Broadcaster> = {}): Broadcaster {
     return {

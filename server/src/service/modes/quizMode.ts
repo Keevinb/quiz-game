@@ -2,7 +2,7 @@ import { DEFAULT_ANSWER } from "../../../../shared/constants.js";
 import { GamePhase, PlayerStatus } from "../../../../shared/game/model.js";
 import type { Game, Round } from "../../model/game.js";
 import { Difficulty } from "../../model/question.js";
-import type { Broadcaster } from "../../realtime/broadcaster.js";
+import type { Broadcaster } from "../../broadcast/broadcaster.js";
 import { HttpError } from "../../router/httpError.js";
 import type { GameModeStrategy } from "./gameModeStrategy.js";
 

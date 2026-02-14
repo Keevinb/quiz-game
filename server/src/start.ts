@@ -2,7 +2,7 @@ import express from "express";
 import { gameRouter, initGameRouter } from "./router/game.js";
 import { createServer } from "http";
 import { Server } from "socket.io";
-import { SocketIOManager } from "./realtime/socketIOManager.js";
+import { SocketIOManager } from "./broadcast/socketIOManager.js";
 import type { ClientEvents, ServerEvents } from "../../shared/events.js";
 import { ErrorHandler } from "./middleware/errorHandler.js";
 import { GameManager } from "./service/gameManager.js";

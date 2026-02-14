@@ -1,5 +1,5 @@
 import { GameMode } from "../../../shared/game/model.js";
-import type { Broadcaster } from "../realtime/broadcaster.js";
+import type { Broadcaster } from "../broadcast/broadcaster.js";
 import type { GameModeStrategy } from "./modes/gameModeStrategy.js";
 import { IntervalGameMode } from "./modes/intervalMode.js";
 import { QuizGameMode } from "./modes/quizMode.js";
