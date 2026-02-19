@@ -1,10 +1,12 @@
 import { DEFAULT_ANSWER } from "../../../../shared/constants.js";
 import { GamePhase, PlayerStatus } from "../../../../shared/game/model.js";
 import type { Game, Round } from "../../model/game.js";
-import { Difficulty } from "../../model/question.js";
+import { type Question } from "../../model/question.js";
 import type { Broadcaster } from "../../broadcast/broadcaster.js";
 import { HttpError } from "../../router/httpError.js";
 import type { GameModeStrategy } from "./gameModeStrategy.js";
+import { QuestionService } from "../question.js";
+import type { IQuestionService } from "../questionInterface.js";
 
 export class QuizGameMode implements GameModeStrategy {
     constructor(private broadcaster: Broadcaster) {}
@@ -25,16 +27,14 @@ export class QuizGameMode implements GameModeStrategy {
         });
 
         // TODO: implement fetching questions from actual DB..
-        await new Promise((resolve) => setTimeout(resolve, 100)); // simulate DB latency
+
+        const questionService: IQuestionService = new QuestionService();
+        const questions: Question[] = await questionService.getNQuestions(game.settings.roundCount);
+
         const rounds: Round[] = [];
         for (let i = 0; i < game.settings.roundCount; i++) {
             rounds.push({
-                question: {
-                    id: i,
-                    text: `question ${i}?`,
-                    answer: i,
-                    difficulty: Difficulty.Easy,
-                },
+                question: questions[i]!,
                 answers: new Map(),
                 scores: new Map(),
                 endsAt: 0,
