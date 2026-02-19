@@ -4,5 +4,6 @@ declare namespace NodeJS {
         CLIENT_URL: string;
         DATABASE_URL: string;
         PORT: number;
+        NODE_ENV: string;
     }
 }

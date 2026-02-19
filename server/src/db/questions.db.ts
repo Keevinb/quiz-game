@@ -8,10 +8,10 @@ import {
 import { sequelize } from "./conn.js";
 import { Difficulty, type Question } from "../model/question.js";
 
-export class QuestionModel extends Model<
-    InferAttributes<QuestionModel>,
-    InferCreationAttributes<QuestionModel>
-> implements Question {
+export class QuestionModel
+    extends Model<InferAttributes<QuestionModel>, InferCreationAttributes<QuestionModel>>
+    implements Question
+{
     declare id: CreationOptional<number>;
     declare text: string;
     declare answer: number;
@@ -31,9 +31,9 @@ QuestionModel.init(
         },
         answer: {
             type: DataTypes.INTEGER,
-            validate:{
-                min:0,
-                max:100
+            validate: {
+                min: 0,
+                max: 100,
             },
             allowNull: false,
         },

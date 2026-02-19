@@ -13,14 +13,14 @@ export class QuestionService implements IQuestionService {
             limit: n,
         });
     }
-    async getNDifficultyQuestions(n: number, difficulty: Difficulty): Promise<Question[]>{
+    async getNDifficultyQuestions(n: number, difficulty: Difficulty): Promise<Question[]> {
         return QuestionModel.findAll({
             order: sequelize.random(),
             limit: n,
-            where:{
-                difficulty: difficulty
-            }
-        })
+            where: {
+                difficulty: difficulty,
+            },
+        });
     }
     async addQuestion(text: string, answer: number, difficulty: Difficulty): Promise<Question> {
         return QuestionModel.create({

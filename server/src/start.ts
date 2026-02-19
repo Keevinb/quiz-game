@@ -15,7 +15,7 @@ import session from "express-session";
 
 const EightHours = 8 * 60 * 60 * 1000;
 
-if(!process.env.CLIENT_URL){
+if (!process.env.CLIENT_URL) {
     throw new Error("CLIENT_URL environment variable is not defined");
 }
 export const app = express();
