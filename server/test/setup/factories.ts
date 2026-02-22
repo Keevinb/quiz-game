@@ -13,7 +13,7 @@ import {
 } from "../../../shared/game/model";
 import { customAlphabet, nanoid } from "nanoid";
 import { Game, Round } from "../../src/model/game";
-import { Difficulty } from "../../src/model/question";
+import { Difficulty } from "../../../shared/question";
 
 const codeid = customAlphabet(CODE_ALPHABET, CODE_LENGTH);
 

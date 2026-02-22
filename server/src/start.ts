@@ -13,6 +13,7 @@ import cors from "cors";
 import createMemoryStore from "memorystore";
 import session from "express-session";
 import { QuestionService } from "./service/question.js";
+import { adminRouter, initAdminRouter } from "./router/admin.js";
 
 const EightHours = 8 * 60 * 60 * 1000;
 
@@ -34,6 +35,7 @@ export const gameService = new GameService(gameManager, gameModeProvider);
 export const lobbyService = new LobbyService(broadcaster, gameManager);
 
 initGameRouter(lobbyService, gameService);
+initAdminRouter(questionService);
 
 const MemoryStore = createMemoryStore(session);
 
@@ -51,5 +53,6 @@ app.use(
 
 app.use(express.json());
 app.use("/game", gameRouter);
+app.use("/admin", adminRouter);
 //ErrorHandler must be at the end of file
 app.use(ErrorHandler);

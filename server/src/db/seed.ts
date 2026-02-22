@@ -1,4 +1,4 @@
-import { Difficulty } from "../model/question.js";
+import { Difficulty } from "../../../shared/question.js";
 import { sequelize } from "./conn.js";
 import { QuestionModel } from "./questions.db.js";
 import questions from "./questions.json" with { type: "json" };

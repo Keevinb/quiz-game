@@ -1,6 +1,6 @@
 import { sequelize } from "../db/conn.js";
 import { QuestionModel } from "../db/questions.db.js";
-import type { Difficulty, Question } from "../model/question.js";
+import type { Difficulty, Question } from "../../../shared/question.js";
 import type { IQuestionService } from "./questionInterface.js";
 
 export class QuestionService implements IQuestionService {

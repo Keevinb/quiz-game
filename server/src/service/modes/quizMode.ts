@@ -1,7 +1,7 @@
 import { DEFAULT_ANSWER } from "../../../../shared/constants.js";
 import { GamePhase, PlayerStatus } from "../../../../shared/game/model.js";
 import type { Game, Round } from "../../model/game.js";
-import { type Question } from "../../model/question.js";
+import { type Question } from "../../../../shared/question.js";
 import type { Broadcaster } from "../../broadcast/broadcaster.js";
 import { HttpError } from "../../router/httpError.js";
 import type { GameModeStrategy } from "./gameModeStrategy.js";
