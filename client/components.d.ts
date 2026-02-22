@@ -18,6 +18,7 @@ declare module 'vue' {
     PlayerList: typeof import('./src/components/PlayerList.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    Slider: typeof import('./src/components/Slider.vue')['default']
     VirtualScroller: typeof import('primevue/virtualscroller')['default']
   }
 }
