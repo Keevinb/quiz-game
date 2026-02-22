@@ -13,3 +13,5 @@ export interface QuestionRequest {
 export interface QuestionResponse {
     question: Question;
 }
+
+export interface UpdateQuestionRequest extends Partial<QuestionRequest> {}

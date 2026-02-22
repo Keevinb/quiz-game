@@ -9,4 +9,6 @@ export interface IQuestionService {
     getNDifficultyQuestions(n: number, difficulty: Difficulty): Promise<Question[]>;
     // Adds a new question to the database. Returns the new instance
     addQuestion(text: string, answer: number, difficulty: Difficulty): Promise<Question>;
+    updateQuestion(id: number, updates: Partial<Omit<Question, "id">>): Promise<Question>;
+    deleteQuestion(id: number): Promise<void>;
 }

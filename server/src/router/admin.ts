@@ -7,8 +7,10 @@ import type {
     QuestionRequest,
     QuestionResponse,
     QuestionsResponse,
+    UpdateQuestionRequest,
 } from "../../../shared/admin/api.js";
 import { requireAdmin } from "../middleware/requireAdmin.js";
+import { HttpError } from "./httpError.js";
 
 let questionService: IQuestionService;
 
@@ -30,7 +32,7 @@ adminRouter.get(
     }),
 );
 
-adminRouter.put(
+adminRouter.post(
     "/question",
     requireAdmin,
     asyncHandler(
@@ -38,13 +40,45 @@ adminRouter.put(
             req: Request<never, never, QuestionRequest>,
             res: Response<QuestionResponse | ErrorResponse>,
         ) => {
-            const text = req.body.text;
-            const answer = req.body.answer;
-            const difficulty = req.body.difficulty;
+            const { text, answer, difficulty } = req.body;
 
             const question = await questionService.addQuestion(text, answer, difficulty);
+            res.status(201).send({ question });
+        },
+    ),
+);
 
+adminRouter.patch(
+    "/question/:id",
+    requireAdmin,
+    asyncHandler(
+        async (
+            req: Request<{ id: string }, never, UpdateQuestionRequest>,
+            res: Response<QuestionResponse | ErrorResponse>,
+        ) => {
+            const id = parseId(req.params.id);
+
+            const question = await questionService.updateQuestion(id, req.body);
             res.status(200).send({ question });
         },
     ),
 );
+
+adminRouter.delete(
+    "/question/:id",
+    requireAdmin,
+    asyncHandler(
+        async (req: Request<{ id: string }, never, never>, res: Response<ErrorResponse>) => {
+            const id = parseId(req.params.id);
+
+            await questionService.deleteQuestion(id);
+            res.status(204).send();
+        },
+    ),
+);
+
+function parseId(id: string): number {
+    const parsedId = parseInt(id);
+    if (isNaN(parsedId)) throw new HttpError("Invalid question id", 400);
+    return parsedId;
+}
