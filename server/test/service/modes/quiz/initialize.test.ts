@@ -4,8 +4,9 @@ import { createMockBroadcaster } from "../../../setup/mocks";
 import { createGameWithEmptyRounds, createPlayer } from "../../../setup/factories";
 import { PlayerStatus } from "../../../../../shared/game/model";
 import { HttpError } from "../../../../src/router/httpError";
+import { QuestionService } from "../../../../src/service/question";
 
-const quizMode = new QuizGameMode(createMockBroadcaster());
+const quizMode = new QuizGameMode(createMockBroadcaster(), new QuestionService());
 
 // Happy paths
 test("quizMode:initialize initalizes the game with rounds, kicks out players not in lobby", async () => {

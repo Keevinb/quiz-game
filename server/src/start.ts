@@ -12,6 +12,7 @@ import { GameModeProvider } from "./service/gameModeProvider.js";
 import cors from "cors";
 import createMemoryStore from "memorystore";
 import session from "express-session";
+import { QuestionService } from "./service/question.js";
 
 const EightHours = 8 * 60 * 60 * 1000;
 
@@ -24,9 +25,10 @@ export const io = new Server<ClientEvents, ServerEvents>(httpServer, {
     cors: { origin: process.env.CLIENT_URL },
 });
 export const broadcaster = new SocketIOManager(io);
-
 export const gameManager = new GameManager();
-export const gameModeProvider = new GameModeProvider(broadcaster);
+
+export const questionService = new QuestionService();
+export const gameModeProvider = new GameModeProvider(broadcaster, questionService);
 
 export const gameService = new GameService(gameManager, gameModeProvider);
 export const lobbyService = new LobbyService(broadcaster, gameManager);

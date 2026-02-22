@@ -5,11 +5,13 @@ import { type Question } from "../../model/question.js";
 import type { Broadcaster } from "../../broadcast/broadcaster.js";
 import { HttpError } from "../../router/httpError.js";
 import type { GameModeStrategy } from "./gameModeStrategy.js";
-import { QuestionService } from "../question.js";
 import type { IQuestionService } from "../questionInterface.js";
 
 export class QuizGameMode implements GameModeStrategy {
-    constructor(private broadcaster: Broadcaster) {}
+    constructor(
+        private broadcaster: Broadcaster,
+        private questionService: IQuestionService,
+    ) {}
 
     async initialize(game: Game): Promise<void> {
         if (game.players.size < 1) throw new HttpError("Can't start game without players", 400);
@@ -26,10 +28,9 @@ export class QuizGameMode implements GameModeStrategy {
             }
         });
 
-        // TODO: implement fetching questions from actual DB..
-
-        const questionService: IQuestionService = new QuestionService();
-        const questions: Question[] = await questionService.getNQuestions(game.settings.roundCount);
+        const questions: Question[] = await this.questionService.getNQuestions(
+            game.settings.roundCount,
+        );
 
         const rounds: Round[] = [];
         for (let i = 0; i < game.settings.roundCount; i++) {
