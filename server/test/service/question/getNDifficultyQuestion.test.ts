@@ -4,7 +4,7 @@ import { Difficulty } from "../../../../shared/question";
 
 const questionService = new QuestionService();
 
-test("QuestionService getNQuestions returns N random questions from DB", async () => {
+test("QuestionService getNDifficultyQuestions returns N random questions of correct difficulty from DB", async () => {
     const n = 3;
 
     const easyQuestions = await questionService.getNDifficultyQuestions(n, Difficulty.Easy);
