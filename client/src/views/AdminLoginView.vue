@@ -27,7 +27,7 @@ const invalidCredentials = ref(false);
 
 onMounted(() => {
     api.post("admin/verify").then((response) => {
-        if (response.status === 200) {
+        if (response.status === 204) {
             router.push("/admin");
         }
     });
@@ -68,12 +68,13 @@ function onFormSubmit() {
         username: username.value,
         password: password.value,
     })
-        .then((response) => {
-            invalidCredentials.value = false;
-            const token = response.data.token;
-            console.log(token);
-            localStorage.setItem("admin_token", token);
-            router.push("/admin");
+        .then((res) => {
+            if (res.status === 204) {
+                invalidCredentials.value = false;
+                router.push("/admin");
+            } else {
+                invalidCredentials.value = true;
+            }
         })
         .catch((error) => {
             invalidCredentials.value = true;
@@ -111,7 +112,7 @@ watch(password, () => {
             <InputText id="password" type="password" v-model="password" variant="filled" />
             <label for="password">Password</label>
             <Message v-if="emptyPassword" severity="error" size="small" variant="simple">
-                Username is required.</Message
+                Password is required.</Message
             >
         </IftaLabel>
         <Button @click="onFormSubmit()">Login</Button>

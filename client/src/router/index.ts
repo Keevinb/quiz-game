@@ -25,7 +25,7 @@ router.beforeEach(async (to, from, next) => {
     }
     try {
         const response = await api.post("/admin/verify");
-        if (response.status === 200) {
+        if (response.status === 204) {
             return next();
         } else {
             return next({ path: "/login" });

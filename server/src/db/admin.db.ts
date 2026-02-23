@@ -1,14 +1,10 @@
-import {
-    Model,
-    type InferAttributes,
-    type InferCreationAttributes,
-    DataTypes,
-} from "sequelize";
+import { Model, type InferAttributes, type InferCreationAttributes, DataTypes } from "sequelize";
 import { sequelize } from "./conn.js";
 
-export class AdminModel
-    extends Model<InferAttributes<AdminModel>, InferCreationAttributes<AdminModel>>
-{
+export class AdminModel extends Model<
+    InferAttributes<AdminModel>,
+    InferCreationAttributes<AdminModel>
+> {
     declare username: string;
     declare password: string;
 }

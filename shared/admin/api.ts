@@ -1,5 +1,10 @@
 import type { Difficulty, Question } from "../question.js";
 
+export interface LoginRequest {
+    username: string;
+    password: string;
+}
+
 export interface QuestionsResponse {
     questions: Question[];
 }

@@ -5,6 +5,7 @@ import asyncHandler from "express-async-handler";
 import type { ErrorResponse } from "../../../shared/game/api.js";
 import type { IQuestionService } from "../service/questionInterface.js";
 import type {
+    LoginRequest,
     QuestionRequest,
     QuestionResponse,
     QuestionsResponse,
@@ -22,39 +23,30 @@ export function initAdminRouter(admin: AdminService, question: IQuestionService)
 
 export const adminRouter = express.Router();
 
-// TODO: implement correct request and response interfaces
 adminRouter.post(
     "/login",
-    asyncHandler(
-        async (
-            req: Request<object, never, { username: string; password: string }>,
-            res: Response,
-        ) => {
-            const { username, password } = req.body;
-            await adminService.login(username, password);
-            req.session.admin = true;
-            res.status(200).send();
-        },
-    ),
+    asyncHandler(async (req: Request<never, never, LoginRequest>, res: Response<ErrorResponse>) => {
+        const { username, password } = req.body;
+        await adminService.login(username, password);
+        req.session.admin = true;
+        res.status(204).send();
+    }),
 );
 
-//TODO: implement correct request and response interfaces
 adminRouter.post(
     "/verify",
     requireAdmin,
     asyncHandler(async (_req: Request, res: Response) => {
-        res.status(200).send();
+        res.status(204).send();
     }),
 );
 
 adminRouter.post(
     "/logout",
     asyncHandler(async (_req: Request, res: Response) => {
-        res.status(200).send();
+        res.status(204).send();
     }),
 );
-
-// TODO: store admin bool in session from login endpoint
 
 adminRouter.get(
     "/question",
