@@ -4,8 +4,9 @@ import { createMockBroadcaster } from "../../../setup/mocks";
 import { createPlayer, createQuizGame } from "../../../setup/factories";
 import { GamePhase, PlayerStatus } from "../../../../../shared/game/model";
 import { HttpError } from "../../../../src/router/httpError";
+import { QuestionService } from "../../../../src/service/question";
 
-const quizMode = new QuizGameMode(createMockBroadcaster());
+const quizMode = new QuizGameMode(createMockBroadcaster(), new QuestionService());
 
 // Happy paths
 test("QuizGameMode submitAnswer add answer to round answers, calc. score -> put in round scores and add to total score", () => {

@@ -4,8 +4,9 @@ import { createMockBroadcaster } from "../../../setup/mocks";
 import { createPlayer, createQuizGame } from "../../../setup/factories";
 import { GamePhase, PlayerStatus } from "../../../../../shared/game/model";
 import { DEFAULT_ANSWER } from "../../../../../shared/constants";
+import { QuestionService } from "../../../../src/service/question";
 
-const quizMode = new QuizGameMode(createMockBroadcaster());
+const quizMode = new QuizGameMode(createMockBroadcaster(), new QuestionService());
 
 // Happy paths
 test("QuizGameMode endRound sets phase to RoundResult, sets default answers and broadcasts round-ended", () => {
