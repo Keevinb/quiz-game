@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { QuestionService } from "../../../src/service/question";
 import { Difficulty } from "../../../../shared/question";
 
-test("createQuestion successfully adds a new question to the database", async () => {
+test("addQuestion successfully adds a new question to the database", async () => {
     const questionService = new QuestionService();
     await questionService.addQuestion("testquestion", 40, Difficulty.Easy);
     const questions = await questionService.getAllQuestions();
@@ -17,7 +17,7 @@ test("createQuestion successfully adds a new question to the database", async ()
 });
 
 //TODO: Maybe change error to httperror?
-test("createQuestion fails to add question because answer is not within range 0-100", async () => {
+test("addQuestion fails to add question because answer is not within range 0-100", async () => {
     const questionService = new QuestionService();
     try {
         await questionService.addQuestion("testquestion", 101, Difficulty.Easy);
