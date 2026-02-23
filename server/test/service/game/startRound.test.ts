@@ -6,6 +6,7 @@ import { createMockBroadcaster } from "../../setup/mocks";
 import { createPlayer, createQuizGame } from "../../setup/factories";
 import { HttpError } from "../../../src/router/httpError";
 import { GamePhase, PlayerStatus } from "../../../../shared/game/model";
+import { QuestionService } from "../../../src/service/question";
 
 // Happy paths
 test("GameService startRound calls mode.startRound with correct args", async () => {
@@ -30,7 +31,7 @@ test("GameService startRound calls mode.startRound with correct args", async () 
 // // Error paths
 test("GameService startRound throws HttpError with status 404 if game doesn't exist", async () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer({ status: PlayerStatus.Playing });
@@ -53,7 +54,7 @@ test("GameService startRound throws HttpError with status 404 if game doesn't ex
 
 test("GameService startRound throws HttpError with status 403 if playerId != hostId", async () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer({ status: PlayerStatus.Playing });

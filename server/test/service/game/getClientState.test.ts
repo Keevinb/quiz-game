@@ -6,11 +6,12 @@ import { GameMode, GamePhase, PlayerStatus } from "../../../../shared/game/model
 import { createMockBroadcaster } from "../../setup/mocks";
 import { createPlayer, createQuizGame } from "../../setup/factories";
 import { HttpError } from "../../../src/router/httpError";
+import { QuestionService } from "../../../src/service/question";
 
 // Happy paths
 test("getClientState returns QuizPlaying state for active quiz game", () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer({
@@ -33,7 +34,7 @@ test("getClientState returns QuizPlaying state for active quiz game", () => {
 // Error paths
 test("getClientState returns HttpError with status 404 when game doesn't exist", () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const game = createQuizGame();
@@ -51,7 +52,7 @@ test("getClientState returns HttpError with status 404 when game doesn't exist",
 
 test("getClientState returns HttpError with status 403 when playerId/hostId is invalid", () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const game = createQuizGame();
