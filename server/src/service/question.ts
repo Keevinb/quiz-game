@@ -20,10 +20,10 @@ export class QuestionService implements IQuestionService {
         return QuestionModel.findAll({
             order: sequelize.random(),
             limit: n,
-            where: {
-                difficulty: difficulty,
-            },
-        });
+            where:{
+                difficulty: difficulty
+            }
+        })
     }
 
     async addQuestion(text: string, answer: number, difficulty: Difficulty): Promise<Question> {

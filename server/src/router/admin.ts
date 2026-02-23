@@ -1,4 +1,5 @@
 import express, { type Request, type Response } from "express";
+import type { AdminService } from "../service/admin.js";
 import asyncHandler from "express-async-handler";
 
 import type { ErrorResponse } from "../../../shared/game/api.js";
@@ -12,13 +13,46 @@ import type {
 import { requireAdmin } from "../middleware/requireAdmin.js";
 import { HttpError } from "./httpError.js";
 
+let adminService: AdminService;
 let questionService: IQuestionService;
-
-export function initAdminRouter(question: IQuestionService) {
+export function initAdminRouter(admin: AdminService, question: IQuestionService) {
+    adminService = admin;
     questionService = question;
 }
 
 export const adminRouter = express.Router();
+
+// TODO: implement correct request and response interfaces
+adminRouter.post(
+    "/login",
+    asyncHandler(
+        async (
+            req: Request<object, never, { username: string; password: string }>,
+            res: Response,
+        ) => {
+            const { username, password } = req.body;
+            await adminService.login(username, password);
+            req.session.admin = true;
+            res.status(200).send();
+        },
+    ),
+);
+
+//TODO: implement correct request and response interfaces
+adminRouter.post(
+    "/verify",
+    requireAdmin,
+    asyncHandler(async (_req: Request, res: Response) => {
+        res.status(200).send();
+    }),
+);
+
+adminRouter.post(
+    "/logout",
+    asyncHandler(async (_req: Request, res: Response) => {
+        res.status(200).send();
+    }),
+);
 
 // TODO: store admin bool in session from login endpoint
 

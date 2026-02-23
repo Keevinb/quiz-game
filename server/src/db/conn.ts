@@ -21,6 +21,7 @@ if (process.env.NODE_ENV === "test") {
     sequelize = new Sequelize(databaseUrl, { logging: false });
 }
 
+
 export async function initDB() {
     await sequelize.sync({ alter: true, force: false });
 }

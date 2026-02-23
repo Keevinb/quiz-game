@@ -1,12 +1,17 @@
+import bcrypt from "bcryptjs";
 import { Difficulty } from "../../../shared/question.js";
-import { sequelize } from "./conn.js";
+import { AdminModel } from "./admin.db.js";
 import { QuestionModel } from "./questions.db.js";
 import questions from "./questions.json" with { type: "json" };
 
 export const seedDatabase = async () => {
     try {
-        //Clear existing questions.
-        await sequelize.sync({ force: true });
+        await QuestionModel.sync();
+        await AdminModel.sync(); 
+        
+        // Optional: Clear existing data if you want a fresh start
+        await QuestionModel.destroy({ where: {}, truncate: true });
+        await AdminModel.destroy({ where: {}, truncate: true });
         console.log("Cleared old questions.");
 
         // Insert new questions
@@ -17,6 +22,12 @@ export const seedDatabase = async () => {
 
         await QuestionModel.bulkCreate(formattedQuestions);
         console.log(`Successfully seeded ${formattedQuestions.length} questions!`);
+
+        await AdminModel.create({
+            username: process.env.ADMIN_USERNAME,
+            password: await bcrypt.hash(process.env.ADMIN_PASSWORD, 10)
+        });
+        console.log("Successfully seeded admin!");
     } catch (error) {
         console.error("Error seeding database:", error);
     }

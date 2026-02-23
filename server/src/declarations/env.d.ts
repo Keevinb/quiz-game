@@ -5,5 +5,7 @@ declare namespace NodeJS {
         DATABASE_URL: string;
         PORT: number;
         NODE_ENV: string;
+        ADMIN_USERNAME: string;
+        ADMIN_PASSWORD: string;
     }
 }
