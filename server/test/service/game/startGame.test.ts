@@ -1,12 +1,12 @@
 import { expect, test, vi } from "vitest";
-import { GameService } from "../../../src/service/game";
-import { GameManager } from "../../../src/service/gameManager";
-import { GameModeProvider } from "../../../src/service/gameModeProvider";
-import { createMockBroadcaster } from "../../setup/mocks";
-import { createPlayer, createQuizGame } from "../../setup/factories";
-import { HttpError } from "../../../src/router/httpError";
-import { PlayerStatus } from "../../../../shared/game/model";
-import { QuestionService } from "../../../src/service/question";
+import { GameService } from "@src/service/game.js";
+import { GameManager } from "@src/service/gameManager.js";
+import { GameModeProvider } from "@src/service/gameModeProvider.js";
+import { createMockBroadcaster } from "@test/setup/mocks.js";
+import { createPlayer, createQuizGame } from "@test/setup/factories.js";
+import { HttpError } from "@src/router/httpError.js";
+import { PlayerStatus } from "@shared/game/model.js";
+import { QuestionService } from "@src/service/question.js";
 
 // Happy paths
 test("GameService startGame correctly starts the game", async () => {

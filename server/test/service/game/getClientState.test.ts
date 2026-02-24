@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
-import { GameService } from "../../../src/service/game";
-import { GameManager } from "../../../src/service/gameManager";
-import { GameModeProvider } from "../../../src/service/gameModeProvider";
-import { GameMode, GamePhase, PlayerStatus } from "../../../../shared/game/model";
-import { createMockBroadcaster } from "../../setup/mocks";
-import { createPlayer, createQuizGame } from "../../setup/factories";
-import { HttpError } from "../../../src/router/httpError";
-import { QuestionService } from "../../../src/service/question";
+import { GameService } from "@src/service/game.js";
+import { GameManager } from "@src/service/gameManager.js";
+import { GameModeProvider } from "@src/service/gameModeProvider.js";
+import { GameMode, GamePhase, PlayerStatus } from "@shared/game/model.js";
+import { createMockBroadcaster } from "../../setup/mocks.js";
+import { createPlayer, createQuizGame } from "../../setup/factories.js";
+import { HttpError } from "@src/router/httpError.js";
+import { QuestionService } from "@src/service/question.js";
 
 // Happy paths
 test("getClientState returns QuizPlaying state for active quiz game", () => {

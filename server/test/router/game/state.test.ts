@@ -1,15 +1,15 @@
 import { expect, test } from "vitest";
 import SuperTest from "supertest";
 
-import { app } from "../../../src/start";
-import { GameMode, GamePhase } from "../../../../shared/game/model";
-import {
+import { app } from "@src/start.js";
+import { GameMode, GamePhase } from "@shared/game/model.js";
+import type {
     CreateResponse,
     ErrorResponse,
     JoinResponse,
     StateResponse,
-} from "../../../../shared/game/api";
-import { DEFAULT_DURATION, DEFAULT_ROUNDS } from "../../../../shared/constants";
+} from "@shared/game/api.js";
+import { DEFAULT_DURATION, DEFAULT_ROUNDS } from "@shared/constants.js";
 
 // Happy Paths
 test("/game/state correctly returns client state for host and players", async () => {

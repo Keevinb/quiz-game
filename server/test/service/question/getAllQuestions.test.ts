@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { QuestionService } from "../../../src/service/question";
+import { QuestionService } from "@src/service/question.js";
 
 const questionService = new QuestionService();
 

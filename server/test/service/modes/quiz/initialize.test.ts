@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
-import { QuizGameMode } from "../../../../src/service/modes/quizMode";
-import { createMockBroadcaster } from "../../../setup/mocks";
-import { createGameWithEmptyRounds, createPlayer } from "../../../setup/factories";
-import { PlayerStatus } from "../../../../../shared/game/model";
-import { HttpError } from "../../../../src/router/httpError";
-import { QuestionService } from "../../../../src/service/question";
+import { QuizGameMode } from "@src/service/modes/quizMode.js";
+import { createMockBroadcaster } from "@test/setup/mocks.js";
+import { createGameWithEmptyRounds, createPlayer } from "@test/setup/factories.js";
+import { PlayerStatus } from "@shared/game/model.js";
+import { HttpError } from "@src/router/httpError.js";
+import { QuestionService } from "@src/service/question.js";
 
 const quizMode = new QuizGameMode(createMockBroadcaster(), new QuestionService());
 

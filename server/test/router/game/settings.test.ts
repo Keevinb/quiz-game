@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
 import SuperTest from "supertest";
-import { createSettings } from "../../setup/factories";
-import { app } from "../../../src/start";
-import { GameMode } from "../../../../shared/game/model";
-import { CreateResponse, ErrorResponse, SettingsRequest } from "../../../../shared/game/api";
-import { MIN_ROUNDS } from "../../../../shared/constants";
+import { createSettings } from "@test/setup/factories.js";
+import { app } from "@src/start.js";
+import { GameMode } from "@shared/game/model.js";
+import type { CreateResponse, ErrorResponse, SettingsRequest } from "@shared/game/api.js";
+import { MIN_ROUNDS } from "@shared/constants.js";
 
 // Happy Paths
 test("/game/settings correctly updates settings, broadcasts settings-updated and returns 204", async () => {

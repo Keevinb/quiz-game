@@ -1,11 +1,11 @@
 import { expect, test, vi } from "vitest";
-import { GameManager } from "../../../src/service/gameManager";
-import { LobbyService } from "../../../src/service/lobby";
-import { createMockBroadcaster } from "../../setup/mocks";
-import { createPlayer, createQuizGame } from "../../setup/factories";
-import { HttpError } from "../../../src/router/httpError";
-import { MAX_PLAYERS } from "../../../../shared/constants";
-import { Player } from "../../../../shared/game/model";
+import { GameManager } from "@src/service/gameManager.js";
+import { LobbyService } from "@src/service/lobby.js";
+import { createMockBroadcaster } from "@test/setup/mocks.js";
+import { createPlayer, createQuizGame } from "@test/setup/factories.js";
+import { HttpError } from "@src/router/httpError.js";
+import { MAX_PLAYERS } from "@shared/constants.js";
+import type { Player } from "@shared/game/model.js";
 
 // Happy Paths
 test("joinGame successfully adds player to game and broadcast player-joined event", () => {
@@ -16,7 +16,7 @@ test("joinGame successfully adds player to game and broadcast player-joined even
 
     const game = createQuizGame();
     gameManager.create(game.code, game);
-    const playerName = "Fred";
+    const playerName = "Fred.js";
 
     const { playerId } = lobbyService.joinGame(game.code, playerName);
 

@@ -1,13 +1,13 @@
 import { expect, test } from "vitest";
-import { QuestionService } from "../../../src/service/question";
-import { Difficulty } from "../../../../shared/question";
-import { HttpError } from "../../../src/router/httpError";
+import { QuestionService } from "@src/service/question.js";
+import { Difficulty } from "@shared/question.js";
+import { HttpError } from "@src/router/httpError.js";
 
 const questionService = new QuestionService();
 
 test("QuestionService updateQuestion updates question in DB and returns updated question", async () => {
     const questions = await questionService.getNDifficultyQuestions(1, Difficulty.Easy);
-    const question = questions[0];
+    const question = questions[0]!;
 
     expect(question.text).toBeDefined();
     expect(question.difficulty).toBe(Difficulty.Easy);

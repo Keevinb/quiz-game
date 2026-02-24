@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { QuestionService } from "../../../src/service/question";
-import { Difficulty } from "../../../../shared/question";
+import { QuestionService } from "@src/service/question.js";
+import { Difficulty } from "@shared/question.js";
 
 test("addQuestion successfully adds a new question to the database", async () => {
     const questionService = new QuestionService();

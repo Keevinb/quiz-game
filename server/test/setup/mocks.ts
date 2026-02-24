@@ -1,4 +1,4 @@
-import { Broadcaster } from "../../src/broadcast/broadcaster";
+import type { Broadcaster } from "@src/broadcast/broadcaster.js";
 
 export function createMockBroadcaster(overrides: Partial<Broadcaster> = {}): Broadcaster {
     return {

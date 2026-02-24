@@ -1,19 +1,14 @@
-import {
-    CODE_ALPHABET,
-    CODE_LENGTH,
-    DEFAULT_DURATION,
-    DEFAULT_ROUNDS,
-} from "../../../shared/constants";
+import { CODE_ALPHABET, CODE_LENGTH, DEFAULT_DURATION, DEFAULT_ROUNDS } from "@shared/constants.js";
 import {
     GameMode,
     GamePhase,
-    GameSettings,
-    Player,
+    type GameSettings,
+    type Player,
     PlayerStatus,
-} from "../../../shared/game/model";
+} from "@shared/game/model.js";
 import { customAlphabet, nanoid } from "nanoid";
-import { Game, Round } from "../../src/model/game";
-import { Difficulty } from "../../../shared/question";
+import type { Game, Round } from "@src/model/game.js";
+import { Difficulty } from "@shared/question.js";
 
 const codeid = customAlphabet(CODE_ALPHABET, CODE_LENGTH);
 
