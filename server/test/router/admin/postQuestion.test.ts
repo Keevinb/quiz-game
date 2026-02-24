@@ -36,7 +36,12 @@ test("POST /admin/question returns 201 with created question if user is logged i
 test("POST /admin/question returns 401 if user isn't logged in as admin", async () => {
     const request = SuperTest(app);
 
-    const res = await request.get("/admin/question").send();
+    const questionRequest: QuestionRequest = {
+        text: "new question?",
+        answer: 43,
+        difficulty: Difficulty.Medium,
+    };
+    const res = await request.post("/admin/question").send(questionRequest);
 
     expect(res.status).toBe(401);
 });
