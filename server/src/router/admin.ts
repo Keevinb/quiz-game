@@ -43,7 +43,9 @@ adminRouter.post(
 
 adminRouter.post(
     "/logout",
-    asyncHandler(async (_req: Request, res: Response) => {
+    requireAdmin,
+    asyncHandler(async (req: Request, res: Response) => {
+        req.session.admin = false;
         res.status(204).send();
     }),
 );
