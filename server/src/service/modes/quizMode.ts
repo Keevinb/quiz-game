@@ -54,13 +54,6 @@ export class QuizGameMode implements GameModeStrategy {
 
         game.phase = GamePhase.Playing;
 
-        if (game.currentRoundIndex < 0 || game.currentRoundIndex > game.settings.roundCount) {
-            console.log(
-                `currentRoundIndex out of bounds: ${game.currentRoundIndex}, roundCount: ${game.settings.roundCount}`,
-            );
-            throw new HttpError("Something went wrong", 500);
-        }
-
         const endsAt = Date.now() + game.settings.roundDurationSeconds * 1000;
         game.modeState.rounds[game.currentRoundIndex]!.endsAt = endsAt;
 
@@ -87,15 +80,13 @@ export class QuizGameMode implements GameModeStrategy {
             throw new HttpError("No players in game", 400);
         }
 
+        if (this.isFinished(game)) {
+            this.endGame(game);
+            return;
+        }
+
         game.phase = GamePhase.Playing;
         game.currentRoundIndex++;
-
-        if (game.currentRoundIndex < 0 || game.currentRoundIndex > game.settings.roundCount) {
-            console.log(
-                `currentRoundIndex out of bounds: ${game.currentRoundIndex}, roundCount: ${game.settings.roundCount}`,
-            );
-            throw new HttpError("Something went wrong", 500);
-        }
 
         const endsAt = Date.now() + game.settings.roundDurationSeconds * 1000;
         game.modeState.rounds[game.currentRoundIndex]!.endsAt = endsAt;
@@ -165,8 +156,20 @@ export class QuizGameMode implements GameModeStrategy {
         );
     }
 
-    isFinished(game: Game): boolean {
-        throw new Error(`Method not implemented. ${game}`);
+    private isFinished(game: Game): boolean {
+        return game.currentRoundIndex + 1 >= game.modeState.rounds.length;
+    }
+
+    private endGame(game: Game): void {
+        game.phase = GamePhase.Finished;
+
+        const finalScores: Record<string, number> = Object.fromEntries(
+            [...game.players.values()]
+                .filter((p) => p.status === PlayerStatus.Playing)
+                .map((p) => [p.id, p.score]),
+        );
+
+        this.broadcaster.sendToRoom(game.code, "game-finished", finalScores);
     }
 
     private allAnswered(game: Game): boolean {

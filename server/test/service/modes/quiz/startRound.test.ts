@@ -5,6 +5,7 @@ import { createPlayer, createQuizGame } from "@test/setup/factories.js";
 import { GamePhase, PlayerStatus } from "@shared/game/model.js";
 import { HttpError } from "@src/router/httpError.js";
 import { QuestionService } from "@src/service/question.js";
+import { DEFAULT_ROUNDS } from "@shared/constants.js";
 
 const quizMode = new QuizGameMode(createMockBroadcaster(), new QuestionService());
 
@@ -56,6 +57,32 @@ test("QuizGameMode startRound ends round automatically after timer expires", () 
     expect(game.roundTimer).toBeUndefined();
 
     vi.useRealTimers();
+});
+
+test("QuizGameMode startRound ends game if there are no more rounds left, broadcasts game-finished", () => {
+    const player = createPlayer({ status: PlayerStatus.Playing, score: 100 });
+    const game = createQuizGame({
+        currentRoundIndex: DEFAULT_ROUNDS - 1,
+        phase: GamePhase.RoundResult,
+        players: new Map([[player.id, player]]),
+    });
+
+    const broadcastSpy = vi.spyOn(quizMode["broadcaster"], "sendToRoom");
+
+    quizMode.startRound(game);
+
+    expect(game.phase).toBe(GamePhase.Finished);
+
+    expect(broadcastSpy).toHaveBeenCalledOnce();
+    expect(broadcastSpy).toHaveBeenCalledWith(
+        game.code,
+        "game-finished",
+        Object.fromEntries(
+            [...game.players.values()]
+                .filter((p) => p.status === PlayerStatus.Playing)
+                .map((p) => [p.id, p.score]),
+        ),
+    );
 });
 
 // // Error paths
