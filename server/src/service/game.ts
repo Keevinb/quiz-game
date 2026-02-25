@@ -1,5 +1,5 @@
 import { HttpError } from "../router/httpError.js";
-import { type ClientGameState } from "../../../shared/game/model.js";
+import { GamePhase, type ClientGameState } from "../../../shared/game/model.js";
 import type { GameManager } from "./gameManager.js";
 import type { GameModeProvider } from "./gameModeProvider.js";
 import { StateMapper } from "../mapper/stateMapper.js";
@@ -37,6 +37,30 @@ export class GameService {
 
         const mode = this.modeProvider.getMode(game.modeState.mode);
         mode.startRound(game);
+    }
+
+    playAgain(code: string, playerId: string): void {
+        const game = this.getGameOrThrow(code);
+
+        if (game.phase !== GamePhase.Finished && game.phase !== GamePhase.Lobby) {
+            throw new HttpError("Can only play again when game is finished", 400);
+        }
+
+        const isHost = playerId === game.hostId;
+        const isPlayer = game.players.has(playerId);
+
+        if (!isHost && !isPlayer) {
+            throw new HttpError("Player not in game", 403);
+        }
+
+        if (isHost) {
+            game.phase = GamePhase.Lobby;
+        }
+
+        if (isPlayer) {
+            const mode = this.modeProvider.getMode(game.modeState.mode);
+            mode.playAgain(game, playerId);
+        }
     }
 
     getClientState(code: string, playerId: string): ClientGameState {

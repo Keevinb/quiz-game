@@ -25,6 +25,7 @@ export class QuizGameMode implements GameModeStrategy {
                 game.players.delete(p.id);
             } else if (p.status === PlayerStatus.Lobby) {
                 p.status = PlayerStatus.Playing;
+                p.score = 0;
             }
         });
 
@@ -154,6 +155,13 @@ export class QuizGameMode implements GameModeStrategy {
             Object.fromEntries(round.scores),
             Object.fromEntries(round.answers),
         );
+    }
+
+    playAgain(game: Game, playerId: string): void {
+        const player = game.players.get(playerId)!;
+
+        player.status = PlayerStatus.Lobby;
+        player.score = 0;
     }
 
     private isFinished(game: Game): boolean {

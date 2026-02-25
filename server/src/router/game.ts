@@ -114,12 +114,18 @@ gameRouter.post(
     }),
 );
 
-// gameRouter.post(
-//     "/play-again",
-//     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement
-//     }),
-// );
+gameRouter.post(
+    "/play-again/:code",
+    requirePlayer,
+    asyncHandler((req: Request<{ code: string }>, res: Response) => {
+        const code = req.params.code;
+        const playerId = req.session.playerId!;
+
+        gameService.playAgain(code, playerId);
+
+        res.status(204).send();
+    }),
+);
 
 // gameRouter.post(
 //     "/host-presenter",

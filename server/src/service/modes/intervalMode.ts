@@ -29,4 +29,7 @@ export class IntervalGameMode implements GameModeStrategy {
     endGame(game: Game): void {
         throw new Error(`Method not implemented. ${game}`);
     }
+    playAgain(game: Game, playerId: string): void {
+        throw new Error(`Method not implemented. ${game}${playerId}`);
+    }
 }
