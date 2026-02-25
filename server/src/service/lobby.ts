@@ -22,7 +22,7 @@ import {
 } from "../../../shared/game/model.js";
 import { HttpError } from "../router/httpError.js";
 import { StateMapper } from "../mapper/stateMapper.js";
-import type { QuizModeState } from "../model/game.js";
+import type { Game, QuizModeState } from "../model/game.js";
 
 export class LobbyService {
     constructor(
@@ -63,8 +63,7 @@ export class LobbyService {
     }
 
     joinGame(code: string, playerName: string): { playerId: string; clientState: ClientGameState } {
-        const game = this.gameManager.get(code);
-        if (!game) throw new HttpError("Game code does not exist", 404);
+        const game = this.getGameOrThrow(code);
         if (game.players.size >= MAX_PLAYERS) throw new HttpError("Lobby is full", 409);
         if (game.players.values().some((p) => p.name === playerName)) {
             throw new HttpError("Playername already exists", 409);
@@ -86,14 +85,44 @@ export class LobbyService {
     }
 
     updateSettings(code: string, hostId: string, mode: GameMode, settings: GameSettings): void {
-        const game = this.gameManager.get(code);
-        if (!game) throw new HttpError("Game code does not exist", 404);
+        const game = this.getGameOrThrow(code);
         if (hostId !== game.hostId) throw new HttpError("Only the host can change settings", 403);
         if (!this.settingsValid(settings)) throw new HttpError("invalid settings", 400);
         game.modeState.mode = mode;
         game.settings = settings;
 
         this.broadcaster.sendToRoom(code, "settings-updated", mode, settings);
+    }
+
+    hostPlayer(code: string, hostId: string, name: string): void {
+        const game = this.getGameOrThrow(code);
+        if (hostId !== game.hostId) throw new HttpError("Only host can swap to player", 403);
+        if (game.players.has(hostId)) throw new HttpError("Host is already player", 409);
+
+        const player: Player = {
+            id: hostId,
+            name,
+            score: 0,
+            status: PlayerStatus.Lobby,
+        };
+
+        game.players.set(hostId, player);
+        this.broadcaster.sendToRoom(code, "player-joined", player);
+    }
+
+    hostPresenter(code: string, hostId: string): void {
+        const game = this.getGameOrThrow(code);
+        if (hostId !== game.hostId) throw new HttpError("Only host can swap to presenter", 403);
+        if (!game.players.has(hostId)) throw new HttpError("Host isn't a player", 409);
+
+        game.players.delete(hostId);
+        this.broadcaster.sendToRoom(code, "player-left", hostId);
+    }
+
+    private getGameOrThrow(code: string): Game {
+        const game = this.gameManager.get(code);
+        if (!game) throw new HttpError("Game code does not exist", 404);
+        return game;
     }
 
     private settingsValid(settings: GameSettings): boolean {

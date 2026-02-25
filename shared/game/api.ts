@@ -35,3 +35,8 @@ export interface SettingsRequest {
 export interface SubmitRequest {
     answer: number;
 }
+
+// host-player
+export interface HostPlayerRequest {
+    name: string;
+}
