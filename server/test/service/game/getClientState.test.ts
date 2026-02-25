@@ -1,16 +1,17 @@
 import { expect, test } from "vitest";
-import { GameService } from "../../../src/service/game";
-import { GameManager } from "../../../src/service/gameManager";
-import { GameModeProvider } from "../../../src/service/gameModeProvider";
-import { GameMode, GamePhase, PlayerStatus } from "../../../../shared/game/model";
-import { createMockBroadcaster } from "../../setup/mocks";
-import { createPlayer, createQuizGame } from "../../setup/factories";
-import { HttpError } from "../../../src/router/httpError";
+import { GameService } from "@src/service/game.js";
+import { GameManager } from "@src/service/gameManager.js";
+import { GameModeProvider } from "@src/service/gameModeProvider.js";
+import { GameMode, GamePhase, PlayerStatus } from "@shared/game/model.js";
+import { createMockBroadcaster } from "../../setup/mocks.js";
+import { createPlayer, createQuizGame } from "../../setup/factories.js";
+import { HttpError } from "@src/router/httpError.js";
+import { QuestionService } from "@src/service/question.js";
 
 // Happy paths
 test("getClientState returns QuizPlaying state for active quiz game", () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer({
@@ -33,7 +34,7 @@ test("getClientState returns QuizPlaying state for active quiz game", () => {
 // Error paths
 test("getClientState returns HttpError with status 404 when game doesn't exist", () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const game = createQuizGame();
@@ -51,7 +52,7 @@ test("getClientState returns HttpError with status 404 when game doesn't exist",
 
 test("getClientState returns HttpError with status 403 when playerId/hostId is invalid", () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const game = createQuizGame();

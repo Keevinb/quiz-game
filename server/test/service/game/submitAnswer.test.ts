@@ -1,10 +1,11 @@
 import { expect, test, vi } from "vitest";
-import { GameService } from "../../../src/service/game";
-import { GameManager } from "../../../src/service/gameManager";
-import { GameModeProvider } from "../../../src/service/gameModeProvider";
-import { createMockBroadcaster } from "../../setup/mocks";
-import { createPlayer, createQuizGame } from "../../setup/factories";
-import { HttpError } from "../../../src/router/httpError";
+import { GameService } from "@src/service/game.js";
+import { GameManager } from "@src/service/gameManager.js";
+import { GameModeProvider } from "@src/service/gameModeProvider.js";
+import { createMockBroadcaster } from "@test/setup/mocks.js";
+import { createPlayer, createQuizGame } from "@test/setup/factories.js";
+import { HttpError } from "@src/router/httpError.js";
+import { QuestionService } from "@src/service/question.js";
 
 // Happy paths
 test("submitAnswer calls mode.submitAnswer with correct args", () => {
@@ -30,7 +31,7 @@ test("submitAnswer calls mode.submitAnswer with correct args", () => {
 // // Error paths
 test("submitAnswer throws HttpError with status 404 if game doesn't exist", () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer();
@@ -50,7 +51,7 @@ test("submitAnswer throws HttpError with status 404 if game doesn't exist", () =
 
 test("submitAnswer throws HttpError with status 403 if player is not in game.players", () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer();

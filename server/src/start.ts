@@ -12,23 +12,34 @@ import { GameModeProvider } from "./service/gameModeProvider.js";
 import cors from "cors";
 import createMemoryStore from "memorystore";
 import session from "express-session";
+import { AdminService } from "./service/admin.js";
+import { adminRouter, initAdminRouter } from "./router/admin.js";
+import { QuestionService } from "./service/question.js";
 
 const EightHours = 8 * 60 * 60 * 1000;
 
+if (!process.env.CLIENT_URL) {
+    throw new Error("CLIENT_URL environment variable is not defined");
+}
 export const app = express();
 export const httpServer = createServer(app);
 export const io = new Server<ClientEvents, ServerEvents>(httpServer, {
     cors: { origin: process.env.CLIENT_URL },
 });
 export const broadcaster = new SocketIOManager(io);
-
 export const gameManager = new GameManager();
-export const gameModeProvider = new GameModeProvider(broadcaster);
+
+export const questionService = new QuestionService();
+export const gameModeProvider = new GameModeProvider(broadcaster, questionService);
 
 export const gameService = new GameService(gameManager, gameModeProvider);
 export const lobbyService = new LobbyService(broadcaster, gameManager);
+export const adminService = new AdminService();
+
 
 initGameRouter(lobbyService, gameService);
+initAdminRouter(adminService, questionService);
+
 
 const MemoryStore = createMemoryStore(session);
 
@@ -46,5 +57,7 @@ app.use(
 
 app.use(express.json());
 app.use("/game", gameRouter);
+app.use("/admin", adminRouter);
+
 //ErrorHandler must be at the end of file
 app.use(ErrorHandler);

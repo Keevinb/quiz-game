@@ -26,4 +26,10 @@ export class IntervalGameMode implements GameModeStrategy {
     isFinished(game: Game): boolean {
         throw new Error(`Method not implemented. ${game}`);
     }
+    endGame(game: Game): void {
+        throw new Error(`Method not implemented. ${game}`);
+    }
+    playAgain(game: Game, playerId: string): void {
+        throw new Error(`Method not implemented. ${game}${playerId}`);
+    }
 }

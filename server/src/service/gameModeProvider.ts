@@ -3,13 +3,14 @@ import type { Broadcaster } from "../broadcast/broadcaster.js";
 import type { GameModeStrategy } from "./modes/gameModeStrategy.js";
 import { IntervalGameMode } from "./modes/intervalMode.js";
 import { QuizGameMode } from "./modes/quizMode.js";
+import type { IQuestionService } from "./questionInterface.js";
 
 export class GameModeProvider {
     private quizMode: QuizGameMode;
     private intervalMode: IntervalGameMode;
 
-    constructor(broadcaster: Broadcaster) {
-        this.quizMode = new QuizGameMode(broadcaster);
+    constructor(broadcaster: Broadcaster, questionService: IQuestionService) {
+        this.quizMode = new QuizGameMode(broadcaster, questionService);
         this.intervalMode = new IntervalGameMode(broadcaster);
     }
 

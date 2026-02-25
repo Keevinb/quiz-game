@@ -1,11 +1,11 @@
 import { expect, test, vi } from "vitest";
-import { GameManager } from "../../../src/service/gameManager";
-import { GameMode } from "../../../../shared/game/model";
-import { createMockBroadcaster } from "../../setup/mocks";
-import { createQuizGame, createSettings } from "../../setup/factories";
-import { HttpError } from "../../../src/router/httpError";
-import { LobbyService } from "../../../src/service/lobby";
-import { MAX_ROUNDS } from "../../../../shared/constants";
+import { GameManager } from "@src/service/gameManager.js";
+import { GameMode } from "@shared/game/model.js";
+import { createMockBroadcaster } from "@test/setup/mocks.js";
+import { createQuizGame, createSettings } from "@test/setup/factories.js";
+import { HttpError } from "@src/router/httpError.js";
+import { LobbyService } from "@src/service/lobby.js";
+import { MAX_ROUNDS } from "@shared/constants.js";
 
 // Happy paths
 test("updateSettings correctly updates settings and broadcast settings-updated event", () => {

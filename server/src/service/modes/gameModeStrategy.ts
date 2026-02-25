@@ -6,5 +6,5 @@ export interface GameModeStrategy {
     startRound(game: Game): void;
     submitAnswer(game: Game, playerId: string, answer: number): void;
     endRound(game: Game): void;
-    isFinished(game: Game): boolean;
+    playAgain(game: Game, playerId: string): void;
 }

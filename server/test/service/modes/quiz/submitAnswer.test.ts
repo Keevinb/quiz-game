@@ -1,11 +1,12 @@
 import { expect, test, vi } from "vitest";
-import { QuizGameMode } from "../../../../src/service/modes/quizMode";
-import { createMockBroadcaster } from "../../../setup/mocks";
-import { createPlayer, createQuizGame } from "../../../setup/factories";
-import { GamePhase, PlayerStatus } from "../../../../../shared/game/model";
-import { HttpError } from "../../../../src/router/httpError";
+import { QuizGameMode } from "@src/service/modes/quizMode.js";
+import { createMockBroadcaster } from "@test/setup/mocks.js";
+import { createPlayer, createQuizGame } from "@test/setup/factories.js";
+import { GamePhase, PlayerStatus } from "@shared/game/model.js";
+import { HttpError } from "@src/router/httpError.js";
+import { QuestionService } from "@src/service/question.js";
 
-const quizMode = new QuizGameMode(createMockBroadcaster());
+const quizMode = new QuizGameMode(createMockBroadcaster(), new QuestionService());
 
 // Happy paths
 test("QuizGameMode submitAnswer add answer to round answers, calc. score -> put in round scores and add to total score", () => {

@@ -11,13 +11,22 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AdminQuestionDialog: typeof import('./src/components/AdminQuestionDialog.vue')['default']
     Button: typeof import('primevue/button')['default']
+    ConfirmDialog: typeof import('primevue/confirmdialog')['default']
     Dialog: typeof import('primevue/dialog')['default']
+    IftaLabel: typeof import('primevue/iftalabel')['default']
+    InputNumber: typeof import('primevue/inputnumber')['default']
     InputText: typeof import('primevue/inputtext')['default']
     JoinDialog: typeof import('./src/components/JoinDialog.vue')['default']
+    Listbox: typeof import('primevue/listbox')['default']
+    Message: typeof import('primevue/message')['default']
     PlayerList: typeof import('./src/components/PlayerList.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    Select: typeof import('primevue/select')['default']
+    Slider: typeof import('./src/components/Slider.vue')['default']
+    Textarea: typeof import('primevue/textarea')['default']
     VirtualScroller: typeof import('primevue/virtualscroller')['default']
   }
 }

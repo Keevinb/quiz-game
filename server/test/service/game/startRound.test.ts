@@ -1,11 +1,12 @@
 import { expect, test, vi } from "vitest";
-import { GameService } from "../../../src/service/game";
-import { GameManager } from "../../../src/service/gameManager";
-import { GameModeProvider } from "../../../src/service/gameModeProvider";
-import { createMockBroadcaster } from "../../setup/mocks";
-import { createPlayer, createQuizGame } from "../../setup/factories";
-import { HttpError } from "../../../src/router/httpError";
-import { GamePhase, PlayerStatus } from "../../../../shared/game/model";
+import { GameService } from "@src/service/game.js";
+import { GameManager } from "@src/service/gameManager.js";
+import { GameModeProvider } from "@src/service/gameModeProvider.js";
+import { createMockBroadcaster } from "@test/setup/mocks.js";
+import { createPlayer, createQuizGame } from "@test/setup/factories.js";
+import { HttpError } from "@src/router/httpError.js";
+import { GamePhase, PlayerStatus } from "@shared/game/model.js";
+import { QuestionService } from "@src/service/question.js";
 
 // Happy paths
 test("GameService startRound calls mode.startRound with correct args", async () => {
@@ -30,7 +31,7 @@ test("GameService startRound calls mode.startRound with correct args", async () 
 // // Error paths
 test("GameService startRound throws HttpError with status 404 if game doesn't exist", async () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer({ status: PlayerStatus.Playing });
@@ -53,7 +54,7 @@ test("GameService startRound throws HttpError with status 404 if game doesn't ex
 
 test("GameService startRound throws HttpError with status 403 if playerId != hostId", async () => {
     const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster());
+    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer({ status: PlayerStatus.Playing });

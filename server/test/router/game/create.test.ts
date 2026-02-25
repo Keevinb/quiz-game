@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
 import SuperTest from "supertest";
 
-import { app } from "../../../src/start";
-import { CreateResponse } from "../../../../shared/game/api";
+import { app } from "@src/start.js";
+import type { CreateResponse } from "@shared/game/api.js";
 
 const request = SuperTest(app);
 

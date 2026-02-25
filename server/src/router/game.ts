@@ -6,6 +6,7 @@ import asyncHandler from "express-async-handler";
 import type {
     CreateResponse,
     ErrorResponse,
+    HostPlayerRequest,
     JoinRequest,
     JoinResponse,
     SettingsRequest,
@@ -114,23 +115,42 @@ gameRouter.post(
     }),
 );
 
-// gameRouter.post(
-//     "/play-again",
-//     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement
-//     }),
-// );
+gameRouter.post(
+    "/play-again/:code",
+    requirePlayer,
+    asyncHandler((req: Request<{ code: string }>, res: Response) => {
+        const code = req.params.code;
+        const playerId = req.session.playerId!;
 
-// gameRouter.post(
-//     "/host-presenter",
-//     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement should use LobbyService since host can only swap in lobby
-//     }),
-// );
+        gameService.playAgain(code, playerId);
 
-// gameRouter.post(
-//     "/host-player",
-//     asyncHandler((req: Request, res: Response) => {
-//         //TODO: implement should use LobbyService since host can only swap in lobby
-//     }),
-// );
+        res.status(204).send();
+    }),
+);
+
+gameRouter.post(
+    "/host-presenter/:code",
+    requirePlayer,
+    asyncHandler((req: Request<{ code: string }>, res: Response) => {
+        const code = req.params.code;
+        const hostId = req.session.playerId!;
+
+        lobbyService.hostPresenter(code, hostId);
+
+        res.status(204).send();
+    }),
+);
+
+gameRouter.post(
+    "/host-player/:code",
+    requirePlayer,
+    asyncHandler((req: Request<{ code: string }, never, HostPlayerRequest>, res: Response) => {
+        const code = req.params.code;
+        const hostId = req.session.playerId!;
+        const name = req.body.name;
+
+        lobbyService.hostPlayer(code, hostId, name);
+
+        res.status(204).send();
+    }),
+);

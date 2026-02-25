@@ -1,6 +1,13 @@
 {
     // Visit https://aka.ms/tsconfig to read more about this file
     "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "@src/*": ["./src/*"],
+            "@shared/*": ["../shared/*"],
+            "@test/*": ["./test/*"]
+        },
+
         // File Layout
         "rootDir": "..",
         "outDir": "./dist",
@@ -37,5 +44,5 @@
         "moduleDetection": "force",
         "skipLibCheck": true
     },
-    "include": ["src/**/*", "../shared/**/*"]
+    "include": ["src/**/*", "../shared/**/*", "test/**/*"]
 }

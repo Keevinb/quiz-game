@@ -1,15 +1,10 @@
 import { expect, test } from "vitest";
 import SuperTest from "supertest";
 
-import { app, lobbyService } from "../../../src/start";
-import {
-    CreateResponse,
-    ErrorResponse,
-    JoinRequest,
-    JoinResponse,
-} from "../../../../shared/game/api";
-import { MAX_PLAYERS } from "../../../../shared/constants";
-import { createPlayer } from "../../setup/factories";
+import { app, lobbyService } from "@src/start.js";
+import type { CreateResponse, ErrorResponse, JoinRequest, JoinResponse } from "@shared/game/api.js";
+import { MAX_PLAYERS } from "@shared/constants.js";
+import { createPlayer } from "@test/setup/factories.js";
 
 const request = SuperTest(app);
 

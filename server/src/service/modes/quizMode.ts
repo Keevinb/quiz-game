@@ -1,13 +1,17 @@
 import { DEFAULT_ANSWER } from "../../../../shared/constants.js";
 import { GamePhase, PlayerStatus } from "../../../../shared/game/model.js";
 import type { Game, Round } from "../../model/game.js";
-import { Difficulty } from "../../model/question.js";
+import { type Question } from "../../../../shared/question.js";
 import type { Broadcaster } from "../../broadcast/broadcaster.js";
 import { HttpError } from "../../router/httpError.js";
 import type { GameModeStrategy } from "./gameModeStrategy.js";
+import type { IQuestionService } from "../questionInterface.js";
 
 export class QuizGameMode implements GameModeStrategy {
-    constructor(private broadcaster: Broadcaster) {}
+    constructor(
+        private broadcaster: Broadcaster,
+        private questionService: IQuestionService,
+    ) {}
 
     async initialize(game: Game): Promise<void> {
         if (game.players.size < 1) throw new HttpError("Can't start game without players", 400);
@@ -21,20 +25,18 @@ export class QuizGameMode implements GameModeStrategy {
                 game.players.delete(p.id);
             } else if (p.status === PlayerStatus.Lobby) {
                 p.status = PlayerStatus.Playing;
+                p.score = 0;
             }
         });
 
-        // TODO: implement fetching questions from actual DB..
-        await new Promise((resolve) => setTimeout(resolve, 100)); // simulate DB latency
+        const questions: Question[] = await this.questionService.getNQuestions(
+            game.settings.roundCount,
+        );
+
         const rounds: Round[] = [];
         for (let i = 0; i < game.settings.roundCount; i++) {
             rounds.push({
-                question: {
-                    id: i,
-                    text: `question ${i}?`,
-                    answer: i,
-                    difficulty: Difficulty.Easy,
-                },
+                question: questions[i]!,
                 answers: new Map(),
                 scores: new Map(),
                 endsAt: 0,
@@ -52,13 +54,6 @@ export class QuizGameMode implements GameModeStrategy {
         }
 
         game.phase = GamePhase.Playing;
-
-        if (game.currentRoundIndex < 0 || game.currentRoundIndex > game.settings.roundCount) {
-            console.log(
-                `currentRoundIndex out of bounds: ${game.currentRoundIndex}, roundCount: ${game.settings.roundCount}`,
-            );
-            throw new HttpError("Something went wrong", 500);
-        }
 
         const endsAt = Date.now() + game.settings.roundDurationSeconds * 1000;
         game.modeState.rounds[game.currentRoundIndex]!.endsAt = endsAt;
@@ -86,15 +81,13 @@ export class QuizGameMode implements GameModeStrategy {
             throw new HttpError("No players in game", 400);
         }
 
+        if (this.isFinished(game)) {
+            this.endGame(game);
+            return;
+        }
+
         game.phase = GamePhase.Playing;
         game.currentRoundIndex++;
-
-        if (game.currentRoundIndex < 0 || game.currentRoundIndex > game.settings.roundCount) {
-            console.log(
-                `currentRoundIndex out of bounds: ${game.currentRoundIndex}, roundCount: ${game.settings.roundCount}`,
-            );
-            throw new HttpError("Something went wrong", 500);
-        }
 
         const endsAt = Date.now() + game.settings.roundDurationSeconds * 1000;
         game.modeState.rounds[game.currentRoundIndex]!.endsAt = endsAt;
@@ -164,8 +157,27 @@ export class QuizGameMode implements GameModeStrategy {
         );
     }
 
-    isFinished(game: Game): boolean {
-        throw new Error(`Method not implemented. ${game}`);
+    playAgain(game: Game, playerId: string): void {
+        const player = game.players.get(playerId)!;
+
+        player.status = PlayerStatus.Lobby;
+        player.score = 0;
+    }
+
+    private isFinished(game: Game): boolean {
+        return game.currentRoundIndex + 1 >= game.modeState.rounds.length;
+    }
+
+    private endGame(game: Game): void {
+        game.phase = GamePhase.Finished;
+
+        const finalScores: Record<string, number> = Object.fromEntries(
+            [...game.players.values()]
+                .filter((p) => p.status === PlayerStatus.Playing)
+                .map((p) => [p.id, p.score]),
+        );
+
+        this.broadcaster.sendToRoom(game.code, "game-finished", finalScores);
     }
 
     private allAnswered(game: Game): boolean {

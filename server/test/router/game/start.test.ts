@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 import SuperTest from "supertest";
 
-import { app, gameService } from "../../../src/start";
-import { ErrorResponse, CreateResponse } from "../../../../shared/game/api";
-import { GamePhase } from "../../../../shared/game/model";
+import { app, gameService } from "@src/start.js";
+import type { ErrorResponse, CreateResponse } from "@shared/game/api.js";
+import { GamePhase } from "@shared/game/model.js";
 
 // Happy Paths
 test("/game/start correctly allows host to start game returns 204 and broadcasts game-started", async () => {
