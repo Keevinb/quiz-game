@@ -123,21 +123,16 @@ classDiagram
 classDiagram
     class LobbyService {
         player-joined
+        player-left
         settings-updated
     }
 
-    class GameService {
-        game-finished
-    }
-
     class QuizGameMode {
+        game-started
+        game-finished
         round-started
         round-ended
-    }
-
-    class IntervalGameMode {
-        round-started
-        round-ended
+        player-answered
     }
 
     class Broadcaster {
@@ -151,9 +146,7 @@ classDiagram
 
     %% uses
     LobbyService --> Broadcaster
-    GameService --> Broadcaster
     QuizGameMode --> Broadcaster
-    IntervalGameMode --> Broadcaster
 
     %% implements
     Broadcaster <|.. SocketIOManager : implements
