@@ -4,7 +4,7 @@ import { GameManager } from "@src/service/gameManager.js";
 import { LobbyService } from "@src/service/lobby.js";
 import { createPlayer, createQuizGame } from "@test/setup/factories.js";
 import { createMockBroadcaster } from "@test/setup/mocks.js";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 const gameManager = new GameManager();
 const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
@@ -16,12 +16,15 @@ test("LobbyService hostPresenter removes host from game.players and broadcasts p
         players: new Map([[host.id, host]]),
         hostId: host.id,
     });
+    const broadcastSpy = vi.spyOn(lobbyService["broadcaster"], "sendToRoom");
 
     gameManager.create(game.code, game);
 
     lobbyService.hostPresenter(game.code, host.id);
 
     expect(game.players.has(host.id)).toBeFalsy();
+
+    expect(broadcastSpy).toHaveBeenCalledExactlyOnceWith(game.code, "player-left", host.id);
 });
 
 // Error Paths
