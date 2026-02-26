@@ -14,6 +14,13 @@ import type {
     SubmitRequest,
 } from "@shared/game/api.js";
 import { requirePlayer } from "@src/middleware/requirePlayer.js";
+import { validateBody } from "@src/middleware/validate.js";
+import {
+    HostPlayerRequestSchema,
+    JoinRequestSchema,
+    SettingsRequestSchema,
+    SubmitRequestSchema,
+} from "@src/schemas/game.js";
 
 let lobbyService: LobbyService;
 let gameService: GameService;
@@ -38,6 +45,7 @@ gameRouter.post(
 
 gameRouter.post(
     "/join/:code",
+    validateBody(JoinRequestSchema),
     asyncHandler(
         (
             req: Request<{ code: string }, never, JoinRequest>,
@@ -69,6 +77,7 @@ gameRouter.post(
 gameRouter.post(
     "/settings/:code",
     requirePlayer,
+    validateBody(SettingsRequestSchema),
     asyncHandler((req: Request<{ code: string }, never, SettingsRequest>, res: Response) => {
         const code = req.params.code;
         const mode = req.body.mode;
@@ -93,6 +102,7 @@ gameRouter.get(
 gameRouter.post(
     "/submit-answer/:code",
     requirePlayer,
+    validateBody(SubmitRequestSchema),
     asyncHandler((req: Request<{ code: string }, never, SubmitRequest>, res: Response) => {
         const code = req.params.code;
         const answer = req.body.answer;
@@ -144,6 +154,7 @@ gameRouter.post(
 gameRouter.post(
     "/host-player/:code",
     requirePlayer,
+    validateBody(HostPlayerRequestSchema),
     asyncHandler((req: Request<{ code: string }, never, HostPlayerRequest>, res: Response) => {
         const code = req.params.code;
         const hostId = req.session.playerId!;

@@ -13,6 +13,12 @@ import type {
 } from "@shared/admin/api.js";
 import { requireAdmin } from "@src/middleware/requireAdmin.js";
 import { HttpError } from "./httpError.js";
+import { validateBody } from "@src/middleware/validate.js";
+import {
+    LoginRequestSchema,
+    QuestionRequestSchema,
+    UpdateQuestionRequestSchema,
+} from "@src/schemas/admin.js";
 
 let adminService: AdminService;
 let questionService: IQuestionService;
@@ -25,10 +31,13 @@ export const adminRouter = express.Router();
 
 adminRouter.post(
     "/login",
+    validateBody(LoginRequestSchema),
     asyncHandler(async (req: Request<never, never, LoginRequest>, res: Response<ErrorResponse>) => {
         const { username, password } = req.body;
+
         await adminService.login(username, password);
         req.session.admin = true;
+
         res.status(204).send();
     }),
 );
@@ -63,6 +72,7 @@ adminRouter.get(
 adminRouter.post(
     "/question",
     requireAdmin,
+    validateBody(QuestionRequestSchema),
     asyncHandler(
         async (
             req: Request<never, never, QuestionRequest>,
@@ -79,6 +89,7 @@ adminRouter.post(
 adminRouter.patch(
     "/question/:id",
     requireAdmin,
+    validateBody(UpdateQuestionRequestSchema),
     asyncHandler(
         async (
             req: Request<{ id: string }, never, UpdateQuestionRequest>,
@@ -95,14 +106,12 @@ adminRouter.patch(
 adminRouter.delete(
     "/question/:id",
     requireAdmin,
-    asyncHandler(
-        async (req: Request<{ id: string }, never, never>, res: Response<ErrorResponse>) => {
-            const id = parseId(req.params.id);
+    asyncHandler(async (req: Request<{ id: string }>, res: Response<ErrorResponse>) => {
+        const id = parseId(req.params.id);
 
-            await questionService.deleteQuestion(id);
-            res.status(204).send();
-        },
-    ),
+        await questionService.deleteQuestion(id);
+        res.status(204).send();
+    }),
 );
 
 function parseId(id: string): number {
