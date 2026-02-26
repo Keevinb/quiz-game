@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const score = defineModel<number>({ default: 50 });
+const score = defineModel<number>();
 </script>
 
 <template>
@@ -8,7 +8,7 @@ const score = defineModel<number>({ default: 50 });
         <input
             id="labels-range-input"
             type="range"
-            v-model="score"
+            v-model.number="score"
             min="0"
             max="100"
             class="w-full h-2 bg-emerald-400 rounded-full appearance-none cursor-pointer"

@@ -3,26 +3,26 @@ import { ref } from "vue";
 import router from "@/router";
 import { gameState } from "@/socket";
 import { GamePhase } from "@shared/game/model";
-import Slider from "@/components/Slider.vue";
 import { useRoute } from "vue-router";
 import { api } from "@/api";
+import SliderComponent from "@/components/SliderComponent.vue";
 
-const score = ref(50);
+const answer = ref(50);
 const route = useRoute();
 
 async function onSubmit() {
     const code = route.params.code;
 
-    await api.post(`game/submit-answer/${code}`, { answer: score.value });
+    await api.post(`game/submit-answer/${code}`, { answer: answer.value });
 }
 </script>
 
 <template>
     <div class="flex flex-col items-center justify-center h-screen">
         <h1 class="font-bold">You are in Game</h1>
-        <span class="text-bg">{{ score }}</span>
+        <span class="text-bg">{{ answer }}</span>
         <h2>{{ gameState.phase === GamePhase.Playing ? gameState.currentQuestion : null }}</h2>
-        <Slider v-model="score" />
+        <SliderComponent v-model="answer" />
         <div class="flex flex-row gap-5">
             <Button @click="router.push('/')">Take me to Home again</Button>
             <Button @click="onSubmit()">Submit answer</Button>
