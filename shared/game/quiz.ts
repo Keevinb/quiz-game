@@ -22,6 +22,7 @@ export interface QuizResults extends QuizStateBase {
     phase: GamePhase.RoundResult;
     correctAnswer: number;
     roundScores: Record<string, number>;
+    roundAnswers: Record<string, number>;
 }
 
 export interface QuizFinished extends QuizStateBase {

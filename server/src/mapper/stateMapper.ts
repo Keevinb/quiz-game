@@ -51,7 +51,8 @@ export class StateMapper {
                     ...base,
                     phase: GamePhase.RoundResult,
                     correctAnswer: round.question.answer,
-                    roundScores: Object.fromEntries(round.scores) as Record<string, number>, //TODO: Decide if we want to send score or answer
+                    roundScores: Object.fromEntries(round.scores) as Record<string, number>,
+                    roundAnswers: Object.fromEntries(round.answers) as Record<string, number>,
                 };
             }
             case GamePhase.Finished: {
