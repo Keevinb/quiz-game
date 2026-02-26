@@ -43,7 +43,7 @@ test("DELETE /admin/question/:id returns 401 if user isn't logged in as admin", 
 
     // delete question with not admin agent
     const notAdminAgent = supertest.agent(app);
-    const res2 = await notAdminAgent.patch(`/admin/question/${existingQuestion.id}`).send();
+    const res2 = await notAdminAgent.delete(`/admin/question/${existingQuestion.id}`).send();
 
     expect(res2.status).toBe(401);
 });
@@ -58,7 +58,7 @@ test("DELETE /admin/question/:id returns 400 if id is not a number", async () =>
 
     // delete question where id isn't a number
     const notANumber = "notANumber";
-    const res2 = await adminAgent.patch(`/admin/question/${notANumber}`).send();
+    const res2 = await adminAgent.delete(`/admin/question/${notANumber}`).send();
 
     expect(res2.status).toBe(400);
 });
@@ -71,9 +71,9 @@ test("DELETE /admin/question/:id returns 404 if question id can't be found", asy
     const adminAgent = supertest.agent(app);
     await adminAgent.post("/admin/login").send({ username, password });
 
-    // patch question where id doesn't exist
+    // delete question where id doesn't exist
     const nonExistingId = 999999999;
-    const res2 = await adminAgent.patch(`/admin/question/${nonExistingId}`).send();
+    const res2 = await adminAgent.delete(`/admin/question/${nonExistingId}`).send();
 
     expect(res2.status).toBe(404);
 });
