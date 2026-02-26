@@ -1,5 +1,5 @@
 import { customAlphabet, nanoid } from "nanoid";
-import type { Broadcaster } from "../broadcast/broadcaster.js";
+import type { Broadcaster } from "@src/broadcast/broadcaster.js";
 import type { GameManager } from "./gameManager.js";
 import {
     CODE_ALPHABET,
@@ -11,7 +11,7 @@ import {
     MAX_ROUNDS,
     MIN_DURATION_SEC,
     MIN_ROUNDS,
-} from "../../../shared/constants.js";
+} from "@shared/constants.js";
 import {
     GameMode,
     GamePhase,
@@ -19,10 +19,10 @@ import {
     type ClientGameState,
     type GameSettings,
     type Player,
-} from "../../../shared/game/model.js";
+} from "@shared/game/model.js";
 import { HttpError } from "../router/httpError.js";
-import { StateMapper } from "../mapper/stateMapper.js";
-import type { Game, QuizModeState } from "../model/game.js";
+import { StateMapper } from "@src/mapper/stateMapper.js";
+import type { Game, QuizModeState } from "@src/model/game.js";
 
 export class LobbyService {
     constructor(
@@ -96,27 +96,35 @@ export class LobbyService {
 
     hostPlayer(code: string, hostId: string, name: string): void {
         const game = this.getGameOrThrow(code);
+        if (game.phase !== GamePhase.Lobby) {
+            throw new HttpError("Can only swap to player in lobby", 400);
+        }
         if (hostId !== game.hostId) throw new HttpError("Only host can swap to player", 403);
-        if (game.players.has(hostId)) throw new HttpError("Host is already player", 409);
 
-        const player: Player = {
-            id: hostId,
-            name,
-            score: 0,
-            status: PlayerStatus.Lobby,
-        };
+        if (!game.players.has(hostId)) {
+            const player: Player = {
+                id: hostId,
+                name,
+                score: 0,
+                status: PlayerStatus.Lobby,
+            };
 
-        game.players.set(hostId, player);
-        this.broadcaster.sendToRoom(code, "player-joined", player);
+            game.players.set(hostId, player);
+            this.broadcaster.sendToRoom(code, "player-joined", player);
+        }
     }
 
     hostPresenter(code: string, hostId: string): void {
         const game = this.getGameOrThrow(code);
+        if (game.phase !== GamePhase.Lobby) {
+            throw new HttpError("Can only swap to presenter in lobby", 400);
+        }
         if (hostId !== game.hostId) throw new HttpError("Only host can swap to presenter", 403);
-        if (!game.players.has(hostId)) throw new HttpError("Host isn't a player", 409);
 
-        game.players.delete(hostId);
-        this.broadcaster.sendToRoom(code, "player-left", hostId);
+        if (game.players.has(hostId)) {
+            game.players.delete(hostId);
+            this.broadcaster.sendToRoom(code, "player-left", hostId);
+        }
     }
 
     private getGameOrThrow(code: string): Game {
