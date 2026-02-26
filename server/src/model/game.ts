@@ -1,5 +1,5 @@
-import type { GameMode, GamePhase, GameSettings, Player } from "../../../shared/game/model.js";
-import type { Question } from "../../../shared/question.js";
+import type { GameMode, GamePhase, GameSettings, Player } from "@shared/game/model.js";
+import type { Question } from "@shared/question.js";
 
 export interface Round {
     question: Question;

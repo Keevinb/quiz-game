@@ -1,17 +1,17 @@
 import express, { type Request, type Response } from "express";
-import type { AdminService } from "../service/admin.js";
+import type { AdminService } from "@src/service/admin.js";
 import asyncHandler from "express-async-handler";
 
-import type { ErrorResponse } from "../../../shared/game/api.js";
-import type { IQuestionService } from "../service/questionInterface.js";
+import type { ErrorResponse } from "@shared/game/api.js";
+import type { IQuestionService } from "@src/service/questionInterface.js";
 import type {
     LoginRequest,
     QuestionRequest,
     QuestionResponse,
     QuestionsResponse,
     UpdateQuestionRequest,
-} from "../../../shared/admin/api.js";
-import { requireAdmin } from "../middleware/requireAdmin.js";
+} from "@shared/admin/api.js";
+import { requireAdmin } from "@src/middleware/requireAdmin.js";
 import { HttpError } from "./httpError.js";
 
 let adminService: AdminService;

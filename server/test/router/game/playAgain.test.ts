@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 import SuperTest from "supertest";
 
-import { app, gameService } from "../../../src/start.js";
-import type { ErrorResponse, CreateResponse } from "../../../../shared/game/api.js";
-import { GamePhase } from "../../../../shared/game/model.js";
+import { app, gameService } from "@src/start.js";
+import type { ErrorResponse, CreateResponse } from "@shared/game/api.js";
+import { GamePhase } from "@shared/game/model.js";
 
 // Happy Paths
 test("/game/play-again/:id returns 204 if agent is in game", async () => {

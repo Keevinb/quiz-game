@@ -6,7 +6,7 @@ import {
     DataTypes,
 } from "sequelize";
 import { sequelize } from "./conn.js";
-import { Difficulty, type Question } from "../../../shared/question.js";
+import { Difficulty, type Question } from "@shared/question.js";
 
 export class QuestionModel
     extends Model<InferAttributes<QuestionModel>, InferCreationAttributes<QuestionModel>>

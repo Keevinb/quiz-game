@@ -3,7 +3,7 @@ import { gameRouter, initGameRouter } from "./router/game.js";
 import { createServer } from "http";
 import { Server } from "socket.io";
 import { SocketIOManager } from "./broadcast/socketIOManager.js";
-import type { ClientEvents, ServerEvents } from "../../shared/events.js";
+import type { ClientEvents, ServerEvents } from "@shared/events.js";
 import { ErrorHandler } from "./middleware/errorHandler.js";
 import { GameManager } from "./service/gameManager.js";
 import { GameService } from "./service/game.js";
@@ -36,10 +36,8 @@ export const gameService = new GameService(gameManager, gameModeProvider);
 export const lobbyService = new LobbyService(broadcaster, gameManager);
 export const adminService = new AdminService();
 
-
 initGameRouter(lobbyService, gameService);
 initAdminRouter(adminService, questionService);
-
 
 const MemoryStore = createMemoryStore(session);
 

@@ -1,4 +1,4 @@
-import type { ServerEvents } from "../../../shared/events.js";
+import type { ServerEvents } from "@shared/events.js";
 
 export interface Broadcaster {
     joinRoom(code: string, playerName: string, socketId: string): void;

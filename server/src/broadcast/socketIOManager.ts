@@ -1,5 +1,5 @@
 import { Server } from "socket.io";
-import type { ClientEvents, ServerEvents } from "../../../shared/events.js";
+import type { ClientEvents, ServerEvents } from "@shared/events.js";
 import type { Broadcaster } from "./broadcaster.js";
 
 export class SocketIOManager implements Broadcaster {

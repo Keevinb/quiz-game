@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { HttpError } from "../router/httpError.js";
+import { HttpError } from "@src/router/httpError.js";
 
 //_next is required by Express for error middleware signature
 export function ErrorHandler(

@@ -1,4 +1,4 @@
-import type { Game } from "../../model/game.js";
+import type { Game } from "@src/model/game.js";
 
 export interface GameModeStrategy {
     initialize(game: Game): Promise<void>;

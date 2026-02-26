@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { Difficulty } from "../../../shared/question.js";
+import { Difficulty } from "@shared/question.js";
 import { AdminModel } from "./admin.db.js";
 import { QuestionModel } from "./questions.db.js";
 import questions from "./questions.json" with { type: "json" };
@@ -7,8 +7,8 @@ import questions from "./questions.json" with { type: "json" };
 export const seedDatabase = async () => {
     try {
         await QuestionModel.sync();
-        await AdminModel.sync(); 
-        
+        await AdminModel.sync();
+
         // Optional: Clear existing data if you want a fresh start
         await QuestionModel.destroy({ where: {}, truncate: true });
         await AdminModel.destroy({ where: {}, truncate: true });
@@ -25,7 +25,7 @@ export const seedDatabase = async () => {
 
         await AdminModel.create({
             username: process.env.ADMIN_USERNAME,
-            password: await bcrypt.hash(process.env.ADMIN_PASSWORD, 10)
+            password: await bcrypt.hash(process.env.ADMIN_PASSWORD, 10),
         });
         console.log("Successfully seeded admin!");
     } catch (error) {

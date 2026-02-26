@@ -1,6 +1,6 @@
 import express, { type Request, type Response } from "express";
-import { GameService } from "../service/game.js";
-import { LobbyService } from "../service/lobby.js";
+import { GameService } from "@src/service/game.js";
+import { LobbyService } from "@src/service/lobby.js";
 import asyncHandler from "express-async-handler";
 
 import type {
@@ -12,8 +12,8 @@ import type {
     SettingsRequest,
     StateResponse,
     SubmitRequest,
-} from "../../../shared/game/api.js";
-import { requirePlayer } from "../middleware/requirePlayer.js";
+} from "@shared/game/api.js";
+import { requirePlayer } from "@src/middleware/requirePlayer.js";
 
 let lobbyService: LobbyService;
 let gameService: GameService;

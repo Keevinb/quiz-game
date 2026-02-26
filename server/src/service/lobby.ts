@@ -20,7 +20,7 @@ import {
     type GameSettings,
     type Player,
 } from "@shared/game/model.js";
-import { HttpError } from "../router/httpError.js";
+import { HttpError } from "@src/router/httpError.js";
 import { StateMapper } from "@src/mapper/stateMapper.js";
 import type { Game, QuizModeState } from "@src/model/game.js";
 

@@ -1,4 +1,4 @@
-import type { Difficulty, Question } from "../../../shared/question.js";
+import type { Difficulty, Question } from "@shared/question.js";
 
 export interface IQuestionService {
     // Returns a list of all questions

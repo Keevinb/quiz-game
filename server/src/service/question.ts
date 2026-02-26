@@ -1,8 +1,8 @@
-import { sequelize } from "../db/conn.js";
-import { QuestionModel } from "../db/questions.db.js";
-import type { Difficulty, Question } from "../../../shared/question.js";
+import { sequelize } from "@src/db/conn.js";
+import { QuestionModel } from "@src/db/questions.db.js";
+import type { Difficulty, Question } from "@shared/question.js";
 import type { IQuestionService } from "./questionInterface.js";
-import { HttpError } from "../router/httpError.js";
+import { HttpError } from "@src/router/httpError.js";
 
 export class QuestionService implements IQuestionService {
     async getAllQuestions(): Promise<Question[]> {
@@ -20,10 +20,10 @@ export class QuestionService implements IQuestionService {
         return QuestionModel.findAll({
             order: sequelize.random(),
             limit: n,
-            where:{
-                difficulty: difficulty
-            }
-        })
+            where: {
+                difficulty: difficulty,
+            },
+        });
     }
 
     async addQuestion(text: string, answer: number, difficulty: Difficulty): Promise<Question> {

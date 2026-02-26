@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { AdminModel } from "../db/admin.db.js";
-import { HttpError } from "../router/httpError.js";
+import { AdminModel } from "@src/db/admin.db.js";
+import { HttpError } from "@src/router/httpError.js";
 
 export class AdminService {
     async login(username: string, password: string): Promise<void> {

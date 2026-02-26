@@ -1,11 +1,11 @@
-import { DEFAULT_ANSWER } from "../../../../shared/constants.js";
-import { GamePhase, PlayerStatus } from "../../../../shared/game/model.js";
-import type { Game, Round } from "../../model/game.js";
-import { type Question } from "../../../../shared/question.js";
-import type { Broadcaster } from "../../broadcast/broadcaster.js";
-import { HttpError } from "../../router/httpError.js";
+import { DEFAULT_ANSWER } from "@shared/constants.js";
+import { GamePhase, PlayerStatus } from "@shared/game/model.js";
+import type { Game, Round } from "@src/model/game.js";
+import { type Question } from "@shared/question.js";
+import type { Broadcaster } from "@src/broadcast/broadcaster.js";
+import { HttpError } from "@src/router/httpError.js";
 import type { GameModeStrategy } from "./gameModeStrategy.js";
-import type { IQuestionService } from "../questionInterface.js";
+import type { IQuestionService } from "@src/service/questionInterface.js";
 
 export class QuizGameMode implements GameModeStrategy {
     constructor(

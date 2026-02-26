@@ -1,7 +1,7 @@
-import type { IntervalState } from "../../../shared/game/interval.js";
-import { GameMode, GamePhase, type ClientGameState } from "../../../shared/game/model.js";
-import type { QuizState } from "../../../shared/game/quiz.js";
-import type { Game, IntervalModeState, QuizModeState } from "../model/game.js";
+import type { IntervalState } from "@shared/game/interval.js";
+import { GameMode, GamePhase, type ClientGameState } from "@shared/game/model.js";
+import type { QuizState } from "@shared/game/quiz.js";
+import type { Game, IntervalModeState, QuizModeState } from "@src/model/game.js";
 
 export class StateMapper {
     static toClientState(game: Game): ClientGameState {
