@@ -2,7 +2,6 @@ import { expect, test } from "vitest";
 import SuperTest from "supertest";
 
 import { app } from "@src/start.js";
-import supertest from "supertest";
 import type { QuestionRequest, QuestionResponse } from "@shared/admin/api.js";
 import { Difficulty } from "@shared/question.js";
 
@@ -12,7 +11,7 @@ const password = process.env.ADMIN_PASSWORD;
 // Happy Paths
 test("POST /admin/question returns 201 with created question if user is logged in as admin", async () => {
     // login with admin agent setting admin = true in server session
-    const adminAgent = supertest.agent(app);
+    const adminAgent = SuperTest.agent(app);
     await adminAgent.post("/admin/login").send({ username, password });
 
     const questionRequest: QuestionRequest = {
