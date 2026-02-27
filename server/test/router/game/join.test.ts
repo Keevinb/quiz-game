@@ -70,3 +70,46 @@ test("/game/join return 409 if player name is already taken within game", async 
     expect(res2.status).toBe(409);
     expect(body2.error).toBeDefined();
 });
+
+// Validation
+test("/game/join/:code return 400 if body is empty", async () => {
+    const res1 = await request.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    const res2 = await request.post(`/game/join/${code}`).send();
+
+    expect(res2.status).toBe(400);
+    expect(res2.body.error).toBeDefined();
+});
+
+test("/game/join/:code return 400 if playerName is empty string", async () => {
+    const res1 = await request.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    const res2 = await request.post(`/game/join/${code}`).send({ playerName: "" });
+
+    expect(res2.status).toBe(400);
+    expect(res2.body.error).toBeDefined();
+});
+
+test("/game/join/:code return 400 if playerName is too long", async () => {
+    const res1 = await request.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    const res2 = await request
+        .post(`/game/join/${code}`)
+        .send({ playerName: "TooLongPlayerNameWithMoreThan20Characters" });
+
+    expect(res2.status).toBe(400);
+    expect(res2.body.error).toBeDefined();
+});
+
+test("/game/join/:code return 400 if playerName is not a string", async () => {
+    const res1 = await request.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    const res2 = await request.post(`/game/join/${code}`).send({ playerName: 123 });
+
+    expect(res2.status).toBe(400);
+    expect(res2.body.error).toBeDefined();
+});
