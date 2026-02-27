@@ -174,3 +174,26 @@ test("/game/submit-answer returns 409 if player already answered this round", as
     expect(res3.status).toBe(409);
     expect((res3.body as ErrorResponse).error).toBeDefined();
 });
+
+// Validation
+test("/game/submit-answer returns 400 if answer is not an int", async () => {
+    const hostAgent = SuperTest.agent(app);
+    const res1 = await hostAgent.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    const playerAgent = SuperTest.agent(app);
+    await playerAgent.post(`/game/join/${code}`).send({ playerName: "Kevin" });
+
+    await hostAgent.post(`/game/start/${code}`).send();
+
+    const res2 = await playerAgent.post(`/game/submit-answer/${code}`).send({ answer: 5.3 });
+
+    expect(res2.status).toBe(400);
+    expect((res2.body as ErrorResponse).error).toBeDefined();
+
+    // -1 < 0
+    const res3 = await playerAgent.post(`/game/submit-answer/${code}`).send({ answer: "50" });
+
+    expect(res3.status).toBe(400);
+    expect((res3.body as ErrorResponse).error).toBeDefined();
+});
