@@ -4,7 +4,7 @@ import { createSettings } from "@test/setup/factories.js";
 import { app } from "@src/start.js";
 import { GameMode } from "@shared/game/model.js";
 import type { CreateResponse, ErrorResponse, SettingsRequest } from "@shared/game/api.js";
-import { MIN_ROUNDS } from "@shared/constants.js";
+import { MAX_DURATION_SEC, MIN_ROUNDS } from "@shared/constants.js";
 
 // Happy Paths
 test("/game/settings correctly updates settings, broadcasts settings-updated and returns 204", async () => {
@@ -63,7 +63,8 @@ test("/game/settings returns 403 if hostId is wrong", async () => {
     expect((res2.body as ErrorResponse).error).toBeDefined();
 });
 
-test("/game/settings returns 400 if settings are invalid", async () => {
+// Validation
+test("/game/settings returns 400 if roundCount is out of bounds", async () => {
     const hostAgent = SuperTest.agent(app);
 
     const res1 = await hostAgent.post("/game/create").send();
@@ -78,5 +79,51 @@ test("/game/settings returns 400 if settings are invalid", async () => {
     const res2 = await hostAgent.post(`/game/settings/${body1.code}`).send(settingsRequest);
 
     expect(res2.status).toBe(400);
-    expect((res2.body as ErrorResponse).error).toBeDefined();
+    expect(res2.body.error).toBeDefined();
+});
+
+test("/game/settings returns 400 if roundDurationSeconds is out of bounds", async () => {
+    const hostAgent = SuperTest.agent(app);
+
+    const res1 = await hostAgent.post("/game/create").send();
+    const body1 = res1.body as CreateResponse;
+
+    const invalidSettings = createSettings({
+        roundDurationSeconds: MAX_DURATION_SEC + 1,
+    });
+    const mode = GameMode.Interval;
+    const settingsRequest: SettingsRequest = { mode, settings: invalidSettings };
+
+    const res2 = await hostAgent.post(`/game/settings/${body1.code}`).send(settingsRequest);
+
+    expect(res2.status).toBe(400);
+    expect(res2.body.error).toBeDefined();
+});
+
+test("/game/settings returns 400 if body is empty", async () => {
+    const hostAgent = SuperTest.agent(app);
+
+    const res1 = await hostAgent.post("/game/create").send();
+    const body1 = res1.body as CreateResponse;
+
+    const res2 = await hostAgent.post(`/game/settings/${body1.code}`).send();
+
+    expect(res2.status).toBe(400);
+    expect(res2.body.error).toBeDefined();
+});
+
+test("/game/settings returns 400 if mode is invalid", async () => {
+    const hostAgent = SuperTest.agent(app);
+
+    const res1 = await hostAgent.post("/game/create").send();
+    const body1 = res1.body as CreateResponse;
+
+    const settings = createSettings();
+
+    const res2 = await hostAgent
+        .post(`/game/settings/${body1.code}`)
+        .send({ mode: "invalid", settings });
+
+    expect(res2.status).toBe(400);
+    expect(res2.body.error).toBeDefined();
 });
