@@ -49,12 +49,15 @@ function toggleDialog() {
     showdialog.value = !showdialog.value;
 }
 </script>
+
 <template>
     <div class="flex flex-col items-center h-screen justify-center gap-y-10">
-        <h1 class="text-center text-7xl font-bold">You are on the home screen</h1>
-        <div class="flex flex-row items-center p-5 space-x-2">
-            <Button @click="onCreate()">Create Game</Button>
-            <Button @click="toggleDialog()">Join Game</Button>
+        <h1 class="text-center text-5xl sm:text-7xl font-bold">Quizly</h1>
+        <div class="flex flex-col items-center gap-5 p-5">
+            <Button class="w-full" size="large" raised @click="onCreate()">Create Game</Button>
+            <Button class="w-full" severity="info" raised size="large" @click="toggleDialog()"
+                >Join Game</Button
+            >
         </div>
     </div>
     <JoinDialog v-model="showdialog" @join="onJoin" />
