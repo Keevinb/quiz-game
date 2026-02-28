@@ -1,0 +1,19 @@
+import { DEFAULT_ROUNDS, DEFAULT_DURATION } from "@shared/constants";
+import { GameMode, GamePhase, type ClientGameState } from "@shared/game/model";
+import { ref } from "vue";
+
+export const connected = ref(false);
+export const isHost = ref(false);
+export const isPlayer = ref(false);
+
+export const gameState = ref<ClientGameState>({
+    mode: GameMode.Quiz,
+    phase: GamePhase.Lobby,
+    code: "",
+    players: [],
+    currentRoundIndex: 0,
+    settings: {
+        roundCount: DEFAULT_ROUNDS,
+        roundDurationSeconds: DEFAULT_DURATION,
+    },
+});

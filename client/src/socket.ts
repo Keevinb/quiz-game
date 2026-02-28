@@ -1,23 +1,8 @@
 import { io, Socket } from "socket.io-client";
 import type { ServerEvents, ClientEvents } from "@shared/events";
-import { GameMode, GamePhase, type ClientGameState } from "@shared/game/model";
-import { DEFAULT_ROUNDS, DEFAULT_DURATION } from "@shared/constants";
-import { ref } from "vue";
+import { GameMode, GamePhase } from "@shared/game/model";
 import router from "./router";
-
-export const connected = ref(false);
-
-export const gameState = ref<ClientGameState>({
-    mode: GameMode.Quiz,
-    phase: GamePhase.Lobby,
-    code: "",
-    players: [],
-    currentRoundIndex: 0,
-    settings: {
-        roundCount: DEFAULT_ROUNDS,
-        roundDurationSeconds: DEFAULT_DURATION,
-    },
-});
+import { connected, gameState } from "./state";
 
 const URL = import.meta.env.VITE_SERVER_URL;
 
@@ -97,13 +82,14 @@ socket.on("round-started", (questionText, endsAt) => {
     }
 });
 
-socket.on("round-ended", (correctAnswer, scores) => {
+socket.on("round-ended", (correctAnswer, scores, answers) => {
     if (gameState.value.mode === GameMode.Quiz) {
         gameState.value = {
             ...gameState.value,
             phase: GamePhase.RoundResult,
             correctAnswer,
             roundScores: scores,
+            roundAnswers: answers,
         };
     } else if (gameState.value.mode === GameMode.Interval) {
         gameState.value = {
@@ -134,3 +120,5 @@ socket.on("game-finished", (finalScores) => {
         };
     }
 });
+
+// TODO: add player-answered
