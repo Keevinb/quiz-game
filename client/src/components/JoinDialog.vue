@@ -57,13 +57,7 @@ function handleJoin() {
         </div>
         <template #footer>
             <Button label="Cancel" text severity="secondary" @click="visible = false" />
-            <Button
-                label="Join"
-                variant="outlined"
-                severity="secondary"
-                @click="handleJoin()"
-                autofocus
-            />
+            <Button label="Join" @click="handleJoin()" autofocus raised :disabled="!canJoin" />
         </template>
     </Dialog>
 </template>
