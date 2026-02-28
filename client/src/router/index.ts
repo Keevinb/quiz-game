@@ -1,6 +1,6 @@
-import { api } from "@/api";
-import AdminDashboardView from "@/views/AdminDashboardView.vue";
-import AdminLoginView from "@/views/AdminLoginView.vue";
+import { api } from "@/services/api";
+import AdminDashboardView from "@/views/admin/AdminDashboardView.vue";
+import AdminLoginView from "@/views/admin/AdminLoginView.vue";
 import GameView from "@/views/GameView.vue";
 import HomeView from "@/views/HomeView.vue";
 import LobbyView from "@/views/LobbyView.vue";

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { api } from "@/api";
 import PlayerList from "@/components/PlayerList.vue";
-import { gameState } from "@/state";
+import { api } from "@/services/api";
+import { gameState } from "@/stores/state";
 import { useRoute } from "vue-router";
 
 const route = useRoute();

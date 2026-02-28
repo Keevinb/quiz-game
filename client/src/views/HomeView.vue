@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import router from "@/router";
-import { api } from "@/api";
 import type { CreateResponse, JoinRequest, JoinResponse } from "@shared/game/api";
-import { joinRoom } from "@/socket";
 import { ref } from "vue";
 import JoinDialog from "@/components/JoinDialog.vue";
-import { gameState } from "@/state";
+import { gameState } from "@/stores/state";
+import { joinRoom } from "@/services/socket";
+import { api } from "@/services/api";
 
 const showdialog = ref(false);
 

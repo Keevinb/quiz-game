@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { watch } from "vue";
 import { Toast, useToast } from "primevue";
-import { toastEvent } from "./toast";
+import { toastEvent } from "./stores/toast";
 
 const toast = useToast();
 

@@ -1,5 +1,5 @@
+import { toastEvent } from "@/stores/toast";
 import axios from "axios";
-import { toastEvent } from "./toast";
 
 export const api = axios.create({
     baseURL: import.meta.env.VITE_SERVER_URL,

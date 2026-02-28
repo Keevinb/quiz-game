@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { api } from "@/api";
-import { Difficulty, type Question} from "@shared/question";
+import { Difficulty, type Question } from "@shared/question";
 import type { QuestionRequest } from "@shared/admin/api";
 import { onMounted, ref } from "vue";
 import { useConfirm } from "primevue/useconfirm";
 import AdminQuestionDialog from "@/components/AdminQuestionDialog.vue";
+import { api } from "@/services/api";
 
 const questions = ref([] as Question[]);
 
@@ -28,7 +28,7 @@ function handleEdit(question: Question) {
     showEditDialog.value = true;
 }
 
-function addQuestion(payload: {text: string, answer: number, difficulty: Difficulty}):void {
+function addQuestion(payload: { text: string; answer: number; difficulty: Difficulty }): void {
     const questionRequest: QuestionRequest = {
         text: payload.text,
         answer: payload.answer,
@@ -44,7 +44,7 @@ function addQuestion(payload: {text: string, answer: number, difficulty: Difficu
     });
 }
 
-function saveChanges(question: Question):void {
+function saveChanges(question: Question): void {
     const questionRequest: QuestionRequest = {
         text: question.text,
         answer: question.answer,
@@ -101,10 +101,7 @@ const confirmDelete = (id: number) => {
                     <span class="w-7/12 break-normal">{{ option.text }}</span>
                     <span class="w-2/12">{{ option.answer }}</span>
                     <span class="w-3/12">{{ option.difficulty }}</span>
-                    <i
-                        class="w-10 pi pi-pen-to-square hover:scale-150"
-                        @click="handleEdit(option)"
-                    >
+                    <i class="w-10 pi pi-pen-to-square hover:scale-150" @click="handleEdit(option)">
                     </i>
                     <i
                         class="w-10 pi pi-trash hover:scale-150"
@@ -132,8 +129,6 @@ const confirmDelete = (id: number) => {
         :question="selectedQuestion"
         :edit="true"
     />
-
-
 </template>
 
 <style></style>

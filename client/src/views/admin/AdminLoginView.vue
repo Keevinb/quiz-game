@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
-import { api } from "@/api";
 import router from "@/router";
+import { api } from "@/services/api";
 
 const vibratingAnimation = {
     keyframes: [
