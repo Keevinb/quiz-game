@@ -1,53 +1,64 @@
 <script setup lang="ts">
 import router from "@/router";
-import type { CreateResponse, JoinRequest, JoinResponse } from "@shared/game/api";
+import type {
+    CreateResponse,
+    HostPlayerRequest,
+    JoinRequest,
+    JoinResponse,
+} from "@shared/game/api";
 import { ref } from "vue";
 import JoinDialog from "@/components/JoinDialog.vue";
-import { gameState } from "@/stores/state";
+import NameDialog from "@/components/NameDialog.vue";
+import { gameState, isHost } from "@/stores/state";
 import { joinRoom } from "@/services/socket";
 import { api } from "@/services/api";
+import { useIsMobile } from "@/composables/isMobile";
 
-const showdialog = ref(false);
+const isMobile = useIsMobile();
+const showJoindialog = ref(false);
+const showNameDialog = ref(false);
 
 async function onCreate() {
-    api.post("game/create").then((response) => {
-        if (response.status === 201) {
-            const data = response.data as CreateResponse;
-            const code = data.code;
-            const hostId = data.hostId;
-            gameState.value.code = code;
+    if (isMobile.value) {
+        showNameDialog.value = true;
+    } else {
+        await createAsPresenter();
+    }
+}
 
-            joinRoom(code, hostId);
+async function createAsPresenter() {
+    const response = await api.post("game/create");
+    const data = response.data as CreateResponse;
 
-            router.push(`/lobby/${code}`);
-        } else {
-            console.log("Error: couldn't create game");
-        }
-    });
+    gameState.value.code = data.code;
+    isHost.value = true;
+
+    await joinRoom(data.code, data.hostId);
+    router.push(`/lobby/${data.code}`);
+}
+
+async function createAsPlayer(playerName: string) {
+    const response = await api.post("game/create");
+    const data = response.data as CreateResponse;
+
+    gameState.value.code = data.code;
+    isHost.value = true;
+
+    await joinRoom(data.code, data.hostId);
+    await api.post(`/game/host-player/${data.code}`, { name: playerName } as HostPlayerRequest);
+
+    router.push(`/lobby/${data.code}`);
 }
 
 async function onJoin(playerName: string, code: string) {
-    const req: JoinRequest = {
-        playerName,
-    };
-    api.post(`game/join/${code}`, req).then((response) => {
-        if (response.status === 200) {
-            const data = response.data as JoinResponse;
-            const playerId = data.playerId;
-            gameState.value = data.clientState;
+    const response = await api.post(`game/join/${code}`, { playerName } as JoinRequest);
+    const data = response.data as JoinResponse;
 
-            joinRoom(code, playerId);
+    const playerId = data.playerId;
+    gameState.value = data.clientState;
 
-            router.push(`/lobby/${code}`);
-        } else {
-            console.log("Error: couldn't join game");
-            console.log(response);
-        }
-    });
-}
-
-function toggleDialog() {
-    showdialog.value = !showdialog.value;
+    joinRoom(code, playerId);
+    router.push(`/lobby/${code}`);
 }
 </script>
 
@@ -56,12 +67,18 @@ function toggleDialog() {
         <h1 class="text-center text-5xl sm:text-7xl font-bold">Quizly</h1>
         <div class="flex flex-col items-center gap-5 p-5">
             <Button class="w-full" size="large" raised @click="onCreate()">Create Game</Button>
-            <Button class="w-full" severity="info" raised size="large" @click="toggleDialog()"
+            <Button
+                class="w-full"
+                severity="info"
+                raised
+                size="large"
+                @click="showJoindialog = true"
                 >Join Game</Button
             >
         </div>
     </div>
-    <JoinDialog v-model="showdialog" @join="onJoin" />
+    <JoinDialog v-model="showJoindialog" @join="onJoin" />
+    <NameDialog v-model="showNameDialog" @submit="createAsPlayer" />
 </template>
 
 <style></style>

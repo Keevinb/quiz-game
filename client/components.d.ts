@@ -21,6 +21,7 @@ declare module 'vue' {
     JoinDialog: typeof import('./src/components/JoinDialog.vue')['default']
     Listbox: typeof import('primevue/listbox')['default']
     Message: typeof import('primevue/message')['default']
+    NameDialog: typeof import('./src/components/NameDialog.vue')['default']
     PlayerList: typeof import('./src/components/PlayerList.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
