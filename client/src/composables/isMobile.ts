@@ -9,4 +9,6 @@ export function useIsMobile(breakpoint: number = 640) {
 
     onMounted(() => window.addEventListener("resize", update));
     onUnmounted(() => window.removeEventListener("resize", update));
+
+    return isMobile;
 }
