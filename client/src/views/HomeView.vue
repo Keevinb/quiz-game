@@ -2,9 +2,10 @@
 import router from "@/router";
 import { api } from "@/api";
 import type { CreateResponse, JoinRequest, JoinResponse } from "@shared/game/api";
-import { joinRoom, gameState } from "@/socket";
+import { joinRoom } from "@/socket";
 import { ref } from "vue";
 import JoinDialog from "@/components/JoinDialog.vue";
+import { gameState } from "@/state";
 
 const showdialog = ref(false);
 

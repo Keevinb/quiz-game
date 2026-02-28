@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import router from "@/router";
-import { gameState } from "@/socket";
 import { GamePhase } from "@shared/game/model";
 import { useRoute } from "vue-router";
 import { api } from "@/api";
 import SliderComponent from "@/components/SliderComponent.vue";
+import { gameState } from "@/state";
 
 const answer = ref(50);
 const route = useRoute();

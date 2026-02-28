@@ -4,12 +4,12 @@ import router from "./router";
 import PrimeVue from "primevue/config";
 import Aura from "@primeuix/themes/aura";
 import ConfirmationService from "primevue/confirmationservice";
-
+import { ToastService } from "primevue";
 
 const app = createApp(App);
 
 app.use(router);
-app.use(ConfirmationService)
+app.use(ConfirmationService);
 app.use(PrimeVue, {
     theme: {
         preset: Aura,
@@ -20,5 +20,6 @@ app.use(PrimeVue, {
         },
     },
 });
+app.use(ToastService);
 
 app.mount("#app");
