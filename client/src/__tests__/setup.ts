@@ -1,4 +1,3 @@
-// tests/setup.ts
 import { config } from "@vue/test-utils";
 import PrimeVue from "primevue/config";
 
