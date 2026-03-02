@@ -2,9 +2,6 @@ import type { Player, GameSettings, GameMode } from "./game/model.js";
 
 export interface ClientEvents {
     register: (code: string, playerId: string) => void;
-
-    // testing
-    "join-test": (code: string, playerName: string) => void;
 }
 
 export interface ServerEvents {
