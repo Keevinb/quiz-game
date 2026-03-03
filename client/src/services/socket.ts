@@ -11,6 +11,7 @@ const socket: Socket<ServerEvents, ClientEvents> = io(URL, {
 });
 
 export async function joinRoom(code: string, playerId: string): Promise<void> {
+    
     return new Promise((resolve) => {
         socket.connect();
         socket.on("connect", () => {

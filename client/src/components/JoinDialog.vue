@@ -25,6 +25,11 @@ function handleJoin() {
     visible.value = false;
     emit("join", playerName.value, code.value);
 }
+function handleEnter(event: KeyboardEvent){
+    if(event.key === "Enter"){
+        handleJoin()
+    }
+}
 
 function scanQRCode() {
     //TODO: Implement flow for opening up camera and scanning qrcode
@@ -36,7 +41,7 @@ function scanQRCode() {
         <span class="text-surface-500 dark:text-surface-400 block mb-8"
             >Enter your name and code to join a game</span
         >
-        <div class="flex items-center gap-4 mb-4">
+        <div class="flex items-center gap-4 mb-4" @keypress="handleEnter">
             <InputText
                 id="playername"
                 v-model="playerName"
@@ -46,9 +51,9 @@ function scanQRCode() {
                 :invalid="playerName.length > 0 && !isPlayerNameValid"
             />
         </div>
-        <div class="flex items-center gap-4 mb-2">
+        <div class="flex items-center gap-4 mb-2" @keypress="handleEnter">
             <div
-                class="rounded-md border transition-colors border-(--p-inputtext-border-color) hover:border-(--p-inputtext-hover-border-color) w-full flex focus-within:border-(--p-primary-color) focus-within:hover:border-(--p-primary-color) shadow-(--p-inputtext-shadow)"
+                class="rounded-md border transition-colors border-(--p-inputtext-border-color) hover:border-(--p-inputtext-hover-border-color) w-full flex focus-within:border-primary focus-within:hover:border-primary shadow-(--p-inputtext-shadow)"
             >
                 <InputText
                     id="code"

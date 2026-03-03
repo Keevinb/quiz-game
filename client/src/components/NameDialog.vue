@@ -12,6 +12,11 @@ function handleSubmit() {
     visible.value = false;
     emit("submit", playerName.value);
 }
+function handleEnter(event: KeyboardEvent){
+    if(event.key === "Enter"){
+        handleSubmit()
+    }
+}
 </script>
 
 <template>
@@ -24,6 +29,7 @@ function handleSubmit() {
                 autocomplete="off"
                 placeholder="Player name"
                 :invalid="playerName.length > 0 && !isValid"
+                @keypress="handleEnter"
             />
         </div>
         <template #footer>

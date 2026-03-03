@@ -7,14 +7,14 @@ const props = defineProps<{ players: Player[] }>();
     <VirtualScroller
         :items="props.players"
         :itemSize="50"
-        class="border border-surface-200 dark:border-surface-700 rounded"
+        class="border border-surface-600 bg-surface-700 rounded-2xl"
         style="width: 200px; height: 200px"
     >
         <template v-slot:item="{ item: player, options }">
             <div
                 :class="[
-                    'flex items-center p-2',
-                    { 'bg-surface-100 dark:bg-surface-700': options.odd },
+                    'flex items-center p-5 text-xl',
+                    { 'bg-surface-600 ': options.odd },
                 ]"
                 style="height: 50px"
             >
