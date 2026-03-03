@@ -14,8 +14,10 @@ export const mockSocket = {
     // track calls to emit
     emit: vi.fn(),
 
-    // track calls to connect
-    connect: vi.fn(),
+    // simulate connection by triggering socket.on("connect") instantly
+    connect: vi.fn(() => {
+        listeners.get("connect")?.forEach((callback) => callback());
+    }),
 
     // simulates receiving an event from the server
     simulateEvent<E extends keyof ServerEvents>(event: E, ...args: Parameters<ServerEvents[E]>) {
