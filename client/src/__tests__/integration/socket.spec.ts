@@ -1,0 +1,116 @@
+import "@/__tests__/mockSocket"; // replaces socket.io-client
+import "@/services/socket"; // registers the events/callbacks on the mock
+import { mockSocket } from "@/__tests__/mockSocket";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import { connected, gameState } from "@/stores/state";
+import { GameMode, GamePhase, PlayerStatus } from "@shared/game/model";
+import { DEFAULT_DURATION, DEFAULT_ROUNDS } from "@shared/constants";
+import type { QuizFinished, QuizPlaying, QuizResults } from "@shared/game/quiz";
+import router from "@/router";
+import { joinRoom } from "@/services/socket";
+
+describe("socket events", () => {
+    beforeEach(() => {
+        // reset state before each test
+        vi.restoreAllMocks();
+        vi.spyOn(router, "push");
+
+        gameState.value = {
+            mode: GameMode.Quiz,
+            phase: GamePhase.Lobby,
+            code: "2222",
+            players: [],
+            currentRoundIndex: 0,
+            settings: {
+                roundCount: DEFAULT_ROUNDS,
+                roundDurationSeconds: DEFAULT_DURATION,
+            },
+        };
+    });
+
+    it("adds player on player-joined", () => {
+        const player = {
+            id: "playerId1",
+            name: "Jesper",
+            score: 0,
+            status: PlayerStatus.Lobby,
+        };
+
+        mockSocket.simulateEvent("player-joined", player);
+
+        expect(gameState.value.players).toHaveLength(1);
+        expect(gameState.value.players[0]!.name).toBe("Jesper");
+    });
+
+    it("removes player on player-left", () => {
+        gameState.value.players = [
+            { id: "playerId1", name: "Carl", score: 0, status: PlayerStatus.Lobby },
+        ];
+
+        mockSocket.simulateEvent("player-left", "playerId1");
+
+        expect(gameState.value.players).toHaveLength(0);
+    });
+
+    it("updates settings on settings-updated", () => {
+        mockSocket.simulateEvent("settings-updated", GameMode.Quiz, {
+            roundCount: 9,
+            roundDurationSeconds: 30,
+        });
+
+        expect(gameState.value.mode).toBe(GameMode.Quiz);
+        expect(gameState.value.settings).toStrictEqual({
+            roundCount: 9,
+            roundDurationSeconds: 30,
+        });
+    });
+
+    it("transitions to QuizPlaying state and pushes to /game/:code on game-started", () => {
+        const endsAt = Date.now() + DEFAULT_DURATION * 1000;
+
+        mockSocket.simulateEvent("game-started", "stupid question?", endsAt);
+
+        const state = gameState.value as QuizPlaying;
+        expect(state.phase).toBe(GamePhase.Playing);
+        expect(state.currentQuestion).toBe("stupid question?");
+        expect(state.endsAt).toBe(endsAt);
+
+        expect(router.push).toHaveBeenCalledExactlyOnceWith("/game/2222");
+    });
+
+    it("transitions to QuizPlaying state on round-started", () => {
+        const endsAt = Date.now() + DEFAULT_DURATION * 1000;
+
+        mockSocket.simulateEvent("round-started", "stupid question?", endsAt);
+
+        const state = gameState.value as QuizPlaying;
+        expect(state.phase).toBe(GamePhase.Playing);
+        expect(state.currentQuestion).toBe("stupid question?");
+        expect(state.endsAt).toBe(endsAt);
+    });
+
+    it("transitions to QuizResults state on round-ended", () => {
+        mockSocket.simulateEvent("round-ended", 10, { playerId1: 10 }, { playerId1: 0 });
+
+        const state = gameState.value as QuizResults;
+        expect(state.phase).toBe(GamePhase.RoundResult);
+        expect(state.roundScores).toStrictEqual({ playerId1: 10 });
+        expect(state.roundAnswers).toStrictEqual({ playerId1: 0 });
+    });
+
+    it("transitions to QuizFinished on game-finished", () => {
+        mockSocket.simulateEvent("game-finished", { playerId1: 10 });
+
+        const state = gameState.value as QuizFinished;
+        expect(state.phase).toBe(GamePhase.Finished);
+        expect(state.finalScores).toStrictEqual({ playerId1: 10 });
+    });
+
+    it("connects and registers on joinRoom", async () => {
+        await joinRoom("2222", "playerId1");
+
+        expect(mockSocket.connect).toHaveBeenCalledOnce();
+        expect(mockSocket.emit).toHaveBeenCalledExactlyOnceWith("register", "2222", "playerId1");
+        expect(connected.value).toBe(true);
+    });
+});
