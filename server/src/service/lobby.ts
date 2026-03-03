@@ -85,7 +85,10 @@ export class LobbyService {
         return { playerId, clientState };
     }
 
-    rejoinGame(code: string, playerId: string): {
+    rejoinGame(
+        code: string,
+        playerId: string,
+    ): {
         clientState: ClientGameState;
         isHost: boolean;
     } {
@@ -100,7 +103,6 @@ export class LobbyService {
         const isHost = game.hostId === playerId;
         return { clientState, isHost };
     }
-        
 
     updateSettings(code: string, hostId: string, mode: GameMode, settings: GameSettings): void {
         const game = this.getGameOrThrow(code);
