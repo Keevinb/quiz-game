@@ -25,6 +25,10 @@ function handleJoin() {
     visible.value = false;
     emit("join", playerName.value, code.value);
 }
+
+function scanQRCode(){
+    //TODO: Implement flow for opening up camera and scanning qrcode
+}
 </script>
 
 <template>
@@ -43,6 +47,7 @@ function handleJoin() {
             />
         </div>
         <div class="flex items-center gap-4 mb-2">
+            <div class="rounded-md border transition-colors border-gray-300 hover:border-gray-400 w-full flex focus-within:border-(--p-primary-color) focus-within:hover:border-(--p-primary-color)">
             <InputText
                 id="code"
                 v-model="code"
@@ -53,7 +58,10 @@ function handleJoin() {
                 :minlength="CODE_LENGTH"
                 :maxlength="CODE_LENGTH"
                 :invalid="code.length > 0 && !isCodeValid"
+                style="border: none; box-shadow: none;"
             />
+            <button class="justify-end rounded-md w-10 text-gray-400 hover:text-gray-500" @click="scanQRCode()"><span class="pi pi-qrcode"/></button>
+            </div>
         </div>
         <template #footer>
             <Button label="Cancel" text severity="secondary" @click="visible = false" />
