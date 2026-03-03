@@ -38,6 +38,7 @@ router.beforeEach(async (to, from, next) => {
             return next({ path: "/login" });
         }
     } else if (to.meta.requiresSync && initialLoad && to.meta.lobby) {
+        //TODO: Maybe change this to some sort of cleaner middleware
         const code = to.params.code as string;
         if (code) {
             try {
