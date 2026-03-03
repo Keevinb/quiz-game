@@ -20,3 +20,5 @@ export const gameState = ref<ClientGameState>({
         roundDurationSeconds: DEFAULT_DURATION,
     },
 });
+
+export const answeredPlayers = ref<Set<string>>(new Set());

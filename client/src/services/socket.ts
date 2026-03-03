@@ -1,7 +1,7 @@
 import { io, Socket } from "socket.io-client";
 import type { ServerEvents, ClientEvents } from "@shared/events";
 import { GameMode, GamePhase } from "@shared/game/model";
-import { connected, gameState } from "@/stores/state";
+import { answeredPlayers, connected, gameState } from "@/stores/state";
 import router from "@/router";
 
 const URL = import.meta.env.VITE_SERVER_URL;
@@ -90,6 +90,7 @@ socket.on("round-started", (questionText, endsAt) => {
                 gameState.value.phase === GamePhase.Lobby ? {} : gameState.value.answerTimeLines,
         };
     }
+    answeredPlayers.value = new Set();
 });
 
 socket.on("round-ended", (correctAnswer, scores, answers) => {
@@ -132,3 +133,6 @@ socket.on("game-finished", (finalScores) => {
 });
 
 // TODO: add player-answered
+socket.on("player-answered", (playerId) => {
+    answeredPlayers.value = new Set([...answeredPlayers.value, playerId]);
+});
