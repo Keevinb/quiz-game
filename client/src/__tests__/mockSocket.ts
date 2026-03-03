@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { ServerEvents, ClientEvents } from "@shared/events";
+import type { ServerEvents } from "@shared/events";
 
 // stores registered event callbacks
 const listeners = new Map<string, ((...args: unknown[]) => void)[]>();
