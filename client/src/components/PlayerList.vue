@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { yourPlayerId } from "@/stores/state";
 import type { Player } from "@shared/game/model";
 
 const props = defineProps<{ players: Player[] }>();
@@ -12,10 +13,10 @@ const props = defineProps<{ players: Player[] }>();
     >
         <template v-slot:item="{ item: player, options }">
             <div
-                :class="['flex items-center p-5 text-xl', { 'bg-surface-600 ': options.odd }]"
+                :class="['flex items-center justify-center p-5 text-xl', { 'bg-surface-600 ': options.odd }, { 'font-bold': player.id === yourPlayerId}]"
                 style="height: 50px"
             >
-                {{ player.name }}
+                {{ player.name }} <p v-if="player.id === yourPlayerId" class="pl-1 font-extralight">(You)</p>
             </div>
         </template>
     </VirtualScroller>

@@ -9,7 +9,7 @@ import type {
 import { ref } from "vue";
 import JoinDialog from "@/components/JoinDialog.vue";
 import NameDialog from "@/components/NameDialog.vue";
-import { gameState, isHost } from "@/stores/state";
+import { gameState, isHost, yourPlayerId } from "@/stores/state";
 import { joinRoom } from "@/services/socket";
 import { api } from "@/services/api";
 import { useIsMobile } from "@/composables/isMobile";
@@ -43,6 +43,7 @@ async function createAsPlayer(playerName: string) {
 
     gameState.value.code = data.code;
     isHost.value = true;
+    yourPlayerId.value = data.hostId;
 
     await joinRoom(data.code, data.hostId);
     await api.post(`/game/host-player/${data.code}`, { name: playerName } as HostPlayerRequest);
@@ -54,10 +55,10 @@ async function onJoin(playerName: string, code: string) {
     const response = await api.post(`game/join/${code}`, { playerName } as JoinRequest);
     const data = response.data as JoinResponse;
 
-    const playerId = data.playerId;
+    yourPlayerId.value = data.playerId
     gameState.value = data.clientState;
 
-    joinRoom(code, playerId);
+    joinRoom(code, yourPlayerId.value);
 
     router.push(`/lobby/${code}`);
 }

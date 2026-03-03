@@ -1,6 +1,6 @@
 import { api } from "@/services/api";
 import { joinRoom } from "@/services/socket";
-import { gameState, isHost } from "@/stores/state";
+import { gameState, isHost, yourPlayerId } from "@/stores/state";
 import AdminDashboardView from "@/views/admin/AdminDashboardView.vue";
 import AdminLoginView from "@/views/admin/AdminLoginView.vue";
 import GameView from "@/views/GameView.vue";
@@ -46,6 +46,7 @@ router.beforeEach(async (to, from, next) => {
                 if (response.status === 200) {
                     const data = response.data as RejoinResponse;
                     joinRoom(code, data.playerId);
+                    yourPlayerId.value = data.playerId;
                     gameState.value = data.clientState;
                     isHost.value = data.isHost;
                     return next();

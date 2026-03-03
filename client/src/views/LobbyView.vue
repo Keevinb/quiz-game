@@ -2,7 +2,7 @@
 import PlayerList from "@/components/PlayerList.vue";
 import GameCodeBox from "@/components/GameCodeBox.vue";
 import { api } from "@/services/api";
-import { gameState } from "@/stores/state";
+import { gameState, isPlayer } from "@/stores/state";
 import GameSettingsComponent from "@/components/GameSettingsComponent.vue";
 import type { SettingsRequest } from "@shared/game/api";
 
@@ -34,7 +34,7 @@ function updateSettings() {
             @update:time="updateSettings"
         />
         <PlayerList :players="gameState.players" />
-        <Button @click="startGame()">Start game</Button>
+        <Button @click="startGame()" :disabled="isPlayer">Start game</Button>
     </div>
 </template>
 
