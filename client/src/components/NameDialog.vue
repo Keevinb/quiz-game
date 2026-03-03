@@ -12,9 +12,9 @@ function handleSubmit() {
     visible.value = false;
     emit("submit", playerName.value);
 }
-function handleEnter(event: KeyboardEvent){
-    if(event.key === "Enter"){
-        handleSubmit()
+function handleEnter(event: KeyboardEvent) {
+    if (event.key === "Enter") {
+        handleSubmit();
     }
 }
 </script>

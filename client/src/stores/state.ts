@@ -6,7 +6,7 @@ export const connected = ref(false);
 export const isHost = ref(false);
 export const isPlayer = computed(() => {
     return !isHost.value;
-})
+});
 
 export const gameState = ref<ClientGameState>({
     mode: GameMode.Quiz,

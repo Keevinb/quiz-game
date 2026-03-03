@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import { isPlayer } from '@/stores/state';
+import { isPlayer } from "@/stores/state";
 
-
-const questions = defineModel<number>('questions')
-const time = defineModel<number>('time')
-
-
+const questions = defineModel<number>("questions");
+const time = defineModel<number>("time");
 </script>
 
 <template>
@@ -16,7 +13,7 @@ const time = defineModel<number>('time')
             min="1"
             max="50"
             v-model.number="questions"
-            class=" text-center text-lg focus:outline-none"
+            class="text-center text-lg focus:outline-none"
             :disabled="isPlayer"
         />
         <span class="text 2-xl">🕓</span>
@@ -26,7 +23,7 @@ const time = defineModel<number>('time')
             max="90"
             step="5"
             v-model.number="time"
-            class=" text-lg focus:outline-none"
+            class="text-lg focus:outline-none"
             :disabled="isPlayer"
         />
     </div>

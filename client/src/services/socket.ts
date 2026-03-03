@@ -11,19 +11,21 @@ const socket: Socket<ServerEvents, ClientEvents> = io(URL, {
 });
 
 export async function joinRoom(code: string, playerId: string): Promise<void> {
-    if(socket.connected){
+    if (socket.connected) {
         return new Promise((resolve) => {
             socket.emit("register", code, playerId);
             resolve();
         });
-    return new Promise((resolve) => {
-        socket.on("connect", () => {
-            connected.value = true;
-            socket.emit("register", code, playerId);
-            resolve();
+    } else {
+        return new Promise((resolve) => {
+            socket.on("connect", () => {
+                connected.value = true;
+                socket.emit("register", code, playerId);
+                resolve();
+            });
+            socket.connect();
         });
-        socket.connect();
-    });
+    }
 }
 
 socket.on("disconnect", () => {

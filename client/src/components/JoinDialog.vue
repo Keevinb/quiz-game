@@ -25,9 +25,9 @@ function handleJoin() {
     visible.value = false;
     emit("join", playerName.value, code.value);
 }
-function handleEnter(event: KeyboardEvent){
-    if(event.key === "Enter"){
-        handleJoin()
+function handleEnter(event: KeyboardEvent) {
+    if (event.key === "Enter") {
+        handleJoin();
     }
 }
 

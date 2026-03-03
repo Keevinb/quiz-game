@@ -11,7 +11,7 @@ import { createRouter, createWebHistory, START_LOCATION } from "vue-router";
 
 const routes = [
     { path: "/", component: HomeView },
-    { path: "/lobby/:code", component: LobbyView, meta: { requiresSync: true, lobby: true },},
+    { path: "/lobby/:code", component: LobbyView, meta: { requiresSync: true, lobby: true } },
     { path: "/game/:code", component: GameView, meta: { requiresSync: true } },
     { path: "/login", component: AdminLoginView },
     { path: "/admin", component: AdminDashboardView, meta: { requiresAuth: true } },
@@ -37,15 +37,14 @@ router.beforeEach(async (to, from, next) => {
             console.log(error);
             return next({ path: "/login" });
         }
-
     } else if (to.meta.requiresSync && initialLoad && to.meta.lobby) {
-        const code = to.params.code as string
-        if(code){
+        const code = to.params.code as string;
+        if (code) {
             try {
-                const response = await api.post(`/game/rejoin/${code}`)
-                if(response.status === 200){
+                const response = await api.post(`/game/rejoin/${code}`);
+                if (response.status === 200) {
                     const data = response.data as RejoinResponse;
-                    joinRoom(code, data.playerId)
+                    joinRoom(code, data.playerId);
                     gameState.value = data.clientState;
                     isHost.value = data.isHost;
                     return next();
@@ -58,10 +57,9 @@ router.beforeEach(async (to, from, next) => {
             }
         }
         return next({ path: "/" });
-
     } else {
         return next();
-    }        
+    }
 });
 
 export default router;

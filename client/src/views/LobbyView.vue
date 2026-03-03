@@ -16,8 +16,8 @@ function updateSettings() {
     const settingsRequest: SettingsRequest = {
         mode: gameState.value.mode,
         settings: {
-            roundCount:gameState.value.settings.roundCount,
-            roundDurationSeconds:gameState.value.settings.roundDurationSeconds,
+            roundCount: gameState.value.settings.roundCount,
+            roundDurationSeconds: gameState.value.settings.roundDurationSeconds,
         },
     };
     api.post(`/game/settings/${code}`, settingsRequest);

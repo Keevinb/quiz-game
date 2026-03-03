@@ -71,7 +71,6 @@ function addNewQuestion() {
     });
     visible.value = false;
 }
-
 </script>
 
 <template>
