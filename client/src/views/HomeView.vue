@@ -57,7 +57,9 @@ async function onJoin(playerName: string, code: string) {
     const playerId = data.playerId;
     gameState.value = data.clientState;
 
+
     joinRoom(code, playerId);
+
     router.push(`/lobby/${code}`);
 }
 </script>

@@ -20,9 +20,17 @@ export interface JoinResponse {
     clientState: ClientGameState;
 }
 
+// /rejoin/:code
+export interface RejoinResponse {
+    playerId: string;
+    clientState: ClientGameState;
+    isHost: boolean;
+}
+
 // /state/:code
 export interface StateResponse {
     state: ClientGameState;
+    isHost: boolean;
 }
 
 // /settings/:code

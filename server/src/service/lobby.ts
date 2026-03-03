@@ -81,8 +81,26 @@ export class LobbyService {
 
         // technically the player doesn't join the websocket room until they get back their playerId and emit a register event
         this.broadcaster.sendToRoom(code, "player-joined", player);
+
         return { playerId, clientState };
     }
+
+    rejoinGame(code: string, playerId: string): {
+        clientState: ClientGameState;
+        isHost: boolean;
+    } {
+        const game = this.getGameOrThrow(code);
+        if (!game.players.has(playerId)) {
+            throw new HttpError("Player not in game", 403);
+        }
+        const player = game.players.get(playerId);
+
+        this.broadcaster.sendToRoom(code, "player-joined", player!);
+        const clientState = StateMapper.toClientState(game);
+        const isHost = game.hostId === playerId;
+        return { clientState, isHost };
+    }
+        
 
     updateSettings(code: string, hostId: string, mode: GameMode, settings: GameSettings): void {
         const game = this.getGameOrThrow(code);

@@ -71,6 +71,10 @@ export class GameService {
         }
         return StateMapper.toClientState(game);
     }
+    isHost(code: string, playerId: string): boolean {
+        const game = this.getGameOrThrow(code);
+        return playerId === game.hostId;
+    }
 
     private getGameOrThrow(code: string): Game {
         const game = this.gameManager.get(code);

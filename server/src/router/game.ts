@@ -9,6 +9,7 @@ import type {
     HostPlayerRequest,
     JoinRequest,
     JoinResponse,
+    RejoinResponse,
     SettingsRequest,
     StateResponse,
     SubmitRequest,
@@ -21,6 +22,7 @@ import {
     SettingsRequestSchema,
     SubmitRequestSchema,
 } from "@src/schemas/game.js";
+import type { ClientGameState } from "@shared/game/model.js";
 
 let lobbyService: LobbyService;
 let gameService: GameService;
@@ -57,8 +59,30 @@ gameRouter.post(
             const { playerId, clientState } = lobbyService.joinGame(code, name);
 
             req.session.playerId = playerId;
+            req.session.playName = name;
 
             res.status(200).send({ playerId, clientState });
+        },
+    ),
+);
+
+gameRouter.post(
+    "/rejoin/:code",
+    requirePlayer,
+    asyncHandler(
+        async (req: Request<{ code: string }>, res: Response<RejoinResponse | ErrorResponse>) => {
+            const code = req.params.code;
+            const playerId = req.session.playerId!;
+            const name = req.session.playName;
+            let clientState: ClientGameState;
+            let isHost: boolean;
+            if (name) {
+                ({ clientState, isHost } = lobbyService.rejoinGame(code, playerId));
+            } else {
+                clientState = gameService.getClientState(code, playerId);
+                isHost = gameService.isHost(code, playerId);
+            }
+            res.status(200).send({ playerId, clientState, isHost });
         },
     ),
 );
@@ -95,7 +119,9 @@ gameRouter.get(
         const code = req.params.code;
 
         const state = gameService.getClientState(code, req.session.playerId!);
-        res.status(200).send({ state });
+        const isHost = gameService.isHost(code, req.session.playerId!);
+
+        res.status(200).send({ state, isHost });
     }),
 );
 
@@ -161,6 +187,8 @@ gameRouter.post(
         const name = req.body.name;
 
         lobbyService.hostPlayer(code, hostId, name);
+
+        req.session.playName = name;
 
         res.status(204).send();
     }),
