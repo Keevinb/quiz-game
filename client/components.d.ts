@@ -15,6 +15,8 @@ declare module 'vue' {
     Button: typeof import('primevue/button')['default']
     ConfirmDialog: typeof import('primevue/confirmdialog')['default']
     Dialog: typeof import('primevue/dialog')['default']
+    GameCodeBox: typeof import('./src/components/GameCodeBox.vue')['default']
+    GameSettingsComponent: typeof import('./src/components/GameSettingsComponent.vue')['default']
     IftaLabel: typeof import('primevue/iftalabel')['default']
     InputNumber: typeof import('primevue/inputnumber')['default']
     InputText: typeof import('primevue/inputtext')['default']
