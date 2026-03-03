@@ -1,2 +1,9 @@
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
+
+.my-app-dark {
+    /* Gradient background for the whole app. */
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    min-height: 100vh;
+}
+

@@ -15,9 +15,10 @@ app.use(PrimeVue, {
         preset: Aura,
         options: {
             prefix: "p",
-            darkModeSelector: false,
+            darkModeSelector: '.my-app-dark',
             cssLayer: false,
         },
+
     },
 });
 app.use(ToastService);
