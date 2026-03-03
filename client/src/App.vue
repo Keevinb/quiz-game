@@ -17,7 +17,7 @@ watch(toastEvent, (event) => {
             detail: { style: 'word-break: break-word' },
         }"
     />
-    <RouterView />
+    <RouterView class="h-screen" />
 </template>
 
 <style scoped></style>
