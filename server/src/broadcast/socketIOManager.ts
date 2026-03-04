@@ -73,10 +73,9 @@ export class SocketIOManager implements Broadcaster {
         this.socketToPlayer.delete(socketId);
         this.playerToSocket.delete(playerId);
 
-        for (const [code, players] of this.roomPlayers) {
+        for (const [, players] of this.roomPlayers) {
             if (players.has(playerId)) {
                 players.delete(playerId);
-                this.sendToRoom(code, "player-left", playerId);
                 break;
             }
         }
