@@ -72,12 +72,12 @@ async function onSubmit(answer: number) {
             >
                 {{ secondsLeft }}
             </span>
-            <span class="text-sm font-semibold text-body"> {{ playerScore }} pts </span>
+            <span class="text-sm font-semibold text-amber-400"> {{ playerScore }} pts </span>
         </div>
 
         <!-- answering view -->
         <template v-if="!hasAnswered">
-            <h2 class="text-lg font-bold text-center">
+            <h2 class="text-xl font-bold text-center">
                 {{ state.currentQuestion }}
             </h2>
 
@@ -88,16 +88,18 @@ async function onSubmit(answer: number) {
 
         <!-- after answering, show which players are slow -->
         <template v-else>
-            <h2 class="text-lg font-bold text-center">Waiting for</h2>
+            <div class="flex-1 flex flex-col w-full items-center justify-center">
+                <h2 class="text-lg font-bold text-center text-gray-200">Waiting for</h2>
 
-            <div class="flex flex-wrap gap-2 justify-center">
-                <span
-                    v-for="player in playersNotAnswered"
-                    :key="player.id"
-                    class="px-3 py-1.5 bg-surface-700 rounded-lg text-sm"
-                >
-                    {{ player.name }}</span
-                >
+                <div class="flex flex-wrap gap-2 justify-center">
+                    <span
+                        v-for="player in playersNotAnswered"
+                        :key="player.id"
+                        class="px-3 py-1.5 text-sm"
+                    >
+                        {{ player.name }}
+                    </span>
+                </div>
             </div>
         </template>
     </div>
