@@ -34,6 +34,7 @@ test("QuizGameMode endRound sets phase to RoundResult, sets default answers and 
     expect(broadcastSpy).toHaveBeenCalledWith(
         game.code,
         "round-ended",
+        round.question.text,
         round.question.answer,
         Object.fromEntries(round.scores),
         Object.fromEntries(round.answers),

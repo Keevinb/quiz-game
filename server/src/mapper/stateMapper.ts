@@ -50,6 +50,7 @@ export class StateMapper {
                 return {
                     ...base,
                     phase: GamePhase.RoundResult,
+                    currentQuestion: round.question.text,
                     correctAnswer: round.question.answer,
                     roundScores: Object.fromEntries(round.scores) as Record<string, number>,
                     roundAnswers: Object.fromEntries(round.answers) as Record<string, number>,

@@ -10,6 +10,7 @@ export interface ServerEvents {
     "settings-updated": (mode: GameMode, settings: GameSettings) => void;
     "round-started": (questionText: string, endsAt: number) => void;
     "round-ended": (
+        currentQuestion: string,
         correctAnswer: number,
         scores: Record<string, number>,
         answers: Record<string, number>,

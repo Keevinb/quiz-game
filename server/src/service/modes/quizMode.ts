@@ -151,6 +151,7 @@ export class QuizGameMode implements GameModeStrategy {
         this.broadcaster.sendToRoom(
             game.code,
             "round-ended",
+            round.question.text,
             round.question.answer,
             Object.fromEntries(round.scores),
             Object.fromEntries(round.answers),

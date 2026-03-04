@@ -90,7 +90,13 @@ describe("socket events", () => {
     });
 
     it("transitions to QuizResults state on round-ended", () => {
-        mockSocket.simulateEvent("round-ended", 10, { playerId1: 10 }, { playerId1: 0 });
+        mockSocket.simulateEvent(
+            "round-ended",
+            "stupid question?",
+            10,
+            { playerId1: 10 },
+            { playerId1: 0 },
+        );
 
         const state = gameState.value as QuizResults;
         expect(state.phase).toBe(GamePhase.RoundResult);

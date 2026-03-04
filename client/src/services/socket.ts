@@ -93,11 +93,12 @@ socket.on("round-started", (questionText, endsAt) => {
     answeredPlayers.value = new Set();
 });
 
-socket.on("round-ended", (correctAnswer, scores, answers) => {
+socket.on("round-ended", (currentQuestion, correctAnswer, scores, answers) => {
     if (gameState.value.mode === GameMode.Quiz) {
         gameState.value = {
             ...gameState.value,
             phase: GamePhase.RoundResult,
+            currentQuestion,
             correctAnswer,
             roundScores: scores,
             roundAnswers: answers,
