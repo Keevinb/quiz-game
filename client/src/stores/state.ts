@@ -22,5 +22,5 @@ export const gameState = ref<ClientGameState>({
     },
 });
 
-export const hasAnswered = ref(false);
+export const hasAnswered = ref(false); // TODO: we can remove this, currently using computed hasAnswered from answeredPlayers
 export const answeredPlayers = ref<Set<string>>(new Set());

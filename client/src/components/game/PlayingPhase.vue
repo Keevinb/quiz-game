@@ -10,7 +10,10 @@ import AnswerControls from "../AnswerControls.vue";
 
 const props = defineProps<{ state: QuizPlaying }>();
 
-const hasAnswered = ref(false);
+const hasAnswered = computed(() => {
+    return answeredPlayers.value.has(yourPlayerId.value);
+});
+
 const route = useRoute();
 
 const now = ref(Date.now());
@@ -49,7 +52,6 @@ const playersNotAnswered = computed(() => {
 async function onSubmit(answer: number) {
     const code = route.params.code;
     await api.post(`/game/submit-answer/${code}`, { answer } as SubmitRequest);
-    hasAnswered.value = true;
 }
 </script>
 
