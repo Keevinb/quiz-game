@@ -51,13 +51,14 @@ socket.on("settings-updated", (mode, settings) => {
     gameState.value.settings = settings;
 });
 
-socket.on("game-started", (questionText, endsAt) => {
+socket.on("game-started", (questionText, endsAt, players) => {
     if (gameState.value.mode === GameMode.Quiz) {
         gameState.value = {
             ...gameState.value,
             phase: GamePhase.Playing,
             currentQuestion: questionText,
             endsAt,
+            players,
         };
     } else if (gameState.value.mode === GameMode.Interval) {
         gameState.value = {
@@ -69,6 +70,7 @@ socket.on("game-started", (questionText, endsAt) => {
                 gameState.value.phase === GamePhase.Lobby ? {} : gameState.value.answerTimeLines,
         };
     }
+    answeredPlayers.value = new Set();
     router.push(`/game/${gameState.value.code}`);
 });
 

@@ -68,12 +68,15 @@ describe("socket events", () => {
     it("transitions to QuizPlaying state and pushes to /game/:code on game-started", () => {
         const endsAt = Date.now() + DEFAULT_DURATION * 1000;
 
-        mockSocket.simulateEvent("game-started", "stupid question?", endsAt);
+        mockSocket.simulateEvent("game-started", "stupid question?", endsAt, [
+            { id: "playerId1", name: "Fred", score: 0, status: PlayerStatus.Playing },
+        ]);
 
         const state = gameState.value as QuizPlaying;
         expect(state.phase).toBe(GamePhase.Playing);
         expect(state.currentQuestion).toBe("stupid question?");
         expect(state.endsAt).toBe(endsAt);
+        expect(state.players.some((p) => p.status === PlayerStatus.Playing)).toBeTruthy();
 
         expect(router.push).toHaveBeenCalledExactlyOnceWith("/game/2222");
     });

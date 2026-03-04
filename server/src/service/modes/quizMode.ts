@@ -70,6 +70,7 @@ export class QuizGameMode implements GameModeStrategy {
             "game-started",
             game.modeState.rounds[game.currentRoundIndex]!.question.text,
             endsAt,
+            Array.from(game.players.values()),
         );
     }
 

@@ -33,6 +33,7 @@ test("QuizGameMode startGame moves phase to playing and broadcasts game-started 
         "game-started",
         round.question.text,
         round.endsAt,
+        Array.from(game.players.values()),
     );
 });
 
