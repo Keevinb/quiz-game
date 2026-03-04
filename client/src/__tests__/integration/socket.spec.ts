@@ -81,12 +81,13 @@ describe("socket events", () => {
     it("transitions to QuizPlaying state on round-started", () => {
         const endsAt = Date.now() + DEFAULT_DURATION * 1000;
 
-        mockSocket.simulateEvent("round-started", "stupid question?", endsAt);
+        mockSocket.simulateEvent("round-started", "stupid question?", endsAt, 1);
 
         const state = gameState.value as QuizPlaying;
         expect(state.phase).toBe(GamePhase.Playing);
         expect(state.currentQuestion).toBe("stupid question?");
         expect(state.endsAt).toBe(endsAt);
+        expect(state.currentRoundIndex).toBe(1);
     });
 
     it("transitions to QuizResults state on round-ended", () => {
@@ -96,12 +97,14 @@ describe("socket events", () => {
             10,
             { playerId1: 10 },
             { playerId1: 0 },
+            [{ id: "playerId1", name: "Kevin", score: 10, status: PlayerStatus.Playing }],
         );
 
         const state = gameState.value as QuizResults;
         expect(state.phase).toBe(GamePhase.RoundResult);
         expect(state.roundScores).toStrictEqual({ playerId1: 10 });
         expect(state.roundAnswers).toStrictEqual({ playerId1: 0 });
+        expect(state.players.find((p) => p.id === "playerId1")?.score).toBe(10);
     });
 
     it("transitions to QuizFinished on game-finished", () => {

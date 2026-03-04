@@ -72,13 +72,14 @@ socket.on("game-started", (questionText, endsAt) => {
     router.push(`/game/${gameState.value.code}`);
 });
 
-socket.on("round-started", (questionText, endsAt) => {
+socket.on("round-started", (questionText, endsAt, currentRoundIndex) => {
     if (gameState.value.mode === GameMode.Quiz) {
         gameState.value = {
             ...gameState.value,
             phase: GamePhase.Playing,
             currentQuestion: questionText,
             endsAt,
+            currentRoundIndex,
         };
     } else if (gameState.value.mode === GameMode.Interval) {
         gameState.value = {
@@ -93,7 +94,7 @@ socket.on("round-started", (questionText, endsAt) => {
     answeredPlayers.value = new Set();
 });
 
-socket.on("round-ended", (currentQuestion, correctAnswer, scores, answers) => {
+socket.on("round-ended", (currentQuestion, correctAnswer, scores, answers, players) => {
     if (gameState.value.mode === GameMode.Quiz) {
         gameState.value = {
             ...gameState.value,
@@ -102,6 +103,7 @@ socket.on("round-ended", (currentQuestion, correctAnswer, scores, answers) => {
             correctAnswer,
             roundScores: scores,
             roundAnswers: answers,
+            players,
         };
     } else if (gameState.value.mode === GameMode.Interval) {
         gameState.value = {

@@ -38,6 +38,7 @@ test("QuizGameMode endRound sets phase to RoundResult, sets default answers and 
         round.question.answer,
         Object.fromEntries(round.scores),
         Object.fromEntries(round.answers),
+        [player],
     );
 });
 

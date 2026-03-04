@@ -104,6 +104,7 @@ export class QuizGameMode implements GameModeStrategy {
             "round-started",
             game.modeState.rounds[game.currentRoundIndex]!.question.text,
             endsAt,
+            game.currentRoundIndex,
         );
     }
 
@@ -155,6 +156,7 @@ export class QuizGameMode implements GameModeStrategy {
             round.question.answer,
             Object.fromEntries(round.scores),
             Object.fromEntries(round.answers),
+            Array.from(game.players.values()),
         );
     }
 

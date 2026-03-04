@@ -35,6 +35,7 @@ test("QuizGameMode startRound moves phase to playing, increments round and broad
         "round-started",
         round.question.text,
         round.endsAt,
+        game.currentRoundIndex,
     );
 });
 
