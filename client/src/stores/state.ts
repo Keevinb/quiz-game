@@ -7,6 +7,7 @@ export const isHost = ref(false);
 export const isPlayer = computed(() => {
     return !isHost.value;
 });
+export const isHostPlayer = ref(false);
 export const yourPlayerId = ref("");
 
 export const gameState = ref<ClientGameState>({
@@ -21,4 +22,5 @@ export const gameState = ref<ClientGameState>({
     },
 });
 
+export const hasAnswered = ref(false);
 export const answeredPlayers = ref<Set<string>>(new Set());

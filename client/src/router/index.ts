@@ -1,12 +1,12 @@
 import { api } from "@/services/api";
 import { joinRoom } from "@/services/socket";
-import { gameState, isHost, yourPlayerId } from "@/stores/state";
+import { answeredPlayers, gameState, hasAnswered, isHost, isHostPlayer, yourPlayerId } from "@/stores/state";
 import AdminDashboardView from "@/views/admin/AdminDashboardView.vue";
 import AdminLoginView from "@/views/admin/AdminLoginView.vue";
 import GameView from "@/views/GameView.vue";
 import HomeView from "@/views/HomeView.vue";
 import LobbyView from "@/views/LobbyView.vue";
-import type { RejoinLobbyResponse } from "@shared/game/api";
+import type { RejoinGameResponse, RejoinLobbyResponse } from "@shared/game/api";
 import {
     createRouter,
     createWebHistory,
@@ -46,6 +46,7 @@ async function reconnectLobby(
                     yourPlayerId.value = data.playerId;
                     gameState.value = data.clientState;
                     isHost.value = data.isHost;
+                    isHostPlayer.value = data.isHostPlayer;
                     return next();
                 } else {
                     return next({ path: "/" });
@@ -66,7 +67,34 @@ async function reconnectGame(
     from: RouteLocationNormalizedLoadedGeneric,
     next: NavigationGuardNext,
 ) {
-    return next();
+    const refreshOrInitialLoad = from === START_LOCATION;
+    if (refreshOrInitialLoad) {
+        const code = to.params.code as string;
+        if (code) {
+            try {
+                const response = await api.post(`/game/rejoin-game/${code}`);
+                if (response.status === 200) {
+                    const data = response.data as RejoinGameResponse;
+                    joinRoom(code, data.playerId);
+                    yourPlayerId.value = data.playerId;
+                    gameState.value = data.clientState;
+                    isHost.value = data.isHost;
+                    isHostPlayer.value = data.isHostPlayer;
+                    hasAnswered.value = data.hasAnswered;
+                    answeredPlayers.value = new Set(data.answeredPlayers)
+                    return next();
+                } else {
+                    return next({ path: "/" });
+                }
+            } catch (error) {
+                console.log(error);
+                return next({ path: "/" });
+            }
+        }
+        return next({ path: "/" });
+    } else {
+        return next();
+    }
 }
 
 async function adminAuthentication(
