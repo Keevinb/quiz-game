@@ -5,6 +5,7 @@ import AdminDashboardView from "@/views/admin/AdminDashboardView.vue";
 import AdminLoginView from "@/views/admin/AdminLoginView.vue";
 import GameView from "@/views/GameView.vue";
 import HomeView from "@/views/HomeView.vue";
+import JoinView from "@/views/JoinView.vue";
 import LobbyView from "@/views/LobbyView.vue";
 import type { RejoinGameResponse, RejoinLobbyResponse } from "@shared/game/api";
 import {
@@ -18,6 +19,7 @@ import {
 
 const routes = [
     { path: "/", component: HomeView },
+    { path: "/join/:code", component: JoinView },
     { path: "/lobby/:code", component: LobbyView, beforeEnter: reconnectLobby },
     { path: "/game/:code", component: GameView, beforeEnter: reconnectGame },
     { path: "/login", component: AdminLoginView, beforeEnter: isAdminLoggedIn },

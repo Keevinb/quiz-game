@@ -7,7 +7,7 @@ const time = defineModel<number>("time");
 </script>
 
 <template>
-    <div class="flex flex-wrap justify-center items-center m-12">
+    <div class="flex flex-wrap justify-center items-center">
         <span class="text-3xl">❓</span>
         <input
             type="number"

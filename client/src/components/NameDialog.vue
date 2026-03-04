@@ -9,7 +9,6 @@ const isValid = computed(() => playerName.value.trim().length > 0);
 
 function handleSubmit() {
     if (!isValid.value) return;
-    visible.value = false;
     emit("submit", playerName.value);
 }
 function handleEnter(event: KeyboardEvent) {
@@ -30,6 +29,7 @@ function handleEnter(event: KeyboardEvent) {
                 placeholder="Player name"
                 :invalid="playerName.length > 0 && !isValid"
                 @keypress="handleEnter"
+                autofocus
             />
         </div>
         <template #footer>
@@ -39,7 +39,6 @@ function handleEnter(event: KeyboardEvent) {
                 @click="handleSubmit()"
                 raised
                 :disabled="!isValid"
-                autofocus
             />
         </template>
     </Dialog>
