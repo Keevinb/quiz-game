@@ -85,21 +85,30 @@ export class LobbyService {
         return { playerId, clientState };
     }
 
-    rejoinGame(
+    rejoinLobby(
         code: string,
         playerId: string,
     ): {
         clientState: ClientGameState;
         isHost: boolean;
+        isHostPlayer: boolean;
     } {
         const game = this.getGameOrThrow(code);
-        if (!game.players.has(playerId)) {
-            throw new HttpError("Player not in game", 403);
+        const isHost = game.hostId === playerId;
+        const isPlayer = game.players.has(playerId);
+        const isHostPlayer = isHost && isPlayer;
+        if (!isPlayer && !isHost) {
+            throw new HttpError("Player not in lobby", 403);
+        }
+        if (game.phase === GamePhase.Playing || game.phase === GamePhase.RoundResult) {
+            throw new HttpError("Game has already started", 403);
+        } else if (game.phase === GamePhase.Finished){
+            throw new HttpError("Game is finished", 403);
         }
 
         const clientState = StateMapper.toClientState(game);
-        const isHost = game.hostId === playerId;
-        return { clientState, isHost };
+        
+        return { clientState, isHost, isHostPlayer };
     }
 
     updateSettings(code: string, hostId: string, mode: GameMode, settings: GameSettings): void {

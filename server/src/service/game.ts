@@ -76,6 +76,36 @@ export class GameService {
         return playerId === game.hostId;
     }
 
+    rejoinGame(
+        code: string,
+        playerId: string,
+    ): {
+        clientState: ClientGameState;
+        isHost: boolean;
+        isHostPlayer: boolean;
+        hasAnswered: boolean;
+        answeredPlayers: string[];
+    } {
+        const game = this.getGameOrThrow(code);
+        const isHost = game.hostId === playerId;
+        const isPlayer = game.players.has(playerId);
+        const isHostPlayer = isHost && isPlayer;
+        if (!isPlayer && !isHost) {
+            throw new HttpError("Player not in game", 403);
+        }
+        if (game.phase === GamePhase.Lobby) {
+            throw new HttpError("Game has not started", 403);
+        } else if (game.phase === GamePhase.Finished) {
+            throw new HttpError("Game is finished", 403);
+        }
+        
+        const clientState = StateMapper.toClientState(game);
+        const hasAnswered = game.modeState.rounds[game.currentRoundIndex]!.answers.has(playerId);
+        const answeredPlayers = game.modeState.rounds[game.currentRoundIndex]!.answers.keys().toArray();
+        
+        return { clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers };
+    }
+
     private getGameOrThrow(code: string): Game {
         const game = this.gameManager.get(code);
         if (!game) throw new HttpError("Game code does not exist", 404);

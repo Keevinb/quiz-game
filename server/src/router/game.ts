@@ -9,7 +9,8 @@ import type {
     HostPlayerRequest,
     JoinRequest,
     JoinResponse,
-    RejoinResponse,
+    RejoinGameResponse,
+    RejoinLobbyResponse,
     SettingsRequest,
     StateResponse,
     SubmitRequest,
@@ -22,7 +23,6 @@ import {
     SettingsRequestSchema,
     SubmitRequestSchema,
 } from "@src/schemas/game.js";
-import type { ClientGameState } from "@shared/game/model.js";
 
 let lobbyService: LobbyService;
 let gameService: GameService;
@@ -59,7 +59,6 @@ gameRouter.post(
             const { playerId, clientState } = lobbyService.joinGame(code, name);
 
             req.session.playerId = playerId;
-            req.session.playName = name;
 
             res.status(200).send({ playerId, clientState });
         },
@@ -67,22 +66,27 @@ gameRouter.post(
 );
 
 gameRouter.post(
-    "/rejoin/:code",
+    "/rejoin-lobby/:code",
     requirePlayer,
     asyncHandler(
-        async (req: Request<{ code: string }>, res: Response<RejoinResponse | ErrorResponse>) => {
+        async (req: Request<{ code: string }>, res: Response<RejoinLobbyResponse | ErrorResponse>) => {
             const code = req.params.code;
             const playerId = req.session.playerId!;
-            const name = req.session.playName;
-            let clientState: ClientGameState;
-            let isHost: boolean;
-            if (name) {
-                ({ clientState, isHost } = lobbyService.rejoinGame(code, playerId));
-            } else {
-                clientState = gameService.getClientState(code, playerId);
-                isHost = gameService.isHost(code, playerId);
-            }
-            res.status(200).send({ playerId, clientState, isHost });
+            const { clientState, isHost, isHostPlayer } = lobbyService.rejoinLobby(code, playerId);
+            res.status(200).send({ playerId, clientState, isHost, isHostPlayer });
+        },
+    ),
+);
+
+gameRouter.post(
+    "/rejoin-game/:code",
+    requirePlayer,
+    asyncHandler(
+        async (req: Request<{ code: string }>, res: Response<RejoinGameResponse | ErrorResponse>) => {
+            const code = req.params.code;
+            const playerId = req.session.playerId!;
+            const { clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers} = gameService.rejoinGame(code, playerId);
+            res.status(200).send({ playerId, clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers});
         },
     ),
 );
@@ -187,8 +191,6 @@ gameRouter.post(
         const name = req.body.name;
 
         lobbyService.hostPlayer(code, hostId, name);
-
-        req.session.playName = name;
 
         res.status(204).send();
     }),

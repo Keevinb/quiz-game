@@ -6,7 +6,7 @@ import AdminLoginView from "@/views/admin/AdminLoginView.vue";
 import GameView from "@/views/GameView.vue";
 import HomeView from "@/views/HomeView.vue";
 import LobbyView from "@/views/LobbyView.vue";
-import type { RejoinResponse } from "@shared/game/api";
+import type { RejoinLobbyResponse } from "@shared/game/api";
 import {
     createRouter,
     createWebHistory,
@@ -39,9 +39,9 @@ async function reconnectLobby(
         const code = to.params.code as string;
         if (code) {
             try {
-                const response = await api.post(`/game/rejoin/${code}`);
+                const response = await api.post(`/game/rejoin-lobby/${code}`);
                 if (response.status === 200) {
-                    const data = response.data as RejoinResponse;
+                    const data = response.data as RejoinLobbyResponse;
                     joinRoom(code, data.playerId);
                     yourPlayerId.value = data.playerId;
                     gameState.value = data.clientState;
