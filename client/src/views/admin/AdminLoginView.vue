@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from "vue";
+import { ref, watch } from "vue";
 import router from "@/router";
 import { api } from "@/services/api";
 
@@ -24,14 +24,6 @@ const emptyUsername = ref(false);
 const password = ref("");
 const emptyPassword = ref(false);
 const invalidCredentials = ref(false);
-
-onMounted(() => {
-    api.post("admin/verify").then((response) => {
-        if (response.status === 204) {
-            router.push("/admin");
-        }
-    });
-});
 
 function EmptyInput(): boolean {
     if (username.value === "" && password.value === "") {

@@ -86,49 +86,60 @@ const confirmDelete = (id: number) => {
 </script>
 
 <template>
-    <div class="w-3/4 flex flex-col justify-center mx-auto">
-        <div class="flex flex-col items-center justify-center text-9xl font-bold">Admin View</div>
-        <div class="flex">
-            <span class="w-7/12">Question</span>
-            <span class="w-2/12">Answer</span>
-            <span class="w-3/12">Difficulty</span>
-            <span class="w-15"></span>
-            <span class="w-15"></span>
+    <div>
+        <div class="w-3/4 flex flex-col justify-center mx-auto">
+            <div class="flex flex-col items-center justify-center text-9xl font-bold">
+                Admin View
+            </div>
+            <div class="flex">
+                <span class="w-7/12">Question</span>
+                <span class="w-2/12">Answer</span>
+                <span class="w-3/12">Difficulty</span>
+                <span class="w-15"></span>
+                <span class="w-15"></span>
+            </div>
+            <Listbox :options="questions" scroll-height="400px">
+                <template #option="{ option }">
+                    <div class="flex flex-row items-center w-full">
+                        <span class="w-7/12 break-normal">{{ option.text }}</span>
+                        <span class="w-2/12">{{ option.answer }}</span>
+                        <span class="w-3/12">{{ option.difficulty }}</span>
+                        <i
+                            class="w-10 pi pi-pen-to-square hover:scale-150"
+                            @click="handleEdit(option)"
+                        >
+                        </i>
+                        <i
+                            class="w-10 pi pi-trash hover:scale-150"
+                            style="color: red"
+                            @click="confirmDelete(option.id)"
+                        >
+                        </i>
+                    </div>
+                </template>
+            </Listbox>
+            <div
+                class="w-8 rounded-2xl justify-center flex p-1 bg-green-400 self-center m-10 scale-200 hover:bg-green-300"
+                @click="handleAdd"
+            >
+                <i class="pi pi-plus"></i>
+            </div>
         </div>
-        <Listbox :options="questions" scroll-height="400px">
-            <template #option="{ option }">
-                <div class="flex flex-row items-center w-full">
-                    <span class="w-7/12 break-normal">{{ option.text }}</span>
-                    <span class="w-2/12">{{ option.answer }}</span>
-                    <span class="w-3/12">{{ option.difficulty }}</span>
-                    <i class="w-10 pi pi-pen-to-square hover:scale-150" @click="handleEdit(option)">
-                    </i>
-                    <i
-                        class="w-10 pi pi-trash hover:scale-150"
-                        style="color: red"
-                        @click="confirmDelete(option.id)"
-                    >
-                    </i>
-                </div>
-            </template>
-        </Listbox>
-        <div
-            class="w-8 rounded-2xl justify-center flex p-1 bg-green-400 self-center m-10 scale-200 hover:bg-green-300"
-            @click="handleAdd"
-        >
-            <i class="pi pi-plus"></i>
-        </div>
+        <ConfirmDialog />
+
+        <AdminQuestionDialog
+            v-model:visible="showAddDialog"
+            @addQuestion="addQuestion"
+            :edit="false"
+        />
+
+        <AdminQuestionDialog
+            v-model:visible="showEditDialog"
+            @saveChanges="saveChanges"
+            :question="selectedQuestion"
+            :edit="true"
+        />
     </div>
-    <ConfirmDialog />
-
-    <AdminQuestionDialog v-model:visible="showAddDialog" @addQuestion="addQuestion" :edit="false" />
-
-    <AdminQuestionDialog
-        v-model:visible="showEditDialog"
-        @saveChanges="saveChanges"
-        :question="selectedQuestion"
-        :edit="true"
-    />
 </template>
 
 <style></style>

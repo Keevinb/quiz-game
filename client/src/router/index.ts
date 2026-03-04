@@ -7,14 +7,21 @@ import GameView from "@/views/GameView.vue";
 import HomeView from "@/views/HomeView.vue";
 import LobbyView from "@/views/LobbyView.vue";
 import type { RejoinResponse } from "@shared/game/api";
-import { createRouter, createWebHistory, START_LOCATION } from "vue-router";
+import {
+    createRouter,
+    createWebHistory,
+    START_LOCATION,
+    type NavigationGuardNext,
+    type RouteLocationNormalizedGeneric,
+    type RouteLocationNormalizedLoadedGeneric,
+} from "vue-router";
 
 const routes = [
     { path: "/", component: HomeView },
-    { path: "/lobby/:code", component: LobbyView, meta: { requiresSync: true, lobby: true } },
-    { path: "/game/:code", component: GameView, meta: { requiresSync: true } },
-    { path: "/login", component: AdminLoginView },
-    { path: "/admin", component: AdminDashboardView, meta: { requiresAuth: true } },
+    { path: "/lobby/:code", component: LobbyView, beforeEnter: reconnectLobby },
+    { path: "/game/:code", component: GameView, beforeEnter: reconnectGame },
+    { path: "/login", component: AdminLoginView, beforeEnter: isAdminLoggedIn },
+    { path: "/admin", component: AdminDashboardView, beforeEnter: adminAuthentication },
 ];
 
 const router = createRouter({
@@ -22,23 +29,13 @@ const router = createRouter({
     routes,
 });
 
-router.beforeEach(async (to, from, next) => {
-    const initialLoad = from === START_LOCATION;
-
-    if (to.meta.requiresAuth) {
-        try {
-            const response = await api.post("/admin/verify");
-            if (response.status === 204) {
-                return next();
-            } else {
-                return next({ path: "/login" });
-            }
-        } catch (error) {
-            console.log(error);
-            return next({ path: "/login" });
-        }
-    } else if (to.meta.requiresSync && initialLoad && to.meta.lobby) {
-        //TODO: Maybe change this to some sort of cleaner middleware
+async function reconnectLobby(
+    to: RouteLocationNormalizedGeneric,
+    from: RouteLocationNormalizedLoadedGeneric,
+    next: NavigationGuardNext,
+) {
+    const refreshOrInitialLoad = from === START_LOCATION;
+    if (refreshOrInitialLoad) {
         const code = to.params.code as string;
         if (code) {
             try {
@@ -62,6 +59,55 @@ router.beforeEach(async (to, from, next) => {
     } else {
         return next();
     }
-});
+}
+
+async function reconnectGame(
+    to: RouteLocationNormalizedGeneric,
+    from: RouteLocationNormalizedLoadedGeneric,
+    next: NavigationGuardNext,
+) {
+    return next();
+}
+
+async function adminAuthentication(
+    to: RouteLocationNormalizedGeneric,
+    from: RouteLocationNormalizedLoadedGeneric,
+    next: NavigationGuardNext,
+) {
+    try {
+        const response = await api.post("/admin/verify");
+        if (response.status === 204) {
+            return next();
+        } else {
+            return next({ path: "/login" });
+        }
+    } catch (error) {
+        console.log(error);
+        return next({ path: "/login" });
+    }
+}
+
+async function isAdminLoggedIn(
+    to: RouteLocationNormalizedGeneric,
+    from: RouteLocationNormalizedLoadedGeneric,
+    next: NavigationGuardNext,
+) {
+    try {
+        const response = await api.get("/admin/is-logged-in");
+        if (response.status === 200) {
+            if (response.data) {
+                return next({ path: "/admin" });
+            } else {
+                return next();
+            }
+        } else {
+            return next();
+        }
+    } catch (error) {
+        console.log(error);
+        return next();
+    }
+}
+
 
 export default router;

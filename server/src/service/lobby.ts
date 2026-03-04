@@ -96,9 +96,7 @@ export class LobbyService {
         if (!game.players.has(playerId)) {
             throw new HttpError("Player not in game", 403);
         }
-        const player = game.players.get(playerId);
 
-        this.broadcaster.sendToRoom(code, "player-joined", player!);
         const clientState = StateMapper.toClientState(game);
         const isHost = game.hostId === playerId;
         return { clientState, isHost };

@@ -55,7 +55,7 @@ async function onJoin(playerName: string, code: string) {
     const response = await api.post(`game/join/${code}`, { playerName } as JoinRequest);
     const data = response.data as JoinResponse;
 
-    yourPlayerId.value = data.playerId
+    yourPlayerId.value = data.playerId;
     gameState.value = data.clientState;
 
     joinRoom(code, yourPlayerId.value);
@@ -65,22 +65,24 @@ async function onJoin(playerName: string, code: string) {
 </script>
 
 <template>
-    <div class="flex flex-col items-center h-screen justify-center gap-y-10">
-        <h1 class="text-center text-5xl sm:text-7xl font-bold">Quizly</h1>
-        <div class="flex flex-col items-center gap-5 p-5">
-            <Button class="w-full" size="large" raised @click="onCreate()">Create Game</Button>
-            <Button
-                class="w-full"
-                severity="info"
-                raised
-                size="large"
-                @click="showJoindialog = true"
-                >Join Game</Button
-            >
+    <div>
+        <div class="flex flex-col items-center h-screen justify-center gap-y-10">
+            <h1 class="text-center text-5xl sm:text-7xl font-bold">Quizly</h1>
+            <div class="flex flex-col items-center gap-5 p-5">
+                <Button class="w-full" size="large" raised @click="onCreate()">Create Game</Button>
+                <Button
+                    class="w-full"
+                    severity="info"
+                    raised
+                    size="large"
+                    @click="showJoindialog = true"
+                    >Join Game</Button
+                >
+            </div>
         </div>
+        <JoinDialog v-model="showJoindialog" @join="onJoin" />
+        <NameDialog v-model="showNameDialog" @submit="createAsPlayer" />
     </div>
-    <JoinDialog v-model="showJoindialog" @join="onJoin" />
-    <NameDialog v-model="showNameDialog" @submit="createAsPlayer" />
 </template>
 
 <style></style>
