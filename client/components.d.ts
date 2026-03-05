@@ -33,6 +33,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Select: typeof import('primevue/select')['default']
+    SliderComponent: typeof import('./src/components/SliderComponent.vue')['default']
     Textarea: typeof import('primevue/textarea')['default']
     VirtualScroller: typeof import('primevue/virtualscroller')['default']
   }

@@ -13,6 +13,7 @@ const props = defineProps<{ players: Player[] }>();
     >
         <template v-slot:item="{ item: player, options }">
             <div
+                id="player"
                 :class="[
                     'flex items-center justify-center p-5 text-xl',
                     { 'bg-surface-600 ': options.odd },
