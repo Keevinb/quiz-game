@@ -57,5 +57,11 @@ app.use(express.json());
 app.use("/game", gameRouter);
 app.use("/admin", adminRouter);
 
+app.use(express.static("public"));
+
+app.get("*path", (_req, res) => {
+    res.sendFile("index.html", { root: "public" });
+});
+
 //ErrorHandler must be at the end of file
 app.use(ErrorHandler);
