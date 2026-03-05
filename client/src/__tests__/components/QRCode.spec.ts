@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import QrcodeVue from "qrcode.vue";
 import QRCode from "@/components/QRCode.vue";
 
-describe("QrCodeComponent.vue", () => {
+describe("QRCode.vue", () => {
     const testValue = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
     it("renders the qrcode library component with correct props", () => {
