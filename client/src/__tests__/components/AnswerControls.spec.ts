@@ -50,7 +50,6 @@ describe("AnswerControls.vue", () => {
         const wrapper = mount(AnswerControls);
         const slider = wrapper.find('input[type="range"]');
 
-        // setValue triggers the 'input' event which v-model listens to
         await slider.setValue(75);
 
          expect(Number(wrapper.find('span').text())).toEqual(75);
