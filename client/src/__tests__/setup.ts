@@ -22,12 +22,14 @@ config.global.stubs = {
         props: ["items"],
     },
     Textarea: {
-        template: '<textarea :value="modelValue" @input="$emit(\'update:modelValue\', $event.target.value)" />',
-        props: ['modelValue']
+        template:
+            '<textarea :value="modelValue" @input="$emit(\'update:modelValue\', $event.target.value)" />',
+        props: ["modelValue"],
     },
     InputNumber: {
-        template: '<input type="number" :value="modelValue" @input="$emit(\'update:modelValue\', Number($event.target.value))" />',
-        props: ['modelValue']
+        template:
+            '<input type="number" :value="modelValue" @input="$emit(\'update:modelValue\', Number($event.target.value))" />',
+        props: ["modelValue"],
     },
     Select: {
         template: `
@@ -35,10 +37,23 @@ config.global.stubs = {
                 <option v-for="opt in options" :key="opt" :value="opt">{{ opt }}</option>
             </select>
         `,
-        props: ['modelValue', 'options']
+        props: ["modelValue", "options"],
     },
     Button: {
-        template: '<button><slot />{{label}}</button>',
-        props: ['label']
-    }
+        template: "<button><slot />{{label}}</button>",
+        props: ["label"],
+    },
+    IftaLabel: {
+        template: '<div :id="$attrs.id"><slot /></div>',
+    },
+    InputText: {
+        template: `
+        <input 
+            :id="$attrs.id" 
+            :value="modelValue" 
+            @input="$emit('update:modelValue', $event.target.value)" 
+        />`,
+        props: ["modelValue"],
+        emits: ["update:modelValue"],
+    },
 };

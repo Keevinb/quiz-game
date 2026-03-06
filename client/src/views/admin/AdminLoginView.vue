@@ -55,13 +55,13 @@ function EmptyInput(): boolean {
 
 function onFormSubmit() {
     if (EmptyInput()) return;
-
     api.post("/admin/login", {
         username: username.value,
         password: password.value,
     })
         .then((res) => {
             if (res.status === 204) {
+                console.log("Logged in");
                 invalidCredentials.value = false;
                 router.push("/admin");
             } else {
