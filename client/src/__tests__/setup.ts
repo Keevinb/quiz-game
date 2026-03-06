@@ -56,4 +56,8 @@ config.global.stubs = {
         props: ["modelValue"],
         emits: ["update:modelValue"],
     },
+    Listbox: {
+        template: '<div id="listbox"><slot name="option" v-for="q in options" :option="q" /></div>',
+        props: ["options"],
+    },
 };

@@ -12,6 +12,8 @@ const showAddDialog = ref(false);
 const showEditDialog = ref(false);
 const selectedQuestion = ref({} as Question);
 
+defineExpose({ questions, showAddDialog, showEditDialog});
+
 const confirm = useConfirm();
 
 onMounted(async () => {
