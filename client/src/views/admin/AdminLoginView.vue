@@ -61,7 +61,6 @@ function onFormSubmit() {
     })
         .then((res) => {
             if (res.status === 204) {
-                console.log("Logged in");
                 invalidCredentials.value = false;
                 router.push("/admin");
             } else {
