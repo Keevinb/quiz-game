@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { api } from "@/services/api";
+import { gameState } from "@/stores/state";
 import type { QuizFinished } from "@shared/game/quiz";
 import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -61,6 +62,7 @@ function isVisible(index: number) {
 async function playAgain() {
     const code = route.params.code;
     await api.post(`/game/play-again/${code}`);
+    gameState.value.currentRoundIndex = 0;
     router.push(`/lobby/${code}`);
 }
 </script>
