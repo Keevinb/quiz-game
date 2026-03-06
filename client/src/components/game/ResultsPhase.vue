@@ -124,5 +124,6 @@ onMounted(() => {
 .fade-enter-from {
     opacity: 0;
     transform: scale(0.75);
+    pointer-events: none;
 }
 </style>
