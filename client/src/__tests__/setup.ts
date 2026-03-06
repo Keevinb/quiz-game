@@ -20,5 +20,25 @@ config.global.stubs = {
               </div>
             `,
         props: ["items"],
+    },
+    Textarea: {
+        template: '<textarea :value="modelValue" @input="$emit(\'update:modelValue\', $event.target.value)" />',
+        props: ['modelValue']
+    },
+    InputNumber: {
+        template: '<input type="number" :value="modelValue" @input="$emit(\'update:modelValue\', Number($event.target.value))" />',
+        props: ['modelValue']
+    },
+    Select: {
+        template: `
+            <select :value="modelValue" @change="$emit('update:modelValue', $event.target.value)">
+                <option v-for="opt in options" :key="opt" :value="opt">{{ opt }}</option>
+            </select>
+        `,
+        props: ['modelValue', 'options']
+    },
+    Button: {
+        template: '<button @click="$emit(\'click\')"><slot />{{label}}</button>',
+        props: ['label']
     }
 };

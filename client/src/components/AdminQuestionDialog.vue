@@ -26,16 +26,6 @@ const form = ref({
     difficulty: props.edit ? props.question!.difficulty : Difficulty.Easy,
 });
 
-/* watch(
-    () => props.question,
-    (q) => {
-        if (q) {
-            form.value.text = q.text;
-            form.value.answer = q.answer;
-            form.value.difficulty = q.difficulty;
-        }
-    },
-); */
 
 const emit = defineEmits<{
     (
