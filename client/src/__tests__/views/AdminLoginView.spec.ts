@@ -4,7 +4,9 @@ import AdminLoginView from "@/views/admin/AdminLoginView.vue";
 import { api } from "@/services/api";
 import router from "@/router";
 
-// 1. Mock external dependencies
+//No coverage for animations because the mocking didn't work out as planned.
+
+// Mock external dependencies
 vi.mock("@/services/api", () => ({
     api: { post: vi.fn() },
 }));
@@ -56,7 +58,7 @@ describe("AdminLoginView.vue", () => {
     //Error path
     it("shows 'Invalid credentials' on error", async () => {
         // Mock failed login error response
-        (api.post as Mock).mockRejectedValue(new Error("Unauthorized"));
+        (api.post as Mock).mockResolvedValue({ status: 401 });
 
         const wrapper = mount(AdminLoginView);
 

@@ -36,6 +36,7 @@ const emit = defineEmits<{
 }>();
 
 function submit() {
+    if (form.value.text.length <= 5 || form.value.answer<0 || form.value.answer>100 || !form.value.difficulty) return;
     if (props.edit) {
         saveChanges();
     } else {
