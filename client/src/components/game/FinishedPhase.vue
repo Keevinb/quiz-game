@@ -1,11 +1,162 @@
 <script setup lang="ts">
+import { api } from "@/services/api";
 import type { QuizFinished } from "@shared/game/quiz";
+import { computed, onMounted, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 
-defineProps<{ state: QuizFinished }>();
+const props = defineProps<{ state: QuizFinished }>();
+
+const route = useRoute();
+const router = useRouter();
+
+// sort players from highest to lowest score, lowest score = winner
+const rankedPlayers = computed(() => {
+    return [...props.state.players].sort((a, b) => a.score - b.score);
+});
+
+// animate in players final scores 1-by-1, from last place to 4th place, then podium for top 3
+const visibleCount = ref(0);
+const podiumCount = ref(0);
+const showButton = ref(false);
+
+onMounted(() => {
+    const players = rankedPlayers.value;
+    const bottomPlayers = players.slice(3);
+    const bottomCount = bottomPlayers.length;
+
+    for (let i = 0; i < bottomCount; i++) {
+        setTimeout(
+            () => {
+                visibleCount.value = i + 1;
+            },
+            i * Math.max(200 - i * 20, 50),
+        );
+    }
+
+    const lastReavealTime =
+        bottomCount > 0 ? (bottomCount - 1) * Math.max(200 - (bottomCount - 1) * 20, 50) : 0;
+
+    setTimeout(() => {
+        podiumCount.value = 1;
+    }, lastReavealTime + 600);
+
+    setTimeout(() => {
+        podiumCount.value = 2;
+    }, lastReavealTime + 900);
+
+    setTimeout(() => {
+        podiumCount.value = 3;
+    }, lastReavealTime + 1200);
+
+    setTimeout(() => {
+        showButton.value = true;
+    }, lastReavealTime + 1800);
+});
+
+function isVisible(index: number) {
+    const bottomCount = rankedPlayers.value.length - 3;
+    return index >= bottomCount - visibleCount.value;
+}
+
+async function playAgain() {
+    const code = route.params.code;
+    await api.post(`/game/play-again/${code}`);
+    router.push(`/lobby/${code}`);
+}
 </script>
 
 <template>
-    <div></div>
+    <div class="flex flex-col h-full p-2 gap-1">
+        <!-- podium stuff for top 3 players -->
+        <div class="flex flex-col items-center gap-1 pt-4">
+            <div
+                class="flex flex-col items-center gap-1 transition-all duration-700 ease-out"
+                :class="podiumCount >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
+            >
+                <i class="pi pi-trophy text-xl text-yellow-400"></i>
+                <span class="font-bold text-gray-100 text-xl"> {{ rankedPlayers[0]?.name }}</span>
+                <span class="font-semibold text-amber-400 text-lg">{{
+                    rankedPlayers[0]?.score
+                }}</span>
+            </div>
+
+            <div
+                v-if="rankedPlayers.length >= 2"
+                class="flex justify-center gap-6"
+                :class="rankedPlayers.length === 2 ? 'mt-6' : '-mt-6'"
+            >
+                <div
+                    class="flex flex-col items-center gap-1 w-28 transition-all duration-700 ease-out"
+                    :class="
+                        podiumCount >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                    "
+                >
+                    <i class="pi pi-trophy text-lg text-gray-300"></i>
+                    <span class="font-bold text-gray-100 text-lg">
+                        {{ rankedPlayers[1]?.name }}</span
+                    >
+                    <span class="font-semibold text-amber-400 text-m">{{
+                        rankedPlayers[1]?.score
+                    }}</span>
+                </div>
+
+                <div
+                    v-if="rankedPlayers.length >= 3"
+                    class="flex flex-col items-center gap-1 w-28 transition-all duration-700 ease-out"
+                    :class="
+                        podiumCount >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                    "
+                >
+                    <i class="pi pi-trophy text-m text-amber-600"></i>
+                    <span class="font-bold text-gray-100 text-m">
+                        {{ rankedPlayers[2]?.name }}</span
+                    >
+                    <span class="font-semibold text-amber-400 text-sm">{{
+                        rankedPlayers[2]?.score
+                    }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- palyers 4th and lower -->
+        <div class="flex flex-wrap justify-center gap-3 pt-2 mx-auto max-w-2xl">
+            <div
+                v-for="(player, index) in rankedPlayers.slice(3)"
+                :key="player.id"
+                class="flex items-center gap-1.5 transition-all duration-500 ease-out"
+                :class="isVisible(index) ? 'opacity-100 scale-100' : 'opacity-0 scale-75'"
+            >
+                <span class="text-lg text-gray-100 w-5 text-right">{{ index + 4 }}.</span>
+                <span class="text-lg text-gray-100">{{ player.name }}</span>
+                <span
+                    class="text-base font-semibold text-amber-400 bg-amber-400/10 rounded-full px-2 py-0.5"
+                    >{{ player.score }}
+                </span>
+            </div>
+        </div>
+
+        <!-- play again button that takes players back to lobby -->
+        <div class="flex flex-1 w-full items-center justify-center">
+            <Transition name="fade">
+                <Button
+                    v-if="showButton"
+                    label="Play Again"
+                    severity="success"
+                    class="w-full max-w-xs"
+                    @click="playAgain"
+                />
+            </Transition>
+        </div>
+    </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.fade-enter-active {
+    transition: all 0.7s ease-out;
+}
+
+.fade-enter-from {
+    opacity: 0;
+    transform: scale(0.75);
+}
+</style>
