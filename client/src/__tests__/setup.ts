@@ -38,7 +38,7 @@ config.global.stubs = {
         props: ['modelValue', 'options']
     },
     Button: {
-        template: '<button @click="$emit(\'click\')"><slot />{{label}}</button>',
+        template: '<button><slot />{{label}}</button>',
         props: ['label']
     }
 };

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { DEFAULT_ANSWER } from "@shared/constants";
 import { ref } from "vue";
 
 const emit = defineEmits<{ submit: [answer: number] }>();
 
-const answer = ref(50);
+const answer = ref(DEFAULT_ANSWER);
 
 function incAnswer() {
     answer.value = Math.min(100, answer.value + 1);
@@ -12,6 +13,10 @@ function incAnswer() {
 function decAnswer() {
     answer.value = Math.max(0, answer.value - 1);
 }
+
+defineExpose({
+    answer
+})
 </script>
 
 <template>
