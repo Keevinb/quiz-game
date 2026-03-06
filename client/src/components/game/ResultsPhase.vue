@@ -2,7 +2,7 @@
 import { api } from "@/services/api";
 import { isHost, yourPlayerId } from "@/stores/state";
 import type { QuizResults } from "@shared/game/quiz";
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 
 const props = defineProps<{ state: QuizResults }>();
@@ -44,6 +44,26 @@ async function nextRound() {
     const code = route.params.code;
     await api.post(`/game/next-round/${code}`);
 }
+
+// for animation/transition
+const visibleAnswers = ref<{ name: string; answer: number }[]>([]);
+
+// to make answers visible one by one
+watch(
+    playerAnswers,
+    (answers) => {
+        visibleAnswers.value = [];
+        answers.forEach((entry, i) => {
+            setTimeout(
+                () => {
+                    visibleAnswers.value.push(entry);
+                },
+                Math.max(i * (300 - i * 20), 50),
+            );
+        });
+    },
+    { immediate: true },
+);
 </script>
 
 <template>
@@ -66,9 +86,14 @@ async function nextRound() {
         <div class="flex-1 flex items-center justify-center w-full">
             <div class="flex flex-wrap gap-3 justify-center">
                 <div
-                    v-for="entry in playerAnswers"
+                    v-for="(entry, index) in playerAnswers"
                     :key="entry.name"
-                    class="flex items-center gap-1.5 px-2 py-1"
+                    class="flex items-center gap-1.5 px-2 py-1 transition-all duration-700 ease-out"
+                    :class="
+                        index < visibleAnswers.length
+                            ? 'opacity-100 scale-100'
+                            : 'opacity-0 scale-75'
+                    "
                 >
                     <span class="text-lg text-gray-100">{{ entry.name }}</span>
                     <span
@@ -86,16 +111,27 @@ async function nextRound() {
         </div>
 
         <!-- next round button only for host -->
-        <div class="flex-1 flex w-full items-center">
-            <Button
-                v-if="isHost"
-                label="Next Round"
-                severity="success"
-                class="w-full max-w-xs"
-                @click="nextRound"
-            />
+        <div class="flex-1 flex w-full items-center justify-center">
+            <Transition name="fade">
+                <Button
+                    v-if="isHost && playerAnswers.length === visibleAnswers.length"
+                    label="Next Round"
+                    severity="success"
+                    class="w-full max-w-xs"
+                    @click="nextRound"
+                />
+            </Transition>
         </div>
     </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.fade-enter-active {
+    transition: all 0.7s ease-out;
+}
+
+.fade-enter-from {
+    opacity: 0;
+    transform: scale(0.75);
+}
+</style>
