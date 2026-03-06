@@ -2,7 +2,7 @@
 import { api } from "@/services/api";
 import { isHost, yourPlayerId } from "@/stores/state";
 import type { QuizResults } from "@shared/game/quiz";
-import { computed, ref, watch } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 
 const props = defineProps<{ state: QuizResults }>();
@@ -45,25 +45,20 @@ async function nextRound() {
     await api.post(`/game/next-round/${code}`);
 }
 
-// for animation/transition
-const visibleAnswers = ref<{ name: string; answer: number }[]>([]);
+// to animate in player answers 1-by-1
+const visibleCount = ref(0);
 
-// to make answers visible one by one
-watch(
-    playerAnswers,
-    (answers) => {
-        visibleAnswers.value = [];
-        answers.forEach((entry, i) => {
-            setTimeout(
-                () => {
-                    visibleAnswers.value.push(entry);
-                },
-                Math.max(i * (300 - i * 20), 50),
-            );
-        });
-    },
-    { immediate: true },
-);
+onMounted(() => {
+    const total = playerAnswers.value.length;
+    for (let i = 0; i < total; i++) {
+        setTimeout(
+            () => {
+                visibleCount.value = i + 1;
+            },
+            300 + i * Math.max(300 - i * 20, 50),
+        );
+    }
+});
 </script>
 
 <template>
@@ -84,20 +79,16 @@ watch(
 
         <!-- players answers for this round -->
         <div class="flex-1 flex items-center justify-center w-full">
-            <div class="flex flex-wrap gap-3 justify-center">
+            <div class="flex flex-wrap gap-1 justify-center max-w-2xl">
                 <div
                     v-for="(entry, index) in playerAnswers"
                     :key="entry.name"
                     class="flex items-center gap-1.5 px-2 py-1 transition-all duration-700 ease-out"
-                    :class="
-                        index < visibleAnswers.length
-                            ? 'opacity-100 scale-100'
-                            : 'opacity-0 scale-75'
-                    "
+                    :class="index < visibleCount ? 'opacity-100 scale-100' : 'opacity-0 scale-75'"
                 >
                     <span class="text-lg text-gray-100">{{ entry.name }}</span>
                     <span
-                        class="text-lg font-semibold rounded-full px-2 py-0.5"
+                        class="text-base font-semibold rounded-full px-2 py-0.5"
                         :class="answerClass(entry.answer)"
                     >
                         {{ entry.answer }}
@@ -114,7 +105,7 @@ watch(
         <div class="flex-1 flex w-full items-center justify-center">
             <Transition name="fade">
                 <Button
-                    v-if="isHost && playerAnswers.length === visibleAnswers.length"
+                    v-if="isHost && playerAnswers.length === visibleCount"
                     label="Next Round"
                     severity="success"
                     class="w-full max-w-xs"
