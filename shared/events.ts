@@ -16,7 +16,7 @@ export interface ServerEvents {
         answers: Record<string, number>,
         players: Player[],
     ) => void;
-    "game-finished": (finalScores: Record<string, number>) => void;
+    "game-finished": (players: Player[]) => void;
     "game-started": (questionText: string, endsAt: number, players: Player[]) => void;
     "player-answered": (playerId: string) => void;
 }

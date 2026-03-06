@@ -175,13 +175,7 @@ export class QuizGameMode implements GameModeStrategy {
     private endGame(game: Game): void {
         game.phase = GamePhase.Finished;
 
-        const finalScores: Record<string, number> = Object.fromEntries(
-            [...game.players.values()]
-                .filter((p) => p.status === PlayerStatus.Playing)
-                .map((p) => [p.id, p.score]),
-        );
-
-        this.broadcaster.sendToRoom(game.code, "game-finished", finalScores);
+        this.broadcaster.sendToRoom(game.code, "game-finished", Array.from(game.players.values()));
     }
 
     private allAnswered(game: Game): boolean {

@@ -119,25 +119,24 @@ socket.on("round-ended", (currentQuestion, correctAnswer, scores, answers, playe
     }
 });
 
-socket.on("game-finished", (finalScores) => {
+socket.on("game-finished", (players) => {
     if (gameState.value.mode === GameMode.Quiz) {
         gameState.value = {
             ...gameState.value,
             phase: GamePhase.Finished,
-            finalScores,
+            players,
         };
     } else if (gameState.value.mode === GameMode.Interval) {
         gameState.value = {
             ...gameState.value,
             phase: GamePhase.Finished,
-            finalScores,
+            players,
             answerTimeLines:
                 gameState.value.phase === GamePhase.Lobby ? {} : gameState.value.answerTimeLines,
         };
     }
 });
 
-// TODO: add player-answered
 socket.on("player-answered", (playerId) => {
     answeredPlayers.value = new Set([...answeredPlayers.value, playerId]);
 });

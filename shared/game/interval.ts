@@ -29,7 +29,6 @@ export interface IntervalResults extends IntervalStateBase {
 export interface IntervalFinished extends IntervalStateBase {
     phase: GamePhase.Finished;
     answerTimeLines: Record<string, number[]>;
-    finalScores: Record<string, number>;
 }
 
 export type IntervalState = IntervalLobby | IntervalPlaying | IntervalResults | IntervalFinished;

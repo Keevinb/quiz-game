@@ -75,15 +75,7 @@ test("QuizGameMode startRound ends game if there are no more rounds left, broadc
     expect(game.phase).toBe(GamePhase.Finished);
 
     expect(broadcastSpy).toHaveBeenCalledOnce();
-    expect(broadcastSpy).toHaveBeenCalledWith(
-        game.code,
-        "game-finished",
-        Object.fromEntries(
-            [...game.players.values()]
-                .filter((p) => p.status === PlayerStatus.Playing)
-                .map((p) => [p.id, p.score]),
-        ),
-    );
+    expect(broadcastSpy).toHaveBeenCalledWith(game.code, "game-finished", [player]);
 });
 
 // // Error paths

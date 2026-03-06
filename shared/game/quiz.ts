@@ -28,7 +28,6 @@ export interface QuizResults extends QuizStateBase {
 
 export interface QuizFinished extends QuizStateBase {
     phase: GamePhase.Finished;
-    finalScores: Record<string, number>;
 }
 
 export type QuizState = QuizLobby | QuizPlaying | QuizResults | QuizFinished;

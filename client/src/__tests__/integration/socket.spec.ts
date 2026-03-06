@@ -111,11 +111,15 @@ describe("socket events", () => {
     });
 
     it("transitions to QuizFinished on game-finished", () => {
-        mockSocket.simulateEvent("game-finished", { playerId1: 10 });
+        mockSocket.simulateEvent("game-finished", [
+            { id: "playerId1", name: "Fred", score: 10, status: PlayerStatus.Playing },
+        ]);
 
         const state = gameState.value as QuizFinished;
         expect(state.phase).toBe(GamePhase.Finished);
-        expect(state.finalScores).toStrictEqual({ playerId1: 10 });
+        expect(state.players).toStrictEqual([
+            { id: "playerId1", name: "Fred", score: 10, status: PlayerStatus.Playing },
+        ]);
     });
 
     it("connects and registers on joinRoom", async () => {
