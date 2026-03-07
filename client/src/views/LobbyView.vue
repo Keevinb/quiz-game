@@ -2,7 +2,7 @@
 import PlayerList from "@/components/lobby/PlayerList.vue";
 import GameCode from "@/components/lobby/GameCode.vue";
 import { api } from "@/services/api";
-import { gameState, isPlayer } from "@/stores/state";
+import { gameState, isHost } from "@/stores/state";
 import GameSettings from "@/components/lobby/GameSettings.vue";
 import type { SettingsRequest } from "@shared/game/api";
 import QRCode from "@/components/lobby/QRCode.vue";
@@ -37,6 +37,7 @@ function handleClick() {
 <template>
     <div class="flex flex-col items-center justify-start p-5 gap-y-3 h-screen">
         <GameCode :code="gameState.code" />
+
         <QRCode
             :value="joinURL"
             @click="handleClick"
@@ -49,8 +50,11 @@ function handleClick() {
             @update:questions="updateSettings"
             @update:time="updateSettings"
         />
-        <PlayerList :players="gameState.players" />
-        <Button @click="startGame()" :disabled="isPlayer">Start game</Button>
+
+        <PlayerList :players="gameState.players" class="flex-1 min-h-0 overflow-y-auto" />
+
+        <Button v-if="isHost" @click="startGame" class="mb-10 md:mb-20">Start game</Button>
+
         <Dialog
             v-model:visible="QRCodeClicked"
             :modal="true"
@@ -66,4 +70,4 @@ function handleClick() {
     </div>
 </template>
 
-<style></style>
+<style scoped></style>

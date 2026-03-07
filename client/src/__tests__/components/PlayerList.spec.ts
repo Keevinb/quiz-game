@@ -31,6 +31,7 @@ describe("PlayerList.vue", () => {
         expect(wrapper.text()).toContain("Kevin");
         expect(wrapper.text()).toContain("Carl");
     });
+
     it("highlights the current player", () => {
         const wrapper = mount(PlayerList, {
             props: {
@@ -38,15 +39,25 @@ describe("PlayerList.vue", () => {
             },
         });
 
-        const currentPlayer = mockPlayers.find((p) => p.id === yourPlayerId.value);
-        const playerElements = wrapper.findAll('[id="player"]');
-        const myElement = playerElements.find((p) => p.text().includes(currentPlayer!.name));
-        const innerElement = myElement?.find("p.font-extralight");
+        const myPlayer = mockPlayers.find((p) => p.id === yourPlayerId.value)!;
+        const mySpan = wrapper.findAll("span").find((s) => s.text() === myPlayer.name);
 
-        expect(myElement?.exists()).toBeTruthy();
-        expect(myElement?.text()).toContain("Fred");
-        expect(myElement?.classes()).toContain("font-bold");
-        expect(innerElement?.text()).toContain("(You)");
-        expect(innerElement?.classes()).toContain("font-extralight");
+        expect(mySpan?.exists()).toBeTruthy();
+        expect(mySpan?.classes()).toContain("font-bold");
+        expect(mySpan?.classes()).toContain("text-gray-100");
+    });
+
+    it("doesn't highlight other players", () => {
+        const wrapper = mount(PlayerList, {
+            props: {
+                players: mockPlayers,
+            },
+        });
+
+        const otherPlayerSpan = wrapper.findAll("span").find((s) => s.text() === "Kevin");
+
+        expect(otherPlayerSpan?.exists()).toBeTruthy();
+        expect(otherPlayerSpan?.classes()).not.toContain("font-bold");
+        expect(otherPlayerSpan?.classes()).toContain("text-gray-200");
     });
 });
