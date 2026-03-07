@@ -6,7 +6,7 @@ import { PlayerStatus } from "@shared/game/model";
 import type { QuizPlaying } from "@shared/game/quiz";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useRoute } from "vue-router";
-import AnswerControls from "../AnswerControls.vue";
+import AnswerControls from "./AnswerControls.vue";
 
 const props = defineProps<{ state: QuizPlaying }>();
 

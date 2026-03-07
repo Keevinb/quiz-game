@@ -1,6 +1,13 @@
 import { api } from "@/services/api";
 import { joinRoom } from "@/services/socket";
-import { answeredPlayers, gameState, hasAnswered, isHost, isHostPlayer, yourPlayerId } from "@/stores/state";
+import {
+    answeredPlayers,
+    gameState,
+    hasAnswered,
+    isHost,
+    isHostPlayer,
+    yourPlayerId,
+} from "@/stores/state";
 import AdminDashboardView from "@/views/admin/AdminDashboardView.vue";
 import AdminLoginView from "@/views/admin/AdminLoginView.vue";
 import GameView from "@/views/GameView.vue";
@@ -83,7 +90,7 @@ async function reconnectGame(
                     isHost.value = data.isHost;
                     isHostPlayer.value = data.isHostPlayer;
                     hasAnswered.value = data.hasAnswered;
-                    answeredPlayers.value = new Set(data.answeredPlayers)
+                    answeredPlayers.value = new Set(data.answeredPlayers);
                     return next();
                 } else {
                     return next({ path: "/" });
@@ -138,6 +145,5 @@ async function isAdminLoggedIn(
         return next();
     }
 }
-
 
 export default router;

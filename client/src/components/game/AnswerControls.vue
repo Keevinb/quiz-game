@@ -15,8 +15,8 @@ function decAnswer() {
 }
 
 defineExpose({
-    answer
-})
+    answer,
+});
 </script>
 
 <template>

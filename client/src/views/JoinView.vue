@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import NameDialog from '@/components/NameDialog.vue';
-import router from '@/router';
-import { api } from '@/services/api';
-import { joinRoom } from '@/services/socket';
-import { gameState, yourPlayerId } from '@/stores/state';
-import type { JoinRequest, JoinResponse } from '@shared/game/api';
-import { ref } from 'vue';
-import { useRoute } from 'vue-router';
+import NameDialog from "@/components/NameDialog.vue";
+import router from "@/router";
+import { api } from "@/services/api";
+import { joinRoom } from "@/services/socket";
+import { gameState, yourPlayerId } from "@/stores/state";
+import type { JoinRequest, JoinResponse } from "@shared/game/api";
+import { ref } from "vue";
+import { useRoute } from "vue-router";
 
 const route = useRoute();
 const showDialog = ref(true);
@@ -23,7 +23,6 @@ async function createAsPlayer(playerName: string) {
     joinRoom(code, yourPlayerId.value);
     router.push(`/lobby/${code}`);
 }
-
 </script>
 
 <template>
@@ -32,5 +31,4 @@ async function createAsPlayer(playerName: string) {
     </div>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>

@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import GameCodeBox from "@/components/GameCodeBox.vue";
+import GameCodeBox from "@/components/lobby/GameCodeBox.vue";
 
 describe("GameCodeBox.vue", () => {
     // Mocking the clipboard

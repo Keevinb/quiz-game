@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { describe, it, expect } from "vitest";
 import QrcodeVue from "qrcode.vue";
-import QRCode from "@/components/QRCode.vue";
+import QRCode from "@/components/lobby/QRCode.vue";
 
 describe("QRCode.vue", () => {
     const testValue = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
@@ -12,7 +12,7 @@ describe("QRCode.vue", () => {
         });
 
         const qrcode = wrapper.findComponent(QrcodeVue);
-        
+
         expect(qrcode.exists()).toBe(true);
         expect(qrcode.props("value")).toBe(testValue);
     });

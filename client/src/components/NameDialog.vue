@@ -34,12 +34,7 @@ function handleEnter(event: KeyboardEvent) {
         </div>
         <template #footer>
             <Button label="Cancel" text severity="secondary" @click="visible = false" />
-            <Button
-                label="Continue"
-                @click="handleSubmit()"
-                raised
-                :disabled="!isValid"
-            />
+            <Button label="Continue" @click="handleSubmit()" raised :disabled="!isValid" />
         </template>
     </Dialog>
 </template>

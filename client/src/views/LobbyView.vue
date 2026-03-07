@@ -1,18 +1,17 @@
 <script setup lang="ts">
-import PlayerList from "@/components/PlayerList.vue";
-import GameCodeBox from "@/components/GameCodeBox.vue";
+import PlayerList from "@/components/lobby/PlayerList.vue";
+import GameCodeBox from "@/components/lobby/GameCodeBox.vue";
 import { api } from "@/services/api";
 import { gameState, isPlayer } from "@/stores/state";
-import GameSettingsComponent from "@/components/GameSettingsComponent.vue";
+import GameSettingsComponent from "@/components/lobby/GameSettingsComponent.vue";
 import type { SettingsRequest } from "@shared/game/api";
-import QRCode from "@/components/QRCode.vue";
+import QRCode from "@/components/lobby/QRCode.vue";
 import { ref } from "vue";
 
 const code = gameState.value.code;
 const QRCodeClicked = ref(false);
 const baseURL = window.location.origin;
 const joinURL = baseURL + "/join/" + code;
-
 
 function startGame() {
     api.post(`/game/start/${code}`);
@@ -40,7 +39,7 @@ function handleClick() {
         <QRCode
             :value="joinURL"
             @click="handleClick"
-            class="hover:-translate-0.5 hover:scale-105 hover:shadow-lg size-20 lg:size-50 border-2 lg:border-4 rounded-lg lg:rounded-2xl "
+            class="hover:-translate-0.5 hover:scale-105 hover:shadow-lg size-20 lg:size-50 border-2 lg:border-4 rounded-lg lg:rounded-2xl"
         />
         <GameSettingsComponent
             v-model:questions="gameState.settings.roundCount"
@@ -58,7 +57,7 @@ function handleClick() {
             class="w-[90dvw] max-w-125 lg:max-w-170"
             contentClass="flex items-center justify-center p-0 overflow-hidden "
         >
-            <div class="aspect-square w-full m-4 border-2 rounded-2xl bg-white ">
+            <div class="aspect-square w-full m-4 border-2 rounded-2xl bg-white">
                 <QRCode :value="joinURL" />
             </div>
         </Dialog>

@@ -15,9 +15,9 @@ config.global.stubs = {
     },
     VirtualScroller: {
         template: `
-              <div>
+            <div>
                 <slot name="item" v-for="item in items" :item="item" :options="{} " />
-              </div>
+            </div>
             `,
         props: ["items"],
     },

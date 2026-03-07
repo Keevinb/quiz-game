@@ -26,7 +26,6 @@ const form = ref({
     difficulty: props.edit ? props.question!.difficulty : Difficulty.Easy,
 });
 
-
 const emit = defineEmits<{
     (
         e: "saveChanges",
@@ -36,7 +35,13 @@ const emit = defineEmits<{
 }>();
 
 function submit() {
-    if (form.value.text.length <= 5 || form.value.answer<0 || form.value.answer>100 || !form.value.difficulty) return;
+    if (
+        form.value.text.length <= 5 ||
+        form.value.answer < 0 ||
+        form.value.answer > 100 ||
+        !form.value.difficulty
+    )
+        return;
     if (props.edit) {
         saveChanges();
     } else {

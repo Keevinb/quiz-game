@@ -1,4 +1,4 @@
-import PlayerList from "@/components/PlayerList.vue";
+import PlayerList from "@/components/lobby/PlayerList.vue";
 import { yourPlayerId } from "@/stores/state";
 import { PlayerStatus, type Player } from "@shared/game/model";
 import { mount } from "@vue/test-utils";
@@ -6,9 +6,9 @@ import { describe, it, expect, vi } from "vitest";
 
 //Mock the store import
 vi.mock("@/stores/state", () => ({
-    yourPlayerId: { 
+    yourPlayerId: {
         value: "11",
-        __v_isRef: true //needed to successfully mock ref
+        __v_isRef: true, //needed to successfully mock ref
     },
 }));
 
@@ -43,11 +43,10 @@ describe("PlayerList.vue", () => {
         const myElement = playerElements.find((p) => p.text().includes(currentPlayer!.name));
         const innerElement = myElement?.find("p.font-extralight");
 
-
         expect(myElement?.exists()).toBeTruthy();
         expect(myElement?.text()).toContain("Fred");
         expect(myElement?.classes()).toContain("font-bold");
-        expect(innerElement?.text()).toContain("(You)")
+        expect(innerElement?.text()).toContain("(You)");
         expect(innerElement?.classes()).toContain("font-extralight");
     });
 });
