@@ -60,15 +60,6 @@ socket.on("game-started", (questionText, endsAt, players) => {
             endsAt,
             players,
         };
-    } else if (gameState.value.mode === GameMode.Interval) {
-        gameState.value = {
-            ...gameState.value,
-            phase: GamePhase.Playing,
-            currentQuestion: questionText,
-            endsAt,
-            answerTimeLines:
-                gameState.value.phase === GamePhase.Lobby ? {} : gameState.value.answerTimeLines,
-        };
     }
     answeredPlayers.value = new Set();
     router.push(`/game/${gameState.value.code}`);
@@ -82,15 +73,6 @@ socket.on("round-started", (questionText, endsAt, currentRoundIndex) => {
             currentQuestion: questionText,
             endsAt,
             currentRoundIndex,
-        };
-    } else if (gameState.value.mode === GameMode.Interval) {
-        gameState.value = {
-            ...gameState.value,
-            phase: GamePhase.Playing,
-            currentQuestion: questionText,
-            endsAt,
-            answerTimeLines:
-                gameState.value.phase === GamePhase.Lobby ? {} : gameState.value.answerTimeLines,
         };
     }
     answeredPlayers.value = new Set();
@@ -107,15 +89,6 @@ socket.on("round-ended", (currentQuestion, correctAnswer, scores, answers, playe
             roundAnswers: answers,
             players,
         };
-    } else if (gameState.value.mode === GameMode.Interval) {
-        gameState.value = {
-            ...gameState.value,
-            phase: GamePhase.RoundResult,
-            correctAnswer,
-            roundScores: scores,
-            answerTimeLines:
-                gameState.value.phase === GamePhase.Lobby ? {} : gameState.value.answerTimeLines,
-        };
     }
 });
 
@@ -125,14 +98,6 @@ socket.on("game-finished", (players) => {
             ...gameState.value,
             phase: GamePhase.Finished,
             players,
-        };
-    } else if (gameState.value.mode === GameMode.Interval) {
-        gameState.value = {
-            ...gameState.value,
-            phase: GamePhase.Finished,
-            players,
-            answerTimeLines:
-                gameState.value.phase === GamePhase.Lobby ? {} : gameState.value.answerTimeLines,
         };
     }
 });

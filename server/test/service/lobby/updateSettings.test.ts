@@ -17,14 +17,14 @@ test("updateSettings correctly updates settings and broadcast settings-updated e
     gameManager.create(game.code, game);
 
     const newSettings = createSettings({ roundCount: 21, roundDurationSeconds: 45 });
-    const newMode: GameMode = GameMode.Interval;
+    const newMode: GameMode = GameMode.Quiz;
 
     lobbyService.updateSettings(game.code, game.hostId, newMode, newSettings);
     const updatedGame = gameManager.get(game.code);
 
     // verify game settings correctly updated
     expect(updatedGame).toBeDefined();
-    expect(updatedGame!.modeState.mode).toBe(GameMode.Interval);
+    expect(updatedGame!.modeState.mode).toBe(GameMode.Quiz);
     expect(updatedGame!.settings).toEqual(newSettings);
 
     // verify broadcast

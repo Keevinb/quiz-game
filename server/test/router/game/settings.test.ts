@@ -15,7 +15,7 @@ test("/game/settings correctly updates settings, broadcasts settings-updated and
     const body1 = res1.body as CreateResponse;
 
     const settings = createSettings({ roundCount: 21, roundDurationSeconds: 45 });
-    const mode = GameMode.Interval;
+    const mode = GameMode.Quiz;
     const settingsRequest: SettingsRequest = { mode, settings };
 
     // change setting using the same agent which will have the hosts' id stored in it's session
@@ -31,7 +31,7 @@ test("/game/settings returns 404 if game is not found", async () => {
     await agent.post("/game/create").send();
 
     const settings = createSettings();
-    const mode = GameMode.Interval;
+    const mode = GameMode.Quiz;
     const settingsRequest: SettingsRequest = { mode, settings };
 
     const invalidCode = "1111";
@@ -49,7 +49,7 @@ test("/game/settings returns 403 if hostId is wrong", async () => {
     const body1 = res1.body as CreateResponse;
 
     const settings = createSettings();
-    const mode = GameMode.Interval;
+    const mode = GameMode.Quiz;
     const settingsRequest: SettingsRequest = { mode, settings };
 
     // join the game with not host agent
@@ -73,7 +73,7 @@ test("/game/settings returns 400 if roundCount is out of bounds", async () => {
     const invalidSettings = createSettings({
         roundCount: MIN_ROUNDS - 1,
     });
-    const mode = GameMode.Interval;
+    const mode = GameMode.Quiz;
     const settingsRequest: SettingsRequest = { mode, settings: invalidSettings };
 
     const res2 = await hostAgent.post(`/game/settings/${body1.code}`).send(settingsRequest);
@@ -91,7 +91,7 @@ test("/game/settings returns 400 if roundDurationSeconds is out of bounds", asyn
     const invalidSettings = createSettings({
         roundDurationSeconds: MAX_DURATION_SEC + 1,
     });
-    const mode = GameMode.Interval;
+    const mode = GameMode.Quiz;
     const settingsRequest: SettingsRequest = { mode, settings: invalidSettings };
 
     const res2 = await hostAgent.post(`/game/settings/${body1.code}`).send(settingsRequest);

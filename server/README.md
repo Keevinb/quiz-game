@@ -87,10 +87,6 @@ classDiagram
         Quiz logic
     }
 
-    class IntervalGameMode {
-        Interval logic
-    }
-
     class Game {
         <<interface>>
     }
@@ -99,22 +95,14 @@ classDiagram
         <<interface>>
     }
 
-    class IntervalModeState {
-        <<interface>>
-    }
-
     GameService --> GameModeProvider
     GameModeProvider --> QuizGameMode
-    GameModeProvider --> IntervalGameMode
 
     QuizGameMode ..|> GameModeStrategy
-    IntervalGameMode ..|> GameModeStrategy
 
     QuizGameMode --> Game : operates on
-    IntervalGameMode --> Game : operates on
 
     Game --> QuizModeState
-    Game --> IntervalModeState
 ```
 
 ### Broadcasting

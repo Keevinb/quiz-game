@@ -1,9 +1,7 @@
-import type { IntervalState } from "./interval.js";
 import type { QuizState } from "./quiz.js";
 
 export enum GameMode {
     Quiz = "quiz",
-    Interval = "interval",
 }
 
 export enum GamePhase {
@@ -30,4 +28,4 @@ export interface GameSettings {
     roundDurationSeconds: number;
 }
 
-export type ClientGameState = QuizState | IntervalState;
+export type ClientGameState = QuizState;
