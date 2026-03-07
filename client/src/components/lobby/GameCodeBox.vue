@@ -1,28 +1,41 @@
 <script setup lang="ts">
+import { toastEvent } from "@/stores/toast";
 import { ref } from "vue";
 
-const { code } = defineProps<{ code: string }>();
+const props = defineProps<{ code: string }>();
 const copied = ref(false);
+const clicked = ref(false);
+
+const baseURL = window.location.origin;
+const joinURL = baseURL + "/join/" + props.code;
 
 function copyCode() {
     navigator.clipboard
-        .writeText(code)
+        .writeText(joinURL)
         .then(() => {
             copied.value = true;
-            setTimeout(() => (copied.value = false), 1500);
+            clicked.value = true;
+            setTimeout(() => (copied.value = false), 3000);
+            setTimeout(() => (clicked.value = false), 150);
         })
-        .catch(() => alert("Failed to copy code!"));
+        .catch(
+            () =>
+                (toastEvent.value = {
+                    severity: "warn",
+                    summary: "Warning",
+                    detail: "Failed to copy code",
+                }),
+        );
 }
 </script>
 
 <template>
     <span
-        class="font-mono text-5xl transition transform hover:scale-105 cursor-pointer"
+        class="flex font-mono text-5xl transition transform hover:scale-105 cursor-pointer"
+        :class="clicked ? 'text-green-500' : 'text-gray-50'"
         @click="copyCode"
     >
         {{ code }}
+        <i :class="copied ? 'pi pi-check-square text-green-500' : 'pi pi-clone text-gray-300'"></i>
     </span>
-
-    <span v-if="copied" class="text-green-500 text-lg mt-2">Copied!</span>
-    <span v-else class="text-gray-400 text-lg mt-2">Click to copy</span>
 </template>
