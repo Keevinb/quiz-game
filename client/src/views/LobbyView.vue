@@ -2,14 +2,17 @@
 import PlayerList from "@/components/lobby/PlayerList.vue";
 import GameCode from "@/components/lobby/GameCode.vue";
 import { api } from "@/services/api";
-import { gameState, isHost } from "@/stores/state";
+import { gameState, isHost, isHostPlayer } from "@/stores/state";
 import GameSettings from "@/components/lobby/GameSettings.vue";
 import type { SettingsRequest } from "@shared/game/api";
 import QRCode from "@/components/lobby/QRCode.vue";
 import { ref } from "vue";
+import { useIsMobile } from "@/composables/isMobile";
 
 const code = gameState.value.code;
 const QRCodeClicked = ref(false);
+const showNameDialog = ref(false);
+const isMobile = useIsMobile();
 
 const baseURL = window.location.origin;
 const joinURL = baseURL + "/join/" + code;
@@ -32,6 +35,17 @@ function updateSettings() {
 function handleClick() {
     QRCodeClicked.value = true;
 }
+
+async function switchToPresenter() {
+    await api.post(`/game/host-presenter/${code}`);
+    isHostPlayer.value = false;
+}
+
+async function handleNameSubmit(name: string) {
+    await api.post(`/game/host-player/${code}`, { name });
+    showNameDialog.value = false;
+    isHostPlayer.value = true;
+}
 </script>
 
 <template>
@@ -43,6 +57,27 @@ function handleClick() {
             @click="handleClick"
             class="hover:-translate-0.5 hover:scale-105 hover:shadow-lg cursor-pointer size-10 md:size-64 border md:border-4 rounded-sm md:rounded-2xl"
         />
+
+        <div v-if="isHost && !isMobile" class="flex items-center gap-4">
+            <i
+                class="pi pi-user text-xl!"
+                :class="
+                    isHostPlayer
+                        ? 'text-emerald-400'
+                        : 'text-gray-400 hover:text-gray-200 cursor-pointer'
+                "
+                @click="!isHostPlayer && (showNameDialog = true)"
+            ></i>
+            <i
+                class="pi pi-desktop text-xl!"
+                :class="
+                    isHostPlayer
+                        ? 'text-gray-400 hover:text-gray-200 cursor-pointer'
+                        : 'text-sky-400'
+                "
+                @click="isHostPlayer && switchToPresenter()"
+            ></i>
+        </div>
 
         <GameSettings
             v-model:questions="gameState.settings.roundCount"
@@ -67,6 +102,8 @@ function handleClick() {
                 <QRCode :value="joinURL" />
             </div>
         </Dialog>
+
+        <NameDialog v-model="showNameDialog" @submit="handleNameSubmit" />
     </div>
 </template>
 
