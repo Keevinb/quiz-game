@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import PlayerList from "@/components/lobby/PlayerList.vue";
-import GameCodeBox from "@/components/lobby/GameCodeBox.vue";
+import GameCode from "@/components/lobby/GameCode.vue";
 import { api } from "@/services/api";
 import { gameState, isPlayer } from "@/stores/state";
-import GameSettingsComponent from "@/components/lobby/GameSettingsComponent.vue";
+import GameSettings from "@/components/lobby/GameSettings.vue";
 import type { SettingsRequest } from "@shared/game/api";
 import QRCode from "@/components/lobby/QRCode.vue";
 import { ref } from "vue";
@@ -36,14 +36,14 @@ function handleClick() {
 
 <template>
     <div class="flex flex-col items-center justify-start p-5 gap-y-3 h-screen">
-        <GameCodeBox :code="gameState.code" />
+        <GameCode :code="gameState.code" />
         <QRCode
             :value="joinURL"
             @click="handleClick"
             class="hover:-translate-0.5 hover:scale-105 hover:shadow-lg cursor-pointer size-10 md:size-64 border md:border-4 rounded-sm md:rounded-2xl"
         />
 
-        <GameSettingsComponent
+        <GameSettings
             v-model:questions="gameState.settings.roundCount"
             v-model:time="gameState.settings.roundDurationSeconds"
             @update:questions="updateSettings"
