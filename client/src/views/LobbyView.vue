@@ -10,6 +10,7 @@ import { ref } from "vue";
 
 const code = gameState.value.code;
 const QRCodeClicked = ref(false);
+
 const baseURL = window.location.origin;
 const joinURL = baseURL + "/join/" + code;
 
@@ -34,13 +35,14 @@ function handleClick() {
 </script>
 
 <template>
-    <div class="flex flex-col items-center justify-center p-5 gap-y-3 h-screen">
+    <div class="flex flex-col items-center justify-start p-5 gap-y-3 h-screen">
         <GameCodeBox :code="gameState.code" />
         <QRCode
             :value="joinURL"
             @click="handleClick"
-            class="hover:-translate-0.5 hover:scale-105 hover:shadow-lg size-20 lg:size-50 border-2 lg:border-4 rounded-lg lg:rounded-2xl"
+            class="hover:-translate-0.5 hover:scale-105 hover:shadow-lg cursor-pointer size-10 md:size-64 border md:border-4 rounded-sm md:rounded-2xl"
         />
+
         <GameSettingsComponent
             v-model:questions="gameState.settings.roundCount"
             v-model:time="gameState.settings.roundDurationSeconds"
