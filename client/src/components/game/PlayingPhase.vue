@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { api } from "@/services/api";
-import { answeredPlayers, yourPlayerId } from "@/stores/state";
+import { answeredPlayers, isHostPlayer, isPlayer, yourPlayerId } from "@/stores/state";
 import type { SubmitRequest } from "@shared/game/api";
 import { PlayerStatus } from "@shared/game/model";
 import type { QuizPlaying } from "@shared/game/quiz";
@@ -78,7 +78,7 @@ async function onSubmit(answer: number) {
         </div>
 
         <!-- answering view -->
-        <template v-if="!hasAnswered">
+        <template v-if="!hasAnswered && (isPlayer || isHostPlayer)">
             <h2 class="text-xl font-bold text-center">
                 {{ state.currentQuestion }}
             </h2>
