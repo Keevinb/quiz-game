@@ -11,13 +11,19 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    Accordion: typeof import('primevue/accordion')['default']
+    AccordionContent: typeof import('primevue/accordioncontent')['default']
+    AccordionHeader: typeof import('primevue/accordionheader')['default']
+    AccordionPanel: typeof import('primevue/accordionpanel')['default']
     AdminQuestionDialog: typeof import('./src/components/AdminQuestionDialog.vue')['default']
     AnswerControls: typeof import('./src/components/game/AnswerControls.vue')['default']
     Button: typeof import('primevue/button')['default']
     ConfirmDialog: typeof import('primevue/confirmdialog')['default']
     Dialog: typeof import('primevue/dialog')['default']
+    Divider: typeof import('primevue/divider')['default']
     FinishedPhase: typeof import('./src/components/game/FinishedPhase.vue')['default']
     GameCode: typeof import('./src/components/lobby/GameCode.vue')['default']
+    GameRules: typeof import('./src/components/GameRules.vue')['default']
     GameSettings: typeof import('./src/components/lobby/GameSettings.vue')['default']
     IftaLabel: typeof import('primevue/iftalabel')['default']
     InputNumber: typeof import('primevue/inputnumber')['default']
