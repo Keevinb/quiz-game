@@ -31,7 +31,7 @@ function copyCode() {
 
 <template>
     <span
-        class="flex font-mono text-5xl transition transform hover:scale-105 cursor-pointer"
+        class="flex font-mono text-5xl transition transform hover:scale-105 cursor-pointer font-semibold"
         :class="clicked ? 'text-green-500' : 'text-gray-50'"
         @click="copyCode"
     >
