@@ -41,7 +41,7 @@ function submit() {
         form.value.answer > 100 ||
         !form.value.difficulty
     )
-        return;
+        return; // TODO: show user what went wrong here
     if (props.edit) {
         saveChanges();
     } else {

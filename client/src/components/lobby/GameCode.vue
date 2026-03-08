@@ -9,6 +9,7 @@ const clicked = ref(false);
 const baseURL = window.location.origin;
 const joinURL = baseURL + "/join/" + props.code;
 
+// TODO: make alternative that works over HTTP
 function copyCode() {
     navigator.clipboard
         .writeText(joinURL)
