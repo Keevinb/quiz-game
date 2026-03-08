@@ -80,17 +80,17 @@ onMounted(() => {
         <h2 class="text-5xl font-bold text-center">{{ state.correctAnswer }}</h2>
 
         <!-- players answers for this round -->
-        <div class="flex-1 flex items-center justify-center w-full">
-            <div class="flex flex-wrap gap-1 justify-center max-w-2xl">
+        <div class="flex-1 flex justify-center w-full overflow-y-auto">
+            <div class="flex flex-wrap gap-x-1.5 gap-y-2.5 justify-center max-w-4xl my-auto">
                 <div
                     v-for="(entry, index) in playerAnswers"
                     :key="entry.name"
-                    class="flex items-center gap-1.5 px-2 py-1 transition-all duration-700 ease-out"
+                    class="flex items-center justify-center gap-0.5 px-1 py-1 transition-all duration-700 ease-out w-36 md:w-48 rounded-full bg-white/5"
                     :class="index < visibleCount ? 'opacity-100 scale-100' : 'opacity-0 scale-75'"
                 >
-                    <span class="text-lg text-gray-100">{{ entry.name }}</span>
+                    <span class="text-base text-gray-100 truncate">{{ entry.name }}</span>
                     <span
-                        class="text-base font-semibold rounded-full px-2 py-0.5"
+                        class="text-sm font-semibold rounded-full px-2 py-0.5 inline-flex items-center gap-1"
                         :class="answerClass(entry.answer)"
                     >
                         {{ entry.answer }}
