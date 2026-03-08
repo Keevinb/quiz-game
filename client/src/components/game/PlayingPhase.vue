@@ -98,11 +98,14 @@ async function onSubmit(answer: number) {
 
         <!-- after answering, show which players are slow -->
         <template v-else>
-            <div class="flex-1 flex items-center justify-center">
+            <div class="flex-1 flex flex-col items-center justify-center">
+                <h2 class="text-xl font-bold text-center">
+                    {{ state.currentQuestion }}
+                </h2>
                 <ProgressBar
                     :value="answerProgress"
                     :show-value="false"
-                    class="w-full max-w-lg h-3 rounded-full"
+                    class="w-full max-w-lg h-3 rounded-full mt-10"
                 />
             </div>
 
