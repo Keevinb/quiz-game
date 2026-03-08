@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { api } from "@/services/api";
 import { gameState } from "@/stores/state";
+import { PlayerStatus } from "@shared/game/model";
 import type { QuizFinished } from "@shared/game/quiz";
 import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -12,7 +13,9 @@ const router = useRouter();
 
 // sort players from highest to lowest score, lowest score = winner
 const rankedPlayers = computed(() => {
-    return [...props.state.players].sort((a, b) => a.score - b.score);
+    return [...props.state.players]
+        .filter((p) => p.status === PlayerStatus.Playing)
+        .sort((a, b) => a.score - b.score);
 });
 
 // animate in players final scores 1-by-1, from last place to 4th place, then podium for top 3
@@ -61,9 +64,14 @@ function isVisible(index: number) {
 
 async function playAgain() {
     const code = route.params.code;
-    await api.post(`/game/play-again/${code}`);
-    gameState.value.currentRoundIndex = 0;
-    router.push(`/lobby/${code}`);
+
+    try {
+        await api.post(`/game/play-again/${code}`);
+        gameState.value.currentRoundIndex = 0;
+        router.push(`/lobby/${code}`);
+    } catch {
+        router.push("/");
+    }
 }
 </script>
 

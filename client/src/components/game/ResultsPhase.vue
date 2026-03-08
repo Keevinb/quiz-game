@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { api } from "@/services/api";
 import { isHost, yourPlayerId } from "@/stores/state";
+import { PlayerStatus } from "@shared/game/model";
 import type { QuizResults } from "@shared/game/quiz";
 import { computed, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
@@ -18,6 +19,7 @@ const playerScore = computed(() => {
 
 const playerAnswers = computed(() => {
     return props.state.players
+        .filter((p) => p.status === PlayerStatus.Playing)
         .map((p) => ({
             name: p.name,
             answer: props.state.roundAnswers[p.id]!,
