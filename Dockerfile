@@ -38,7 +38,7 @@ RUN cd client && npm run build
 
 
 # production build stage ****************************************
-FROM node:24 AS production
+FROM node:24-alpine AS production
 ENV NODE_ENV=production
 WORKDIR /app
 
