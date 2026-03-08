@@ -1,8 +1,8 @@
 import type { ServerEvents } from "@shared/events.js";
 
 export interface Broadcaster {
-    joinRoom(code: string, playerName: string, socketId: string): void;
-    leaveRoom(code: string, playerName: string): void;
+    joinRoom(code: string, playerId: string, socketId: string): void;
+    leaveRoom(code: string, playerId: string): void;
     cleanUpRoom(code: string): void;
 
     sendToRoom<K extends keyof ServerEvents>(

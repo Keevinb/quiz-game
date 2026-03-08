@@ -21,7 +21,7 @@ export class QuizGameMode implements GameModeStrategy {
         game.players.forEach((p) => {
             // kick out people who potentially AFK:d on game finished screen
             if (p.status === PlayerStatus.Playing) {
-                this.broadcaster.leaveRoom(game.code, p.name);
+                this.broadcaster.leaveRoom(game.code, p.id);
                 game.players.delete(p.id);
             } else if (p.status === PlayerStatus.Lobby) {
                 p.status = PlayerStatus.Playing;

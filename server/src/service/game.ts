@@ -43,7 +43,7 @@ export class GameService {
         const game = this.getGameOrThrow(code);
 
         if (game.phase !== GamePhase.Finished && game.phase !== GamePhase.Lobby) {
-            throw new HttpError("Can only play again when game is finished", 400);
+            throw new HttpError("Game already started", 400);
         }
 
         const isHost = playerId === game.hostId;
@@ -98,11 +98,12 @@ export class GameService {
         } else if (game.phase === GamePhase.Finished) {
             throw new HttpError("Game is finished", 403);
         }
-        
+
         const clientState = StateMapper.toClientState(game);
         const hasAnswered = game.modeState.rounds[game.currentRoundIndex]!.answers.has(playerId);
-        const answeredPlayers = game.modeState.rounds[game.currentRoundIndex]!.answers.keys().toArray();
-        
+        const answeredPlayers =
+            game.modeState.rounds[game.currentRoundIndex]!.answers.keys().toArray();
+
         return { clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers };
     }
 
