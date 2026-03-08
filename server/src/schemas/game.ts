@@ -3,7 +3,7 @@ import { GameMode } from "@shared/game/model.js";
 import { z } from "zod";
 
 export const JoinRequestSchema = z.object({
-    playerName: z.string().trim().min(1).max(20),
+    playerName: z.string().trim().min(1).max(10),
 });
 
 export const SettingsRequestSchema = z.object({
@@ -19,5 +19,5 @@ export const SubmitRequestSchema = z.object({
 });
 
 export const HostPlayerRequestSchema = z.object({
-    name: z.string().trim().min(1).max(20),
+    name: z.string().trim().min(1).max(10),
 });

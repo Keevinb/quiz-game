@@ -96,9 +96,7 @@ test("/game/join/:code return 400 if playerName is too long", async () => {
     const res1 = await request.post("/game/create").send();
     const code = (res1.body as CreateResponse).code;
 
-    const res2 = await request
-        .post(`/game/join/${code}`)
-        .send({ playerName: "TooLongPlayerNameWithMoreThan20Characters" });
+    const res2 = await request.post(`/game/join/${code}`).send({ playerName: "11CharsLong" });
 
     expect(res2.status).toBe(400);
     expect(res2.body.error).toBeDefined();

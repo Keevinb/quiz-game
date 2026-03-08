@@ -127,9 +127,7 @@ test("/game/host-player/:code returns 400 if name is too long", async () => {
     const res1 = await hostAgent.post("/game/create").send();
     const code = (res1.body as CreateResponse).code;
 
-    const res2 = await hostAgent
-        .post(`/game/host-player/${code}`)
-        .send({ name: "TooLongPlayerNameWithMoreThan20Characters" });
+    const res2 = await hostAgent.post(`/game/host-player/${code}`).send({ name: "11CharsLong" });
 
     expect(res2.status).toBe(400);
     expect(res2.body.error).toBeDefined();
