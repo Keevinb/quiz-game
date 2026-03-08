@@ -11,7 +11,7 @@ const props = defineProps<{ players: Player[] }>();
             <span
                 v-for="player in props.players"
                 :key="player.id"
-                class="px-2 py-1 rounded-full text-sm bg-white/5 border-white/10 min-w-25 text-center"
+                class="px-2 py-1 rounded-full text-sm bg-white/5 min-w-25 text-center"
                 :class="player.id === yourPlayerId ? 'font-bold text-gray-100' : 'text-gray-200'"
             >
                 {{ player.name }}
