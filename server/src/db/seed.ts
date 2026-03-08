@@ -5,16 +5,20 @@ import { QuestionModel } from "./questions.db.js";
 import questions from "./questions.json" with { type: "json" };
 
 export const seedDatabase = async () => {
+    if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD) {
+        throw new Error("ADMIN_USERNAME and/or ADMIN_PASSWORD env variables are undefined");
+    }
+
     try {
         await QuestionModel.sync();
         await AdminModel.sync();
 
-        // Optional: Clear existing data if you want a fresh start
+        // clear existing data
         await QuestionModel.destroy({ where: {}, truncate: true });
         await AdminModel.destroy({ where: {}, truncate: true });
         console.log("Cleared old questions.");
 
-        // Insert new questions
+        // insert new questions
         const formattedQuestions = questions.map((q) => ({
             ...q,
             difficulty: q.difficulty as Difficulty,
@@ -23,6 +27,7 @@ export const seedDatabase = async () => {
         await QuestionModel.bulkCreate(formattedQuestions);
         console.log(`Successfully seeded ${formattedQuestions.length} questions!`);
 
+        // insert admin name/pw
         await AdminModel.create({
             username: process.env.ADMIN_USERNAME,
             password: await bcrypt.hash(process.env.ADMIN_PASSWORD, 10),
