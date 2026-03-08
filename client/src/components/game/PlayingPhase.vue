@@ -79,11 +79,13 @@ async function onSubmit(answer: number) {
 
         <!-- answering view -->
         <template v-if="!hasAnswered && (isPlayer || isHostPlayer)">
-            <h2 class="text-xl font-bold text-center">
-                {{ state.currentQuestion }}
-            </h2>
+            <div class="flex flex-1 items-center justify-center">
+                <h2 class="text-xl font-bold text-center">
+                    {{ state.currentQuestion }}
+                </h2>
+            </div>
 
-            <div class="flex-1 flex items-center w-full max-w-2xl mx-auto">
+            <div class="flex-1 flex items-start w-full max-w-2xl mx-auto">
                 <AnswerControls @submit="onSubmit" />
             </div>
         </template>
