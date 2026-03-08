@@ -88,9 +88,7 @@ async function handleNameSubmit(name: string) {
 
         <PlayerList :players="gameState.players" class="flex-1 min-h-0 overflow-y-auto" />
 
-        <Button v-if="isHost" @click="startGame" class="mb-10 md:mb-20 w-full max-w-xs"
-            >Start Game</Button
-        >
+        <Button v-if="isHost" @click="startGame" class="mb-20 w-full max-w-xs">Start Game</Button>
 
         <Dialog
             v-model:visible="QRCodeClicked"
