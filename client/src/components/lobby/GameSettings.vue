@@ -34,22 +34,24 @@ function decTime() {
 </script>
 
 <template>
-    <div class="flex justify-center items-center gap-6 max-w-md">
+    <div class="flex justify-center items-center gap-10 max-w-md">
         <div class="flex flex-col items-center">
             <i class="pi pi-question-circle text-xl! text-violet-400"></i>
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-2">
                 <i
                     v-if="isHost"
-                    class="pi pi-caret-left cursor-pointer text-xl hover:scale-125 text-violet-100"
+                    class="pi pi-caret-left cursor-pointer text-2xl! hover:scale-125 text-violet-100 p-1"
                     @click="decQuestions"
                     :class="
                         questions === MIN_ROUNDS ? 'opacity-50 pointer-events-none' : 'opacity-100'
                     "
                 ></i>
-                <span class="text-2xl font-semibold text-gray-100">{{ questions }}</span>
+                <span class="text-2xl font-semibold text-gray-100 w-10 text-center">{{
+                    questions
+                }}</span>
                 <i
                     v-if="isHost"
-                    class="pi pi-caret-right cursor-pointer text-xl hover:scale-125 text-violet-100"
+                    class="pi pi-caret-right cursor-pointer text-2xl! hover:scale-125 text-violet-100 p-1"
                     @click="incQuestions"
                     :class="
                         questions === MAX_ROUNDS ? 'opacity-50 pointer-events-none' : 'opacity-100'
@@ -60,21 +62,23 @@ function decTime() {
 
         <div class="flex flex-col items-center">
             <i class="pi pi-stopwatch text-xl! text-amber-400"></i>
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-2">
                 <i
                     v-if="isHost"
-                    class="pi pi-caret-left cursor-pointer text-xl hover:scale-125 text-amber-100"
+                    class="pi pi-caret-left cursor-pointer text-2xl! hover:scale-125 text-amber-100 p-1"
                     @click="decTime"
                     :class="
                         time === MIN_DURATION_SEC ? 'opacity-50 pointer-events-none' : 'opacity-100'
                     "
                 ></i>
 
-                <span class="text-2xl font-semibold text-gray-100">{{ time }}</span>
+                <span class="text-2xl font-semibold text-gray-100 w-10 text-center">{{
+                    time
+                }}</span>
 
                 <i
                     v-if="isHost"
-                    class="pi pi-caret-right cursor-pointer text-xl hover:scale-125 text-amber-100"
+                    class="pi pi-caret-right cursor-pointer text-2xl! hover:scale-125 text-amber-100 p-1"
                     @click="incTime"
                     :class="
                         time === MAX_DURATION_SEC ? 'opacity-50 pointer-events-none' : 'opacity-100'
