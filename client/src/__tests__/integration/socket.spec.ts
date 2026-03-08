@@ -9,6 +9,14 @@ import type { QuizFinished, QuizPlaying, QuizResults } from "@shared/game/quiz";
 import router from "@/router";
 import { joinRoom } from "@/services/socket";
 
+// only to silence error console.log from reconnectGame()
+vi.mock("@/services/api", () => ({
+    api: {
+        post: vi.fn().mockRejectedValue({ status: 404 }),
+        get: vi.fn().mockRejectedValue({ status: 404 }),
+    },
+}));
+
 describe("socket events", () => {
     beforeEach(() => {
         // reset state before each test
