@@ -45,7 +45,7 @@ app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 
 app.use(
     session({
-        cookie: { maxAge: EightHours },
+        cookie: { maxAge: EightHours, httpOnly: true, sameSite: "lax" },
         store: new MemoryStore({ checkPeriod: EightHours }),
         secret: process.env.SESSION_SECRET || "test-secret",
         resave: false,
