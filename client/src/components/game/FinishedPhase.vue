@@ -83,9 +83,13 @@ async function playAgain() {
                 class="flex flex-col items-center gap-1 transition-all duration-700 ease-out"
                 :class="podiumCount >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
             >
-                <i class="pi pi-trophy text-xl text-yellow-400"></i>
-                <span class="font-bold text-gray-100 text-xl"> {{ rankedPlayers[0]?.name }}</span>
-                <span class="font-semibold text-amber-400 text-lg">{{
+                <i class="pi pi-trophy text-4xl! text-yellow-400"></i>
+                <span
+                    class="font-bold text-gray-100 text-2xl bg-yellow-400/50 rounded-full px-10 py-0.5"
+                >
+                    {{ rankedPlayers[0]?.name }}</span
+                >
+                <span class="font-semibold text-amber-400 text-xl">{{
                     rankedPlayers[0]?.score
                 }}</span>
             </div>
@@ -101,27 +105,31 @@ async function playAgain() {
                         podiumCount >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     "
                 >
-                    <i class="pi pi-trophy text-lg text-gray-300"></i>
-                    <span class="font-bold text-gray-100 text-lg">
+                    <i class="pi pi-trophy text-2xl! text-gray-300"></i>
+                    <span
+                        class="font-bold text-gray-100 text-xl bg-gray-300/50 rounded-full px-4 py-0.5"
+                    >
                         {{ rankedPlayers[1]?.name }}</span
                     >
-                    <span class="font-semibold text-amber-400 text-m">{{
+                    <span class="font-semibold text-amber-400 text-lg">{{
                         rankedPlayers[1]?.score
                     }}</span>
                 </div>
 
                 <div
                     v-if="rankedPlayers.length >= 3"
-                    class="flex flex-col items-center gap-1 w-28 transition-all duration-700 ease-out"
+                    class="flex flex-col items-center gap-1 w-28 transition-all duration-700 ease-out mt-2"
                     :class="
                         podiumCount >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     "
                 >
-                    <i class="pi pi-trophy text-m text-amber-600"></i>
-                    <span class="font-bold text-gray-100 text-m">
+                    <i class="pi pi-trophy text-xl! text-amber-600"></i>
+                    <span
+                        class="font-bold text-gray-100 text-lg bg-amber-600/50 rounded-full px-2 py-0.5"
+                    >
                         {{ rankedPlayers[2]?.name }}</span
                     >
-                    <span class="font-semibold text-amber-400 text-sm">{{
+                    <span class="font-semibold text-amber-400 text-base">{{
                         rankedPlayers[2]?.score
                     }}</span>
                 </div>
@@ -129,19 +137,21 @@ async function playAgain() {
         </div>
 
         <!-- palyers 4th and lower -->
-        <div class="flex flex-wrap justify-center gap-3 pt-2 mx-auto max-w-2xl">
-            <div
-                v-for="(player, index) in rankedPlayers.slice(3)"
-                :key="player.id"
-                class="flex items-center gap-1.5 transition-all duration-500 ease-out"
-                :class="isVisible(index) ? 'opacity-100 scale-100' : 'opacity-0 scale-75'"
-            >
-                <span class="text-lg text-gray-100 w-5 text-right">{{ index + 4 }}.</span>
-                <span class="text-lg text-gray-100">{{ player.name }}</span>
-                <span
-                    class="text-base font-semibold text-amber-400 bg-amber-400/10 rounded-full px-2 py-0.5"
-                    >{{ player.score }}
-                </span>
+        <div class="min-h-0 flex justify-center w-full overflow-y-auto">
+            <div class="flex flex-wrap justify-center gap-x-1.5 gap-y-2.5 pt-2 max-w-3xl">
+                <div
+                    v-for="(player, index) in rankedPlayers.slice(3)"
+                    :key="player.id"
+                    class="flex items-center gap-0.5 px-1 py-1 w-40 md:w-48 rounded-full bg-white/5 transition-all duration-500 ease-out"
+                    :class="isVisible(index) ? 'opacity-100 scale-100' : 'opacity-0 scale-75'"
+                >
+                    <span class="text-sm text-gray-100 w-5 text-right">{{ index + 4 }}.</span>
+                    <span class="text-base text-gray-100 truncate">{{ player.name }}</span>
+                    <span
+                        class="text-sm font-semibold text-amber-400 bg-amber-400/10 rounded-full px-2 py-0.5 shrink-0"
+                        >{{ player.score }}
+                    </span>
+                </div>
             </div>
         </div>
 
