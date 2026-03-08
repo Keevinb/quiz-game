@@ -49,6 +49,12 @@ const playersNotAnswered = computed(() => {
     );
 });
 
+const answerProgress = computed(() => {
+    const total = props.state.players.filter((p) => p.status === PlayerStatus.Playing).length;
+    const answered = answeredPlayers.value.size;
+    return total > 0 ? Math.round((answered / total) * 100) : 0;
+});
+
 async function onSubmit(answer: number) {
     const code = route.params.code;
     await api.post(`/game/submit-answer/${code}`, { answer } as SubmitRequest);
@@ -92,17 +98,35 @@ async function onSubmit(answer: number) {
 
         <!-- after answering, show which players are slow -->
         <template v-else>
-            <div class="flex-1 flex flex-col w-full items-center justify-center">
+            <div class="flex-1 flex items-center justify-center">
+                <ProgressBar
+                    :value="answerProgress"
+                    :show-value="false"
+                    class="w-full max-w-lg h-3 rounded-full"
+                />
+            </div>
+
+            <div class="flex-2 flex flex-col w-full items-center">
                 <h2 class="text-lg font-bold text-center text-gray-200">Waiting for</h2>
 
-                <div class="flex flex-wrap gap-2 justify-center">
-                    <span
+                <div class="flex flex-wrap gap-2 justify-center mt-3">
+                    <div
                         v-for="player in playersNotAnswered"
                         :key="player.id"
-                        class="px-3 py-1.5 text-sm"
+                        class="flex flex-col items-center gap-1"
                     >
-                        {{ player.name }}
-                    </span>
+                        <span
+                            class="px-2 py-1 text-sm min-w-25 text-center bg-white/5 text-gray-200 rounded-full overflow-hidden"
+                        >
+                            {{ player.name }}
+
+                            <ProgressBar
+                                mode="indeterminate"
+                                class="w-full rounded-full"
+                                style="height: 1px"
+                            />
+                        </span>
+                    </div>
                 </div>
             </div>
         </template>

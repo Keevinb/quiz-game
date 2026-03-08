@@ -34,6 +34,7 @@ declare module 'vue' {
     NameDialog: typeof import('./src/components/NameDialog.vue')['default']
     PlayerList: typeof import('./src/components/lobby/PlayerList.vue')['default']
     PlayingPhase: typeof import('./src/components/game/PlayingPhase.vue')['default']
+    ProgressBar: typeof import('primevue/progressbar')['default']
     QRCode: typeof import('./src/components/lobby/QRCode.vue')['default']
     ResultsPhase: typeof import('./src/components/game/ResultsPhase.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
