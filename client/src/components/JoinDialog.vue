@@ -13,7 +13,7 @@ const isCodeValid = computed(() => {
 });
 
 const isPlayerNameValid = computed(() => {
-    return playerName.value.trim().length > 0;
+    return playerName.value.trim().length > 0 && playerName.value.length <= 10;
 });
 
 const canJoin = computed(() => {
@@ -38,40 +38,28 @@ function handleEnter(event: KeyboardEvent) {
         <span class="text-surface-500 dark:text-surface-400 block mb-8"
             >Enter your name and code to join a game</span
         >
-        <!-- TODO: show user feedback on wrong input -->
         <div class="flex items-center gap-4 mb-4" @keypress="handleEnter">
             <InputText
                 id="playername"
                 v-model="playerName"
                 class="flex-auto"
                 autocomplete="off"
-                placeholder="player name"
-                :invalid="playerName.length > 0 && !isPlayerNameValid"
+                placeholder="Player Name"
+                :invalid="!isPlayerNameValid"
             />
         </div>
         <div class="flex items-center gap-4 mb-2" @keypress="handleEnter">
-            <div
-                class="rounded-md border transition-colors border-(--p-inputtext-border-color) hover:border-(--p-inputtext-hover-border-color) w-full flex focus-within:border-primary focus-within:hover:border-primary shadow-(--p-inputtext-shadow)"
-            >
-                <!-- TODO: show user feedback on wrong input -->
-                <InputText
-                    id="code"
-                    v-model="code"
-                    class="flex-auto"
-                    autocomplete="off"
-                    placeholder="Game code"
-                    inputmode="numeric"
-                    :minlength="CODE_LENGTH"
-                    :maxlength="CODE_LENGTH"
-                    :invalid="code.length > 0 && !isCodeValid"
-                    style="
-                        border: none;
-                        box-shadow: none;
-                        border-top-right-radius: 0;
-                        border-bottom-right-radius: 0;
-                    "
-                />
-            </div>
+            <InputText
+                id="code"
+                v-model="code"
+                class="flex-auto"
+                autocomplete="off"
+                placeholder="Game Code"
+                inputmode="numeric"
+                :minlength="CODE_LENGTH"
+                :maxlength="CODE_LENGTH"
+                :invalid="code.length > 0 && !isCodeValid"
+            />
         </div>
         <template #footer>
             <Button label="Cancel" text severity="secondary" @click="visible = false" />
