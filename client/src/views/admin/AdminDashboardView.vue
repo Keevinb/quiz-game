@@ -90,7 +90,7 @@ const confirmDelete = (id: number) => {
 <template>
     <div>
         <div class="w-3/4 flex flex-col justify-center mx-auto">
-            <div class="flex flex-col items-center justify-center text-9xl font-bold">
+            <div class="flex flex-col items-center justify-center text-2xl font-bold">
                 Admin View
             </div>
             <div class="flex">

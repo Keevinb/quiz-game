@@ -22,6 +22,7 @@ function handleEnter(event: KeyboardEvent) {
     <Dialog v-model:visible="visible">
         <span class="block mb-8"> Enter your name </span>
         <div class="flex items-center gap-4 mb-4">
+            <!-- TODO: show user feedback on wrong input -->
             <InputText
                 v-model="playerName"
                 class="flex-auto"
