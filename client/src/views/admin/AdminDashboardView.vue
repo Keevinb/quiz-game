@@ -90,11 +90,7 @@ const confirmDelete = (id: number) => {
 <template>
     <div class="flex">
         <div class="w-3/4 flex flex-col justify-center mx-auto">
-<<<<<<< Updated upstream
-            <div class="flex flex-col items-center justify-center text-2xl font-bold">
-=======
-            <h1 class="flex flex-col items-center justify-center text-2xl font-bold ">
->>>>>>> Stashed changes
+            <h1 class="flex flex-col items-center justify-center text-2xl font-bold">
                 Admin View
             </h1>
             <h2 class="flex text-center justify-center pb-3.5">
