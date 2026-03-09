@@ -20,7 +20,7 @@ defineExpose({
 </script>
 
 <template>
-    <div class="flex flex-col items-center gap-4 w-full">
+    <div class="flex flex-col items-center gap-4 w-full" style="touch-action: manipulation;">
         <div class="relative w-full">
             <input
                 id="labels-range-input"

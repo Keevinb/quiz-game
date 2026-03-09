@@ -34,7 +34,7 @@ function decTime() {
 </script>
 
 <template>
-    <div class="flex justify-center items-center gap-10 max-w-md">
+    <div class="flex justify-center items-center gap-10 max-w-md" style="touch-action: manipulation;">
         <div class="flex flex-col items-center">
             <i class="pi pi-question-circle text-xl! text-violet-400"></i>
             <div class="flex items-center gap-2">
