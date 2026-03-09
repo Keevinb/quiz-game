@@ -9,24 +9,41 @@ const clicked = ref(false);
 const baseURL = window.location.origin;
 const joinURL = baseURL + "/join/" + props.code;
 
-// TODO: make alternative that works over HTTP
 function copyCode() {
-    navigator.clipboard
-        .writeText(joinURL)
-        .then(() => {
+    try {
+        const textArea = document.createElement("textarea");
+        textArea.value = joinURL;
+
+        textArea.style.position = "absolute";
+        textArea.style.top = "-999999px";
+        textArea.style.left = "-999999px";
+
+        document.body.appendChild(textArea);
+
+        textArea.focus();
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+
+        // Is deprecated, but works fine :D
+        const successful = document.execCommand("copy");
+
+        document.body.removeChild(textArea);
+
+        if (successful) {
             copied.value = true;
             clicked.value = true;
             setTimeout(() => (copied.value = false), 3000);
             setTimeout(() => (clicked.value = false), 150);
-        })
-        .catch(
-            () =>
-                (toastEvent.value = {
-                    severity: "warn",
-                    summary: "Warning",
-                    detail: "Failed to copy code",
-                }),
-        );
+        } else {
+            throw new Error("execCommand failed");
+        }
+    } catch {
+        toastEvent.value = {
+            severity: "warn",
+            summary: "Warning",
+            detail: "Failed to copy code",
+        };
+    }
 }
 </script>
 
