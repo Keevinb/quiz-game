@@ -98,7 +98,7 @@ async function handleNameSubmit(name: string) {
             class="w-[90dvw] max-w-125 lg:max-w-170"
             contentClass="flex items-center justify-center p-0 overflow-hidden "
         >
-            <div class="aspect-square w-full m-4 border-2 rounded-2xl bg-white">
+            <div class="aspect-square w-full m-4 border-2 rounded-2xl bg-white overflow-hidden">
                 <QRCode :value="joinURL" />
             </div>
         </Dialog>
