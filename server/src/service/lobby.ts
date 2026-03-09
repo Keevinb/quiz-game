@@ -100,14 +100,9 @@ export class LobbyService {
         if (!isPlayer && !isHost) {
             throw new HttpError("Player not in lobby", 403);
         }
-        if (game.phase === GamePhase.Playing || game.phase === GamePhase.RoundResult) {
-            throw new HttpError("Game has already started", 403);
-        } else if (game.phase === GamePhase.Finished){
-            throw new HttpError("Game is finished", 403);
-        }
 
         const clientState = StateMapper.toClientState(game);
-        
+
         return { clientState, isHost, isHostPlayer };
     }
 

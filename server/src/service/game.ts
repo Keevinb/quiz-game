@@ -93,11 +93,6 @@ export class GameService {
         if (!isPlayer && !isHost) {
             throw new HttpError("Player not in game", 403);
         }
-        if (game.phase === GamePhase.Lobby) {
-            throw new HttpError("Game has not started", 403);
-        } else if (game.phase === GamePhase.Finished) {
-            throw new HttpError("Game is finished", 403);
-        }
 
         const clientState = StateMapper.toClientState(game);
         const hasAnswered = game.modeState.rounds[game.currentRoundIndex]!.answers.has(playerId);
