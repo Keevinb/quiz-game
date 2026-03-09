@@ -61,6 +61,18 @@ config.global.stubs = {
         props: ["options"],
     },
     Message: {
-        template:'<p id="message"><slot /></p>'
-    }
+        template: '<p id="message"><slot /></p>',
+    },
+    Accordion: {
+        template: "<div><slot /></div>",
+    },
+    AccordionPanel: {
+        template: "<div><slot /></div>",
+    },
+    AccordionHeader: {
+        template: "<button><slot /></button>",
+    },
+    AccordionContent: {
+        template: "<div><slot /></div>",
+    },
 };
