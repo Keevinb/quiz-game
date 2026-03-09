@@ -40,11 +40,30 @@ describe("AdminLoginView.vue", () => {
         await wrapper.find("input#username").setValue("admin");
         await wrapper.find("input#password").setValue("password");
 
-        expect(wrapper.text()).not.toContain("Username is required.");
-        expect(wrapper.text()).not.toContain("Password is required.");
-
         const button = wrapper.find("button");
         await button.trigger("click");
+
+        expect(wrapper.text()).not.toContain("Username is required.");
+        expect(wrapper.text()).not.toContain("Password is required.");
+        // Verify API was called
+        expect(api.post).toHaveBeenCalledWith("/admin/login", {
+            username: "admin",
+            password: "password",
+        });
+
+        expect(router.push).toHaveBeenCalled();
+    });
+    it("Pressing enter on keyboard automatically submits the form", async () => {
+        // Mock successful 204 response
+        (api.post as Mock).mockResolvedValue({ status: 204 });
+
+        const wrapper = mount(AdminLoginView);
+        wrapper.find("input#username").setValue("admin");
+        wrapper.find("input#password").setValue("password");
+        await wrapper.find("input#password").trigger("keypress", { key: "Enter" });
+
+        expect(wrapper.text()).not.toContain("Username is required.");
+        expect(wrapper.text()).not.toContain("Password is required.");
 
         // Verify API was called
         expect(api.post).toHaveBeenCalledWith("/admin/login", {

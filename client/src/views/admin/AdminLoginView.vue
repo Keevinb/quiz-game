@@ -3,22 +3,6 @@ import { ref, watch } from "vue";
 import router from "@/router";
 import { api } from "@/services/api";
 
-const vibratingAnimation = {
-    keyframes: [
-        { transform: "translateX(0px)" },
-        { transform: "translateX(-10px)" },
-        { transform: "translateX(10px)" },
-        { transform: "translateX(-10px)" },
-        { transform: "translateX(10px)" },
-        { transform: "translateX(0px)" },
-    ],
-    options: {
-        duration: 300,
-        iterations: 1,
-        easing: "ease-in-out",
-    },
-};
-
 const username = ref("");
 const emptyUsername = ref(false);
 const password = ref("");
@@ -27,25 +11,13 @@ const invalidCredentials = ref(false);
 
 function EmptyInput(): boolean {
     if (username.value === "" && password.value === "") {
-        document
-            .getElementById("username")
-            ?.animate(vibratingAnimation.keyframes, vibratingAnimation.options);
-        document
-            .getElementById("password")
-            ?.animate(vibratingAnimation.keyframes, vibratingAnimation.options);
         emptyPassword.value = true;
         emptyUsername.value = true;
         return true;
     } else if (username.value === "") {
-        document
-            .getElementById("username")
-            ?.animate(vibratingAnimation.keyframes, vibratingAnimation.options);
         emptyUsername.value = true;
         return true;
     } else if (password.value === "") {
-        document
-            .getElementById("password")
-            ?.animate(vibratingAnimation.keyframes, vibratingAnimation.options);
         emptyPassword.value = true;
         return true;
     } else {
