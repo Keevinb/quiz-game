@@ -6,6 +6,10 @@ const props = defineProps<{ question?: Question; edit: boolean }>();
 
 const visible = defineModel<boolean>("visible");
 
+const questionsInvalid = ref(false);
+const answersInvalid = ref(false);
+const difficultyInvalid = ref(false);
+
 watch(visible, (val) => {
     if (val) {
         if (props.edit && props.question) {
@@ -35,13 +39,12 @@ const emit = defineEmits<{
 }>();
 
 function submit() {
-    if (
-        form.value.text.length <= 5 ||
-        form.value.answer < 0 ||
-        form.value.answer > 100 ||
-        !form.value.difficulty
-    )
-        return; // TODO: show user what went wrong here
+    if (form.value.text.length <= 5 || form.value.answer == undefined || form.value.answer < 0 || form.value.answer > 100 || !form.value.difficulty) {
+        questionsInvalid.value = form.value.text.length <= 5;
+        answersInvalid.value = form.value.answer == undefined || form.value.answer < 0 || form.value.answer > 100;
+        difficultyInvalid.value = !form.value.difficulty;
+        return;
+    }
     if (props.edit) {
         saveChanges();
     } else {
@@ -70,7 +73,7 @@ function addNewQuestion() {
 </script>
 
 <template>
-    <Dialog v-model:visible="visible">
+    <Dialog v-model:visible="visible" class="w-[50%]">
         <template #header>
             <div class="inline-flex items-center justify-center gap-2">
                 <span class="font-bold whitespace-nowrap">{{
@@ -78,36 +81,53 @@ function addNewQuestion() {
                 }}</span>
             </div>
         </template>
-        <div class="flex items-center gap-4 mb-2">
-            <label for="text" class="font-semibold w-24">Question</label>
+        <div class="flex flex-col gap-y-4">
+
+        
+        <IftaLabel>
             <Textarea
                 v-model="form.text"
                 required
                 rows="4"
                 id="text"
-                class="flex-auto"
+                class="w-full"
                 autocomplete="off"
+                :invalid="questionsInvalid"
             />
-        </div>
-        <div class="flex items-center gap-4 mb-2">
-            <label for="answer" class="font-semibold w-24">Answer</label>
+            <label for="text" class="font-semibold w-24">Question</label>
+            <Message v-if="questionsInvalid" severity="error" variant="simple" size="small"
+                >Question length must be longer than 4 characters</Message
+            >
+        </IftaLabel>
+        <IftaLabel>
             <InputNumber
                 v-model="form.answer"
                 required
                 :min="0"
                 :max="100"
                 id="answer"
-                class="flex-auto"
                 autocomplete="off"
+                :invalid="answersInvalid"
+                class="w-full"
             />
-        </div>
-        <div class="flex items-center gap-4 mb-2">
-            <label for="difficulty" class="font-semibold w-24">Difficulty</label>
+            <label for="answer">Answer</label>
+            <Message v-if="answersInvalid" severity="error" variant="simple" size="small"
+                >Answer is required</Message
+            >
+        </IftaLabel>
+        <IftaLabel>
             <Select
+                id="difficulty"
                 v-model="form.difficulty"
-                required
                 :options="Object.values(Difficulty)"
-            ></Select>
+                :invalid="difficultyInvalid"
+                class="w-full"
+            />
+            <label for="difficulty">Difficulty</label>
+            <Message v-if="difficultyInvalid" severity="error" variant="simple" size="small"
+                >Difficulty is required</Message
+            >
+        </IftaLabel>
         </div>
         <template #footer>
             <Button label="Cancel" text severity="secondary" @click="visible = false" />

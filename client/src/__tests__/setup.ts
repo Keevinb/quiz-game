@@ -60,4 +60,7 @@ config.global.stubs = {
         template: '<div id="listbox"><slot name="option" v-for="q in options" :option="q" /></div>',
         props: ["options"],
     },
+    Message: {
+        template:'<p id="message"><slot /></p>'
+    }
 };

@@ -147,12 +147,18 @@ describe("AdminQuestionDialog.vue", () => {
         const saveButton = buttons.find((b) => b.text() === "Save");
         await saveButton?.trigger("click");
 
+        // Correct error message becomes visible
+        const errorMessage = wrapper.find("p#message");
+        expect(errorMessage.exists()).toBe(true);
+        expect(errorMessage.text()).toContain("Question length must be longer than 4 characters");
+        expect(errorMessage.text()).not.toContain("Answer is required");
+        expect(errorMessage.text()).not.toContain("Difficulty is required");
         //No emits because theres no question text.
         expect(wrapper.emitted("saveChanges")).toBeUndefined();
         expect(wrapper.emitted("addQuestion")).toBeUndefined();
     });
 
-    it("Tries to save a question without a question text", async () => {
+    it("Tries to save a question with negative input-number", async () => {
         const wrapper = mount(AdminQuestionDialog, {
             props: {
                 edit: false,
@@ -164,11 +170,45 @@ describe("AdminQuestionDialog.vue", () => {
         const answerElement = wrapper.find<HTMLInputElement>('input[type="number"]');
         answerElement.setValue(-1);
         await wrapper.vm.$nextTick();
-
         const buttons = wrapper.findAll("button");
         const saveButton = buttons.find((b) => b.text() === "Save");
         await saveButton?.trigger("click");
 
+        // Error message becomes visible
+        const errorMessage = wrapper.find("p#message");
+        expect(errorMessage.exists()).toBe(true);
+        expect(errorMessage.text()).toContain("Answer is required");
+        expect(errorMessage.text()).not.toContain("Difficulty is required");
+        expect(errorMessage.text()).not.toContain("Question length must be longer than 4 characters");
+        //No emits because answer is below 0.
+        expect(wrapper.emitted("saveChanges")).toBeUndefined();
+        expect(wrapper.emitted("addQuestion")).toBeUndefined();
+    });
+    it("Tries to save a questions without difficulty", async () => {
+        const wrapper = mount(AdminQuestionDialog, {
+            props: {
+                edit: false,
+                visible: true,
+            },
+        });
+        const questionElement = wrapper.find("textarea");
+        questionElement.setValue("New question");
+        const answerElement = wrapper.find<HTMLInputElement>('input[type="number"]');
+        answerElement.setValue(1);
+        const difficultyElement = wrapper.find("select");
+        difficultyElement.setValue("");
+
+        await wrapper.vm.$nextTick();
+        const buttons = wrapper.findAll("button");
+        const saveButton = buttons.find((b) => b.text() === "Save");
+        await saveButton?.trigger("click");
+
+        // Error message becomes visible
+        const errorMessage = wrapper.find("p#message");
+        expect(errorMessage.exists()).toBe(true);
+        expect(errorMessage.text()).toContain("Difficulty is required");
+        expect(errorMessage.text()).not.toContain("Question length must be longer than 4 characters");
+        expect(errorMessage.text()).not.toContain("Answer is required");
         //No emits because answer is below 0.
         expect(wrapper.emitted("saveChanges")).toBeUndefined();
         expect(wrapper.emitted("addQuestion")).toBeUndefined();
