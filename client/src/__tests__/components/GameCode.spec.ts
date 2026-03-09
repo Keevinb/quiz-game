@@ -7,11 +7,7 @@ describe("GameCode.vue", () => {
     // Mocking the clipboard
     beforeEach(() => {
         vi.useFakeTimers();
-        Object.assign(navigator, {
-            clipboard: {
-                writeText: vi.fn().mockImplementation(() => Promise.resolve()),
-            },
-        });
+        document.execCommand = vi.fn().mockReturnValue(true);
     });
 
     it("renders the code correctly", () => {
@@ -26,10 +22,7 @@ describe("GameCode.vue", () => {
 
         await wrapper.find("span").trigger("click");
 
-        // Verify clipboard API was called
-        expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
-            window.location.origin + `/join/${code}`,
-        );
+        expect(document.execCommand).toHaveBeenCalledWith("copy");
     });
 
     it("shows check icon after copying", async () => {
@@ -58,7 +51,7 @@ describe("GameCode.vue", () => {
     // Error path
     it("shows toast if copying fails", async () => {
         // Mock a failure
-        navigator.clipboard.writeText = vi.fn().mockRejectedValue(new Error());
+        document.execCommand = vi.fn().mockReturnValue(false);
 
         const wrapper = mount(GameCode, { props: { code: "1234" } });
         await wrapper.find("span").trigger("click");
