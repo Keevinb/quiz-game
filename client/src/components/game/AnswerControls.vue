@@ -20,8 +20,14 @@ defineExpose({
 </script>
 
 <template>
-    <div class="flex flex-col items-center gap-4 w-full" style="touch-action: manipulation;">
-        <div class="relative w-full">
+    <div class="flex flex-col items-center gap-4 w-full touch-manipulation">
+
+        <div class="flex items-center gap-4">
+            <Button icon="pi pi-minus" severity="secondary" rounded @click="decAnswer" />
+            <span class="text-4xl font-bold min-w-16 text-center"> {{ answer }}</span>
+            <Button icon="pi pi-plus" severity="secondary" rounded @click="incAnswer" />
+        </div>
+        <div class="relative w-full pb-4">
             <input
                 id="labels-range-input"
                 type="range"
@@ -31,12 +37,6 @@ defineExpose({
                 class="w-full h-2 bg-emerald-400 rounded-full appearance-none cursor-pointer"
             />
         </div>
-        <div class="flex items-center gap-4">
-            <Button icon="pi pi-minus" severity="secondary" rounded @click="decAnswer" />
-            <span class="text-4xl font-bold min-w-16 text-center"> {{ answer }}</span>
-            <Button icon="pi pi-plus" severity="secondary" rounded @click="incAnswer" />
-        </div>
-
         <Button
             label="Lock in answer"
             severity="success"
