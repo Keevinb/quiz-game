@@ -81,7 +81,7 @@ async function playAgain() {
     } catch {
         // allow navigation via play again button
         isLeaving.value = true;
-        router.push(`/lobby/${code}`);
+        router.push("/");
         setTimeout(() => {
             isLeaving.value = false;
         }, 200);
