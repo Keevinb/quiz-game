@@ -126,7 +126,6 @@ const confirmDelete = (id: number) => {
                 <i class="pi pi-plus"></i>
             </div>
         </div>
-        <ConfirmDialog />
 
         <AdminQuestionDialog
             v-model:visible="showAddDialog"

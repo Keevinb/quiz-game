@@ -69,7 +69,10 @@ gameRouter.post(
     "/rejoin-lobby/:code",
     requirePlayer,
     asyncHandler(
-        async (req: Request<{ code: string }>, res: Response<RejoinLobbyResponse | ErrorResponse>) => {
+        async (
+            req: Request<{ code: string }>,
+            res: Response<RejoinLobbyResponse | ErrorResponse>,
+        ) => {
             const code = req.params.code;
             const playerId = req.session.playerId!;
             const { clientState, isHost, isHostPlayer } = lobbyService.rejoinLobby(code, playerId);
@@ -82,11 +85,22 @@ gameRouter.post(
     "/rejoin-game/:code",
     requirePlayer,
     asyncHandler(
-        async (req: Request<{ code: string }>, res: Response<RejoinGameResponse | ErrorResponse>) => {
+        async (
+            req: Request<{ code: string }>,
+            res: Response<RejoinGameResponse | ErrorResponse>,
+        ) => {
             const code = req.params.code;
             const playerId = req.session.playerId!;
-            const { clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers} = gameService.rejoinGame(code, playerId);
-            res.status(200).send({ playerId, clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers});
+            const { clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers } =
+                gameService.rejoinGame(code, playerId);
+            res.status(200).send({
+                playerId,
+                clientState,
+                isHost,
+                isHostPlayer,
+                hasAnswered,
+                answeredPlayers,
+            });
         },
     ),
 );
@@ -191,6 +205,19 @@ gameRouter.post(
         const name = req.body.name;
 
         lobbyService.hostPlayer(code, hostId, name);
+
+        res.status(204).send();
+    }),
+);
+
+gameRouter.post(
+    "/leave/:code",
+    requirePlayer,
+    asyncHandler((req: Request<{ code: string }>, res: Response) => {
+        const code = req.params.code;
+        const playerId = req.session.playerId!;
+
+        lobbyService.leaveLobby(code, playerId);
 
         res.status(204).send();
     }),

@@ -8,6 +8,8 @@ import type { SettingsRequest } from "@shared/game/api";
 import QRCode from "@/components/lobby/QRCode.vue";
 import { ref } from "vue";
 import { useIsMobile } from "@/composables/isMobile";
+import { isLeaving, useLeaveGame } from "@/composables/leaveGame";
+import { onBeforeRouteLeave } from "vue-router";
 
 const code = gameState.value.code;
 const QRCodeClicked = ref(false);
@@ -16,6 +18,23 @@ const isMobile = useIsMobile();
 
 const baseURL = window.location.origin;
 const joinURL = baseURL + "/join/" + code;
+
+const leaveGame = useLeaveGame();
+
+onBeforeRouteLeave((to, _from, next) => {
+    if (isLeaving.value) {
+        next();
+        return;
+    }
+
+    if (to.path.startsWith("/game/")) {
+        next();
+        return;
+    }
+
+    next(false);
+    leaveGame();
+});
 
 function startGame() {
     api.post(`/game/start/${code}`);
@@ -88,7 +107,16 @@ async function handleNameSubmit(name: string) {
 
         <PlayerList :players="gameState.players" class="flex-1 min-h-0 overflow-y-auto" />
 
-        <Button v-if="isHost" @click="startGame" class="mb-20 w-full max-w-xs">Start Game</Button>
+        <div class="flex flex-col w-full mb-20 items-center">
+            <Button v-if="isHost" @click="startGame" class="w-full max-w-xs">Start Game</Button>
+            <Button
+                @click="leaveGame()"
+                label="Leave"
+                severity="danger"
+                class="w-full max-w-32 mt-5"
+            />
+        </div>
+        <ConfirmDialog />
 
         <Dialog
             v-model:visible="QRCodeClicked"

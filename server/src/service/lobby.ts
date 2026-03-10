@@ -149,6 +149,30 @@ export class LobbyService {
         }
     }
 
+    leaveLobby(code: string, playerId: string): void {
+        const game = this.getGameOrThrow(code);
+
+        if (!game.players.has(playerId) && game.hostId !== playerId) {
+            throw new HttpError("Player not in game", 404);
+        }
+
+        game.players.delete(playerId);
+        this.broadcaster.leaveRoom(code, playerId);
+        this.broadcaster.sendToRoom(code, "player-left", playerId);
+
+        if (game.hostId === playerId) {
+            const remaining = [...game.players.values()];
+            if (remaining.length > 0) {
+                game.hostId = remaining[0]!.id;
+
+                this.broadcaster.sendToRoom(code, "new-host", game.hostId);
+            } else {
+                this.broadcaster.cleanUpRoom(code);
+                this.gameManager.delete(code);
+            }
+        }
+    }
+
     private getGameOrThrow(code: string): Game {
         const game = this.gameManager.get(code);
         if (!game) throw new HttpError("Game code does not exist", 404);

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isLeaving, useLeaveGame } from "@/composables/leaveGame";
 import { api } from "@/services/api";
 import { gameState } from "@/stores/state";
 import { PlayerStatus } from "@shared/game/model";
@@ -10,6 +11,8 @@ const props = defineProps<{ state: QuizFinished }>();
 
 const route = useRoute();
 const router = useRouter();
+
+const leaveGame = useLeaveGame();
 
 // sort players from highest to lowest score, lowest score = winner
 const rankedPlayers = computed(() => {
@@ -68,10 +71,25 @@ async function playAgain() {
     try {
         await api.post(`/game/play-again/${code}`);
         gameState.value.currentRoundIndex = 0;
+
+        // allow navigation via play again button
+        isLeaving.value = true;
         router.push(`/lobby/${code}`);
+        setTimeout(() => {
+            isLeaving.value = false;
+        }, 200);
     } catch {
-        router.push("/");
+        // allow navigation via play again button
+        isLeaving.value = true;
+        router.push(`/lobby/${code}`);
+        setTimeout(() => {
+            isLeaving.value = false;
+        }, 200);
     }
+}
+
+function home() {
+    leaveGame({ skipConfirm: true });
 }
 </script>
 
@@ -158,8 +176,8 @@ async function playAgain() {
             </div>
         </div>
 
-        <!-- play again button that takes players back to lobby -->
-        <div class="flex flex-1 w-full items-center justify-center">
+        <!-- play again button that takes players back to lobby and home button -->
+        <div class="flex flex-col flex-1 w-full items-center justify-center">
             <Transition name="fade">
                 <Button
                     v-if="showButton"
@@ -167,6 +185,15 @@ async function playAgain() {
                     severity="success"
                     class="w-full max-w-xs"
                     @click="playAgain"
+                />
+            </Transition>
+            <Transition>
+                <Button
+                    v-if="showButton"
+                    label="Home"
+                    severity="info"
+                    class="w-full max-w-40 mt-5"
+                    @click="home"
                 />
             </Transition>
         </div>

@@ -18,6 +18,7 @@ watch(toastEvent, (event) => {
         }"
     />
     <RouterView class="h-screen" />
+    <ConfirmDialog />
 </template>
 
 <style scoped></style>

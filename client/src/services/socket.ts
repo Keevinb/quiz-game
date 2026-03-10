@@ -1,7 +1,14 @@
 import { io, Socket } from "socket.io-client";
 import type { ServerEvents, ClientEvents } from "@shared/events";
 import { GameMode, GamePhase } from "@shared/game/model";
-import { answeredPlayers, connected, gameState } from "@/stores/state";
+import {
+    answeredPlayers,
+    connected,
+    gameState,
+    isHost,
+    isHostPlayer,
+    yourPlayerId,
+} from "@/stores/state";
 import router from "@/router";
 
 const URL = import.meta.env.VITE_SERVER_URL;
@@ -104,4 +111,11 @@ socket.on("game-finished", (players) => {
 
 socket.on("player-answered", (playerId) => {
     answeredPlayers.value = new Set([...answeredPlayers.value, playerId]);
+});
+
+socket.on("new-host", (playerId) => {
+    if (yourPlayerId.value === playerId) {
+        isHost.value = true;
+        isHostPlayer.value = true;
+    }
 });
