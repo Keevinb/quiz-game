@@ -41,7 +41,7 @@ describe("PlayingPhase.vue", () => {
     const mockState = {
         endsAt: futureTime,
         currentRoundIndex: 0,
-        currentQuestion: "What is the capital of France?",
+        currentQuestion: "How many yadayada",
         players: [
             { id: "1", name: "Me", score: 0, status: PlayerStatus.Playing },
             { id: "2", name: "Opponent", score: 50, status: PlayerStatus.Playing },
@@ -49,7 +49,7 @@ describe("PlayingPhase.vue", () => {
         settings: { roundCount: 10, roundDurationSeconds: 30 },
         phase: GamePhase.Playing as const,
         mode: GameMode.Quiz,
-        code: "GAME123",
+        code: "1234",
     };
 
     beforeEach(() => {
@@ -65,7 +65,7 @@ describe("PlayingPhase.vue", () => {
     it("renders the question and timer correctly", () => {
         const wrapper = mount(PlayingPhase, { props: { state: mockState } });
 
-        expect(wrapper.text()).toContain("What is the capital of France?");
+        expect(wrapper.text()).toContain("How many yadayada");
         expect(wrapper.text()).toContain("1/10"); // Round display
         expect(wrapper.text()).toContain("30"); // Initial seconds left
     });

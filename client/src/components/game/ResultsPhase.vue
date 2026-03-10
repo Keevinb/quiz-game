@@ -83,6 +83,7 @@ onMounted(() => {
         <div class="flex-1 flex justify-center w-full overflow-y-auto">
             <div class="flex flex-wrap gap-x-1.5 gap-y-2.5 justify-center max-w-4xl my-auto">
                 <div
+                    id="players-answered"
                     v-for="(entry, index) in playerAnswers"
                     :key="entry.name"
                     class="flex items-center justify-center gap-0.5 px-1 py-1 transition-all duration-700 ease-out w-36 md:w-48 rounded-full bg-white/5"
