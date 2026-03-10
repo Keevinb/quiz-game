@@ -80,6 +80,7 @@ async function playAgain() {
         <!-- podium stuff for top 3 players -->
         <div class="flex flex-col items-center gap-1 pt-4">
             <div
+                id="first-place"
                 class="flex flex-col items-center gap-1 transition-all duration-700 ease-out"
                 :class="podiumCount >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
             >
@@ -100,6 +101,7 @@ async function playAgain() {
                 :class="rankedPlayers.length === 2 ? 'mt-6' : '-mt-6'"
             >
                 <div
+                    id="second-place"
                     class="flex flex-col items-center gap-1 w-28 transition-all duration-700 ease-out"
                     :class="
                         podiumCount >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -117,6 +119,7 @@ async function playAgain() {
                 </div>
 
                 <div
+                    id="third-place"
                     v-if="rankedPlayers.length >= 3"
                     class="flex flex-col items-center gap-1 w-28 transition-all duration-700 ease-out mt-2"
                     :class="
