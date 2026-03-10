@@ -39,9 +39,16 @@ const emit = defineEmits<{
 }>();
 
 function submit() {
-    if (form.value.text.length <= 5 || form.value.answer == undefined || form.value.answer < 0 || form.value.answer > 100 || !form.value.difficulty) {
-        questionsInvalid.value = form.value.text.length <= 5;
-        answersInvalid.value = form.value.answer == undefined || form.value.answer < 0 || form.value.answer > 100;
+    if (
+        form.value.text.length <= 4 ||
+        form.value.answer == undefined ||
+        form.value.answer < 0 ||
+        form.value.answer > 100 ||
+        !form.value.difficulty
+    ) {
+        questionsInvalid.value = form.value.text.length <= 4;
+        answersInvalid.value =
+            form.value.answer == undefined || form.value.answer < 0 || form.value.answer > 100;
         difficultyInvalid.value = !form.value.difficulty;
         return;
     }
@@ -82,52 +89,50 @@ function addNewQuestion() {
             </div>
         </template>
         <div class="flex flex-col gap-y-4">
-
-        
-        <IftaLabel>
-            <Textarea
-                v-model="form.text"
-                required
-                rows="4"
-                id="text"
-                class="w-full"
-                autocomplete="off"
-                :invalid="questionsInvalid"
-            />
-            <label for="text" class="font-semibold w-24">Question</label>
-            <Message v-if="questionsInvalid" severity="error" variant="simple" size="small"
-                >Question length must be longer than 4 characters</Message
-            >
-        </IftaLabel>
-        <IftaLabel>
-            <InputNumber
-                v-model="form.answer"
-                required
-                :min="0"
-                :max="100"
-                id="answer"
-                autocomplete="off"
-                :invalid="answersInvalid"
-                class="w-full"
-            />
-            <label for="answer">Answer</label>
-            <Message v-if="answersInvalid" severity="error" variant="simple" size="small"
-                >Answer is required</Message
-            >
-        </IftaLabel>
-        <IftaLabel>
-            <Select
-                id="difficulty"
-                v-model="form.difficulty"
-                :options="Object.values(Difficulty)"
-                :invalid="difficultyInvalid"
-                class="w-full"
-            />
-            <label for="difficulty">Difficulty</label>
-            <Message v-if="difficultyInvalid" severity="error" variant="simple" size="small"
-                >Difficulty is required</Message
-            >
-        </IftaLabel>
+            <IftaLabel>
+                <Textarea
+                    v-model="form.text"
+                    required
+                    rows="4"
+                    id="text"
+                    class="w-full"
+                    autocomplete="off"
+                    :invalid="questionsInvalid"
+                />
+                <label for="text" class="font-semibold w-24">Question</label>
+                <Message v-if="questionsInvalid" severity="error" variant="simple" size="small"
+                    >Question length must be longer than 4 characters</Message
+                >
+            </IftaLabel>
+            <IftaLabel>
+                <InputNumber
+                    v-model="form.answer"
+                    required
+                    :min="0"
+                    :max="100"
+                    id="answer"
+                    autocomplete="off"
+                    :invalid="answersInvalid"
+                    class="w-full"
+                />
+                <label for="answer">Answer</label>
+                <Message v-if="answersInvalid" severity="error" variant="simple" size="small"
+                    >Answer is required</Message
+                >
+            </IftaLabel>
+            <IftaLabel>
+                <Select
+                    id="difficulty"
+                    v-model="form.difficulty"
+                    :options="Object.values(Difficulty)"
+                    :invalid="difficultyInvalid"
+                    class="w-full"
+                />
+                <label for="difficulty">Difficulty</label>
+                <Message v-if="difficultyInvalid" severity="error" variant="simple" size="small"
+                    >Difficulty is required</Message
+                >
+            </IftaLabel>
         </div>
         <template #footer>
             <Button label="Cancel" text severity="secondary" @click="visible = false" />
