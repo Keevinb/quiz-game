@@ -22,4 +22,5 @@ export interface Game {
     hostId: string;
     modeState: QuizModeState;
     roundTimer?: ReturnType<typeof setTimeout>;
+    lastActivity: number; // unix timestamp
 }

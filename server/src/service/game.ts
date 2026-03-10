@@ -16,6 +16,8 @@ export class GameService {
 
         if (hostId !== game.hostId) throw new HttpError("Only host can start game", 403);
 
+        game.lastActivity = Date.now();
+
         const mode = this.modeProvider.getMode(game.modeState.mode);
         await mode.initialize(game);
         mode.startGame(game);
@@ -35,6 +37,8 @@ export class GameService {
 
         if (hostId !== game.hostId) throw new HttpError("Only host can start round", 403);
 
+        game.lastActivity = Date.now();
+
         const mode = this.modeProvider.getMode(game.modeState.mode);
         mode.startRound(game);
     }
@@ -52,6 +56,8 @@ export class GameService {
         if (!isHost && !isPlayer) {
             throw new HttpError("Player not in game", 403);
         }
+
+        game.lastActivity = Date.now();
 
         if (isHost) {
             game.phase = GamePhase.Lobby;
@@ -71,6 +77,7 @@ export class GameService {
         }
         return StateMapper.toClientState(game);
     }
+
     isHost(code: string, playerId: string): boolean {
         const game = this.getGameOrThrow(code);
         return playerId === game.hostId;

@@ -56,6 +56,7 @@ export class LobbyService {
             currentRoundIndex: 0,
             hostId,
             modeState: quizModeState,
+            lastActivity: Date.now(),
         };
         this.gameManager.create(code, game);
 
@@ -81,6 +82,8 @@ export class LobbyService {
 
         // technically the player doesn't join the websocket room until they get back their playerId and emit a register event
         this.broadcaster.sendToRoom(code, "player-joined", player);
+
+        game.lastActivity = Date.now();
 
         return { playerId, clientState };
     }
