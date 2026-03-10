@@ -48,10 +48,6 @@ export class SocketIOManager implements Broadcaster {
         this.io.to(code).emit(event, ...args);
     }
 
-    getPlayerId(socketId: string): string | undefined {
-        return this.socketToPlayer.get(socketId);
-    }
-
     cleanUpRoom(code: string): void {
         const playerIds = this.roomPlayers.get(code);
         if (!playerIds) return;

@@ -10,6 +10,4 @@ export interface Broadcaster {
         event: K,
         ...args: Parameters<ServerEvents[K]>
     ): void;
-
-    getPlayerId(socketId: string): string | undefined;
 }

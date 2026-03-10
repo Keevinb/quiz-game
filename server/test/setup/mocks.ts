@@ -6,7 +6,6 @@ export function createMockBroadcaster(overrides: Partial<Broadcaster> = {}): Bro
         leaveRoom: () => {},
         cleanUpRoom: () => {},
         sendToRoom: () => {},
-        getPlayerId: () => undefined,
         ...overrides,
     };
 }
