@@ -1,8 +1,8 @@
 import { GameMode } from "@shared/game/model.js";
 import type { Broadcaster } from "@src/broadcast/broadcaster.js";
-import type { GameModeStrategy } from "./modes/gameModeStrategy.js";
-import { QuizGameMode } from "./modes/quizMode.js";
-import type { IQuestionService } from "./questionInterface.js";
+import type { GameModeStrategy } from "./gameModeStrategy.js";
+import { QuizGameMode } from "./quizMode.js";
+import type { IQuestionService } from "../questionInterface.js";
 
 export class GameModeProvider {
     private quizMode: QuizGameMode;

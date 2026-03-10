@@ -1,7 +1,7 @@
 import { HttpError } from "@src/router/httpError.js";
 import { GamePhase, type ClientGameState } from "@shared/game/model.js";
 import type { GameManager } from "./gameManager.js";
-import type { GameModeProvider } from "./gameModeProvider.js";
+import type { GameModeProvider } from "./modes/gameModeProvider.js";
 import { StateMapper } from "@src/mapper/stateMapper.js";
 import type { Game } from "@src/model/game.js";
 
