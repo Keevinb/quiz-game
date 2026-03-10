@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { GameService } from "@src/service/game.js";
 import { GameManager } from "@src/service/gameManager.js";
-import { GameModeProvider } from "@src/service/gameModeProvider.js";
+import { GameModeProvider } from "@src/service/modes/gameModeProvider.js";
 import { createMockBroadcaster } from "@test/setup/mocks.js";
 import { createPlayer, createQuizGame } from "@test/setup/factories.js";
 import { HttpError } from "@src/router/httpError.js";
@@ -14,7 +14,7 @@ test("submitAnswer calls mode.submitAnswer with correct args", () => {
         getMode: vi.fn().mockReturnValue(modeSpy),
     } as unknown as GameModeProvider;
 
-    const gameManager = new GameManager();
+    const gameManager = new GameManager(createMockBroadcaster());
     const gameService = new GameService(gameManager, modeProvider);
 
     const answer = 50;
@@ -30,8 +30,9 @@ test("submitAnswer calls mode.submitAnswer with correct args", () => {
 
 // // Error paths
 test("submitAnswer throws HttpError with status 404 if game doesn't exist", () => {
-    const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const modeProvider = new GameModeProvider(broadcaster, new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer();
@@ -50,8 +51,9 @@ test("submitAnswer throws HttpError with status 404 if game doesn't exist", () =
 });
 
 test("submitAnswer throws HttpError with status 403 if player is not in game.players", () => {
-    const gameManager = new GameManager();
-    const modeProvider = new GameModeProvider(createMockBroadcaster(), new QuestionService());
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const modeProvider = new GameModeProvider(broadcaster, new QuestionService());
     const gameService = new GameService(gameManager, modeProvider);
 
     const player = createPlayer();

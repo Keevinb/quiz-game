@@ -8,7 +8,7 @@ import { ErrorHandler } from "./middleware/errorHandler.js";
 import { GameManager } from "./service/gameManager.js";
 import { GameService } from "./service/game.js";
 import { LobbyService } from "./service/lobby.js";
-import { GameModeProvider } from "./service/gameModeProvider.js";
+import { GameModeProvider } from "./service/modes/gameModeProvider.js";
 import cors from "cors";
 import createMemoryStore from "memorystore";
 import session from "express-session";
@@ -27,7 +27,7 @@ export const io = new Server<ClientEvents, ServerEvents>(httpServer, {
     cors: { origin: process.env.CLIENT_URL },
 });
 export const broadcaster = new SocketIOManager(io);
-export const gameManager = new GameManager();
+export const gameManager = new GameManager(broadcaster);
 
 export const questionService = new QuestionService();
 export const gameModeProvider = new GameModeProvider(broadcaster, questionService);

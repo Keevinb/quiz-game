@@ -2,13 +2,14 @@ import { GamePhase, PlayerStatus } from "@shared/game/model.js";
 import { HttpError } from "@src/router/httpError.js";
 import { GameService } from "@src/service/game.js";
 import { GameManager } from "@src/service/gameManager.js";
-import { GameModeProvider } from "@src/service/gameModeProvider.js";
+import { GameModeProvider } from "@src/service/modes/gameModeProvider.js";
 import { createPlayer, createQuizGame } from "@test/setup/factories.js";
+import { createMockBroadcaster } from "@test/setup/mocks.js";
 import { expect, test, vi } from "vitest";
 
 // Happy Paths
 test("GameService playAgain calls mode.playAgain with correct args", () => {
-    const gameManager = new GameManager();
+    const gameManager = new GameManager(createMockBroadcaster());
     const modeSpy = { playAgain: vi.fn() };
     const modeProvider = {
         getMode: vi.fn().mockReturnValue(modeSpy),
@@ -31,7 +32,7 @@ test("GameService playAgain calls mode.playAgain with correct args", () => {
 });
 
 test("GameService playAgain changes phase to Lobby and calls mode.playAgain if playerId is host and active player ", () => {
-    const gameManager = new GameManager();
+    const gameManager = new GameManager(createMockBroadcaster());
     const modeSpy = { playAgain: vi.fn() };
     const modeProvider = {
         getMode: vi.fn().mockReturnValue(modeSpy),
@@ -56,7 +57,7 @@ test("GameService playAgain changes phase to Lobby and calls mode.playAgain if p
 });
 
 test("GameService playAgain changes phase to Lobby and doesn't call mode.playAgain if playerId is only host and not an active player", () => {
-    const gameManager = new GameManager();
+    const gameManager = new GameManager(createMockBroadcaster());
     const modeSpy = { playAgain: vi.fn() };
     const modeProvider = {
         getMode: vi.fn().mockReturnValue(modeSpy),
@@ -80,7 +81,7 @@ test("GameService playAgain changes phase to Lobby and doesn't call mode.playAga
 
 // Error Paths
 test("GameService playAgain throws HttpError if phase isn't Lobby or Finished", () => {
-    const gameManager = new GameManager();
+    const gameManager = new GameManager(createMockBroadcaster());
     const modeSpy = { playAgain: vi.fn() };
     const modeProvider = {
         getMode: vi.fn().mockReturnValue(modeSpy),
@@ -121,7 +122,7 @@ test("GameService playAgain throws HttpError if phase isn't Lobby or Finished", 
 });
 
 test("GameService playAgain throws HttpError if playerId != hostId or a player in game", () => {
-    const gameManager = new GameManager();
+    const gameManager = new GameManager(createMockBroadcaster());
     const modeSpy = { playAgain: vi.fn() };
     const modeProvider = {
         getMode: vi.fn().mockReturnValue(modeSpy),

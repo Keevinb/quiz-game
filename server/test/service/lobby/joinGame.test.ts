@@ -9,8 +9,9 @@ import type { Player } from "@shared/game/model.js";
 
 // Happy Paths
 test("joinGame successfully adds player to game and broadcast player-joined event", () => {
-    const gameManager = new GameManager();
-    const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     const broadcastSpy = vi.spyOn(lobbyService["broadcaster"], "sendToRoom");
 
@@ -33,8 +34,9 @@ test("joinGame successfully adds player to game and broadcast player-joined even
 
 // Error Paths
 test("joinGame throws HttpError with status 404 if game doesn't exist", () => {
-    const gameManager = new GameManager();
-    const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     try {
         lobbyService.joinGame("1111", "Jesper");
@@ -46,8 +48,9 @@ test("joinGame throws HttpError with status 404 if game doesn't exist", () => {
 });
 
 test("joinGame throws HttpError with status 409 if game is full", () => {
-    const gameManager = new GameManager();
-    const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     const players: Map<string, Player> = new Map();
     for (let i = 0; i < MAX_PLAYERS; i++) {
@@ -67,8 +70,9 @@ test("joinGame throws HttpError with status 409 if game is full", () => {
 });
 
 test("joinGame throws HttpError with status 409 if game is full", () => {
-    const gameManager = new GameManager();
-    const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     const sameName = "Kevin";
     const player = createPlayer({ name: sameName });

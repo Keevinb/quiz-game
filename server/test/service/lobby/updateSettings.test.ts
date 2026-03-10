@@ -9,9 +9,10 @@ import { MAX_ROUNDS } from "@shared/constants.js";
 
 // Happy paths
 test("updateSettings correctly updates settings and broadcast settings-updated event", () => {
-    const gameManager = new GameManager();
     const sendToRoom = vi.fn();
-    const lobbyService = new LobbyService(createMockBroadcaster({ sendToRoom }), gameManager);
+    const broadcaster = createMockBroadcaster({ sendToRoom });
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     const game = createQuizGame();
     gameManager.create(game.code, game);
@@ -34,8 +35,9 @@ test("updateSettings correctly updates settings and broadcast settings-updated e
 
 // Error paths
 test("updateSettings returns HttpError with statusCode 404 if game doesn't exist", () => {
-    const gameManager = new GameManager();
-    const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     const game = createQuizGame();
     gameManager.create(game.code, game);
@@ -51,8 +53,9 @@ test("updateSettings returns HttpError with statusCode 404 if game doesn't exist
 });
 
 test("updateSettings returns HttpError with statusCode 403 if hostId doesn't match", () => {
-    const gameManager = new GameManager();
-    const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     const game = createQuizGame();
     gameManager.create(game.code, game);
@@ -68,8 +71,9 @@ test("updateSettings returns HttpError with statusCode 403 if hostId doesn't mat
 });
 
 test("updateSettings returns HttpError with statusCode 400 if settings are invalid", () => {
-    const gameManager = new GameManager();
-    const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     const game = createQuizGame();
     gameManager.create(game.code, game);

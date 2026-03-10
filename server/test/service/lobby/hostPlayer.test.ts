@@ -6,7 +6,7 @@ import { createPlayer, createQuizGame } from "@test/setup/factories.js";
 import { createMockBroadcaster } from "@test/setup/mocks.js";
 import { expect, test, vi } from "vitest";
 
-const gameManager = new GameManager();
+const gameManager = new GameManager(createMockBroadcaster());
 const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
 
 // Happy Paths

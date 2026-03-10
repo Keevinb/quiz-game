@@ -4,8 +4,9 @@ import { LobbyService } from "@src/service/lobby.js";
 import { createMockBroadcaster } from "@test/setup/mocks.js";
 
 test("If a game is created it should exist in the Map of game", () => {
-    const gameManager = new GameManager();
-    const lobbyService = new LobbyService(createMockBroadcaster(), gameManager);
+    const broadcaster = createMockBroadcaster();
+    const gameManager = new GameManager(broadcaster);
+    const lobbyService = new LobbyService(broadcaster, gameManager);
 
     const [code, hostId] = lobbyService.createGame();
 
