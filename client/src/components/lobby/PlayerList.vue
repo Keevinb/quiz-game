@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { yourPlayerId } from "@/stores/state";
-import type { Player } from "@shared/game/model";
+import { PlayerStatus, type Player } from "@shared/game/model";
 
 const props = defineProps<{ players: Player[] }>();
 </script>
@@ -11,10 +11,21 @@ const props = defineProps<{ players: Player[] }>();
             <span
                 v-for="player in props.players"
                 :key="player.id"
-                class="px-2 py-1 rounded-full text-sm bg-white/5 min-w-25 text-center"
-                :class="player.id === yourPlayerId ? 'font-bold text-gray-100' : 'text-gray-200'"
+                class="px-2 py-1 rounded-full text-sm bg-white/5 min-w-25 text-center flex items-center justify-center"
+                :class="
+                    player.status !== PlayerStatus.Lobby
+                        ? 'text-gray-400'
+                        : player.id === yourPlayerId
+                          ? 'font-bold text-gray-100'
+                          : 'text-gray-200'
+                "
             >
                 {{ player.name }}
+                <ProgressSpinner
+                    v-if="player.status !== PlayerStatus.Lobby"
+                    style="width: 14px; height: 14px"
+                    stroke-width="4"
+                />
             </span>
         </div>
     </div>

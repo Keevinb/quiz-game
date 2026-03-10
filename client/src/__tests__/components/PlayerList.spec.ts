@@ -60,4 +60,20 @@ describe("PlayerList.vue", () => {
         expect(otherPlayerSpan?.classes()).not.toContain("font-bold");
         expect(otherPlayerSpan?.classes()).toContain("text-gray-200");
     });
+
+    it("greys out players with status Playing", () => {
+        const players: Player[] = [
+            { id: "11", name: "Fred", score: 0, status: PlayerStatus.Lobby },
+            { id: "22", name: "Kevin", score: 0, status: PlayerStatus.Playing },
+        ];
+
+        const wrapper = mount(PlayerList, {
+            props: { players: players },
+        });
+
+        const playingSpan = wrapper.findAll("span").find((s) => s.text() === "Kevin");
+
+        expect(playingSpan?.classes()).toContain("text-gray-400");
+        expect(playingSpan?.classes()).not.toContain("font-bold");
+    });
 });

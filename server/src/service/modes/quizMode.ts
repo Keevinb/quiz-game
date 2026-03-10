@@ -166,6 +166,8 @@ export class QuizGameMode implements GameModeStrategy {
 
         player.status = PlayerStatus.Lobby;
         player.score = 0;
+
+        this.broadcaster.sendToRoom(game.code, "player-status", playerId, PlayerStatus.Lobby);
     }
 
     private isFinished(game: Game): boolean {

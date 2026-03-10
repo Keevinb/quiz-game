@@ -119,3 +119,10 @@ socket.on("new-host", (playerId) => {
         isHostPlayer.value = true;
     }
 });
+
+socket.on("player-status", (playerId, status) => {
+    gameState.value = {
+        ...gameState.value,
+        players: gameState.value.players.map((p) => (p.id === playerId ? { ...p, status } : p)),
+    };
+});

@@ -1,4 +1,4 @@
-import type { Player, GameSettings, GameMode } from "./game/model.js";
+import type { Player, GameSettings, GameMode, PlayerStatus } from "./game/model.js";
 
 export interface ClientEvents {
     register: (code: string, playerId: string) => void;
@@ -20,4 +20,5 @@ export interface ServerEvents {
     "game-started": (questionText: string, endsAt: number, players: Player[]) => void;
     "player-answered": (playerId: string) => void;
     "new-host": (playerId: string) => void;
+    "player-status": (playerId: string, status: PlayerStatus) => void;
 }
