@@ -116,7 +116,6 @@ async function handleNameSubmit(name: string) {
                 class="w-full max-w-32 mt-5"
             />
         </div>
-        <ConfirmDialog />
 
         <Dialog
             v-model:visible="QRCodeClicked"
