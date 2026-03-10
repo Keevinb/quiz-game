@@ -8,6 +8,7 @@ import { DEFAULT_DURATION, DEFAULT_ROUNDS } from "@shared/constants";
 
 //Prefix variables with 'vi_' so they can be used inside the hoisted mocks
 const vi_mockPush = vi.fn();
+const vi_mockLeaveGame = vi.fn();
 
 vi.mock("@/services/api", () => ({
     api: { post: vi.fn() },
@@ -25,6 +26,13 @@ vi.mock("@/stores/state", () => ({
         },
     },
 }));
+
+vi.mock("@/composables/leaveGame", () => {
+    return {
+        useLeaveGame: () => vi_mockLeaveGame,
+        isLeaving: { value: false },
+    };
+});
 
 describe("FinishedPhase.vue", () => {
     const mockPlayers: Player[] = [
@@ -113,6 +121,19 @@ describe("FinishedPhase.vue", () => {
         expect(vi_mockPush).toHaveBeenCalledWith("/lobby/1234");
     });
 
+    it("calls leaveGame with skipConfirm when Home button is clicked", async () => {
+        const wrapper = mount(FinishedPhase, { props: defaultProps });
+
+        vi.runAllTimers();
+        await wrapper.vm.$nextTick();
+
+        const buttons = wrapper.findAll("button");
+        const homeButton = buttons.find((b) => b.text() === "Home");
+        await homeButton!.trigger("click");
+
+        expect(vi_mockLeaveGame).toHaveBeenCalledWith({ skipConfirm: true });
+    });
+
     //Error path
     it("redirects to home if play-again fails", async () => {
         (api.post as Mock).mockRejectedValueOnce(new Error("Network Error"));
@@ -121,7 +142,9 @@ describe("FinishedPhase.vue", () => {
         vi.runAllTimers();
         await wrapper.vm.$nextTick();
 
-        await wrapper.find("button").trigger("click");
+        const buttons = wrapper.findAll("button");
+        const playAgainButton = buttons.find((b) => b.text() === "Play Again");
+        await playAgainButton!.trigger("click");
 
         expect(vi_mockPush).toHaveBeenCalledWith("/");
     });
