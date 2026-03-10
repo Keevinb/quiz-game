@@ -71,6 +71,7 @@ async function onSubmit(answer: number) {
                 {{ roundDisplay }}
             </span>
             <span
+                id="timer"
                 class="text-4xl font-semibold px-2 py-1 rounded transition-colors duration-500"
                 :class="
                     secondsLeft <= 15

@@ -3,7 +3,6 @@ import { describe, it, expect } from "vitest";
 import GameRules from "@/components/GameRules.vue";
 
 describe("GameRules.vue", () => {
-
     it("renders and displays all the static content", () => {
         const wrapper = mount(GameRules);
         const text = wrapper.text();
@@ -21,5 +20,4 @@ describe("GameRules.vue", () => {
         expect(wrapper.find(".pi-trophy").exists()).toBe(true);
         expect(wrapper.find(".pi-bullseye").exists()).toBe(true);
     });
-
 });

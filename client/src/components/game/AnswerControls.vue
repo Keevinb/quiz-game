@@ -21,7 +21,6 @@ defineExpose({
 
 <template>
     <div class="flex flex-col items-center gap-4 w-full touch-manipulation">
-
         <div class="flex items-center gap-4">
             <Button icon="pi pi-minus" severity="secondary" rounded @click="decAnswer" />
             <span class="text-4xl font-bold min-w-16 text-center"> {{ answer }}</span>

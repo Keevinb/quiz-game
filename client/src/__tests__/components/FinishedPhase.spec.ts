@@ -70,17 +70,17 @@ describe("FinishedPhase.vue", () => {
 
     it("Displays the podium correctly", () => {
         const wrapper = mount(FinishedPhase, { props: defaultProps });
-        const first = wrapper.find("div#first-place")
-        const second = wrapper.find("div#second-place")
-        const third = wrapper.find("div#third-place")
+        const first = wrapper.find("div#first-place");
+        const second = wrapper.find("div#second-place");
+        const third = wrapper.find("div#third-place");
 
         expect(first.text()).toContain("Winner");
         expect(first.text()).toContain("10");
         expect(second.text()).toContain("Second");
         expect(second.text()).toContain("20");
-        expect(third.text()).toContain("Third")
+        expect(third.text()).toContain("Third");
         expect(third.text()).toContain("30");
-    })
+    });
 
     it("filters out players who are not 'Playing'", () => {
         const wrapper = mount(FinishedPhase, { props: defaultProps });
@@ -92,20 +92,20 @@ describe("FinishedPhase.vue", () => {
         expect(wrapper.find("button").exists()).toBe(false);
 
         // Advance beyond all timers.
-        vi.advanceTimersByTime(3000); 
+        vi.advanceTimersByTime(3000);
         await wrapper.vm.$nextTick();
 
         expect(wrapper.find("button").exists()).toBe(true);
     });
 
     it("calls play-again API and updates state on button click", async () => {
-        (api.post as Mock).mockResolvedValueOnce({status : 204});
+        (api.post as Mock).mockResolvedValueOnce({ status: 204 });
         const wrapper = mount(FinishedPhase, { props: defaultProps });
 
         vi.runAllTimers();
         await wrapper.vm.$nextTick();
 
-        const button = wrapper.find("button")
+        const button = wrapper.find("button");
         await button.trigger("click");
 
         expect(api.post).toHaveBeenCalledWith("/game/play-again/1234");
@@ -121,7 +121,7 @@ describe("FinishedPhase.vue", () => {
         vi.runAllTimers();
         await wrapper.vm.$nextTick();
 
-        await wrapper.find('button').trigger("click");
+        await wrapper.find("button").trigger("click");
 
         expect(vi_mockPush).toHaveBeenCalledWith("/");
     });

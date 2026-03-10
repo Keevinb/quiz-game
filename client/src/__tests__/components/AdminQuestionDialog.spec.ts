@@ -179,7 +179,9 @@ describe("AdminQuestionDialog.vue", () => {
         expect(errorMessage.exists()).toBe(true);
         expect(errorMessage.text()).toContain("Answer is required");
         expect(errorMessage.text()).not.toContain("Difficulty is required");
-        expect(errorMessage.text()).not.toContain("Question length must be longer than 4 characters");
+        expect(errorMessage.text()).not.toContain(
+            "Question length must be longer than 4 characters",
+        );
         //No emits because answer is below 0.
         expect(wrapper.emitted("saveChanges")).toBeUndefined();
         expect(wrapper.emitted("addQuestion")).toBeUndefined();
@@ -207,7 +209,9 @@ describe("AdminQuestionDialog.vue", () => {
         const errorMessage = wrapper.find("p#message");
         expect(errorMessage.exists()).toBe(true);
         expect(errorMessage.text()).toContain("Difficulty is required");
-        expect(errorMessage.text()).not.toContain("Question length must be longer than 4 characters");
+        expect(errorMessage.text()).not.toContain(
+            "Question length must be longer than 4 characters",
+        );
         expect(errorMessage.text()).not.toContain("Answer is required");
         //No emits because answer is below 0.
         expect(wrapper.emitted("saveChanges")).toBeUndefined();
