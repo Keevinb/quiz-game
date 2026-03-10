@@ -45,10 +45,10 @@ adminRouter.post(
 //Endpoint used to check if admin is already logged in and to avoid error from requireAdmin
 adminRouter.get(
     "/is-logged-in",
-    asyncHandler(async(req: Request, res: Response) => {
-        res.status(200).send(req.session.admin)
-    })
-)
+    asyncHandler(async (req: Request, res: Response) => {
+        res.status(200).send(req.session.admin === true);
+    }),
+);
 
 adminRouter.post(
     "/verify",
