@@ -61,6 +61,7 @@ export function createQuizGame(overrides: Partial<Game> = {}): Game {
             mode: GameMode.Quiz,
             rounds: createRounds(settings.roundCount),
         },
+        lastActivity: Date.now(),
         ...overrides,
     };
 }
@@ -78,6 +79,7 @@ export function createGameWithEmptyRounds(overrides: Partial<Game> = {}): Game {
             mode: GameMode.Quiz,
             rounds: [],
         },
+        lastActivity: Date.now(),
         ...overrides,
     };
 }
