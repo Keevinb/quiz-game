@@ -55,6 +55,19 @@ test("/game/rejoin-game returns hasAnswered true if player has submitted answer"
 });
 
 // Error Paths
+test("/game/rejoin-game return 400 if playerId is missing from session", async () => {
+    const hostAgent = SuperTest.agent(app);
+
+    const res1 = await hostAgent.post("/game/create").send();
+    const code = (res1.body as CreateResponse).code;
+
+    const noPlayerIdAgent = SuperTest.agent(app);
+    const res2 = await noPlayerIdAgent.post(`/game/rejoin-game/${code}`).send();
+
+    expect(res2.status).toBe(400);
+    expect((res2.body as ErrorResponse).error).toBeDefined();
+});
+
 test("/game/rejoin-game returns 404 if game doesn't exist", async () => {
     const agent = SuperTest.agent(app);
 

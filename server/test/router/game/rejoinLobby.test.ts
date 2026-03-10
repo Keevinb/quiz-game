@@ -7,7 +7,6 @@ import type {
     JoinRequest,
     RejoinGameResponse,
     RejoinLobbyResponse,
-    SubmitRequest,
 } from "@shared/game/api.js";
 
 // Happy Paths
