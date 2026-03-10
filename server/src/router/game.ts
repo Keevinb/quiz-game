@@ -75,7 +75,9 @@ gameRouter.post(
         ) => {
             const code = req.params.code;
             const playerId = req.session.playerId!;
+
             const { clientState, isHost, isHostPlayer } = lobbyService.rejoinLobby(code, playerId);
+
             res.status(200).send({ playerId, clientState, isHost, isHostPlayer });
         },
     ),
@@ -91,8 +93,10 @@ gameRouter.post(
         ) => {
             const code = req.params.code;
             const playerId = req.session.playerId!;
+
             const { clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers } =
                 gameService.rejoinGame(code, playerId);
+
             res.status(200).send({
                 playerId,
                 clientState,
