@@ -4,7 +4,7 @@ import { api } from "@/services/api";
 import { gameState } from "@/stores/state";
 import { PlayerStatus } from "@shared/game/model";
 import type { QuizFinished } from "@shared/game/quiz";
-import { computed, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 const props = defineProps<{ state: QuizFinished }>();
@@ -15,11 +15,11 @@ const router = useRouter();
 const leaveGame = useLeaveGame();
 
 // sort players from highest to lowest score, lowest score = winner
-const rankedPlayers = computed(() => {
-    return [...props.state.players]
+const rankedPlayers = ref(
+    [...props.state.players]
         .filter((p) => p.status === PlayerStatus.Playing)
-        .sort((a, b) => a.score - b.score);
-});
+        .sort((a, b) => a.score - b.score),
+);
 
 // animate in players final scores 1-by-1, from last place to 4th place, then podium for top 3
 const visibleCount = ref(0);
