@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { api } from "@/services/api";
-import { isHost, yourPlayerId } from "@/stores/state";
+import { isHost, isHostPlayer, isPlayer, yourPlayerId } from "@/stores/state";
 import { PlayerStatus } from "@shared/game/model";
 import type { QuizResults } from "@shared/game/quiz";
 import { computed, onMounted, ref } from "vue";
@@ -72,7 +72,9 @@ onMounted(() => {
             >
                 {{ roundDisplay }}
             </span>
-            <span class="text-sm font-semibold text-amber-400"> {{ playerScore }} pts </span>
+            <span v-if="isPlayer || isHostPlayer" class="text-sm font-semibold text-amber-400">
+                {{ playerScore }} pts
+            </span>
         </div>
 
         <!-- question and correct answer -->

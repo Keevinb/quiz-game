@@ -24,6 +24,10 @@ vi.mock("@/stores/state", () => ({
         value: true,
         __v_isRef: true,
     },
+    isPlayer: {
+        value: false,
+        __v__isRef: true,
+    },
 }));
 
 describe("ResultPhase.vue", () => {
@@ -70,7 +74,7 @@ describe("ResultPhase.vue", () => {
 
     it("applies correct CSS classes based on answer accuracy", () => {
         const wrapper = mount(ResultPhase, { props: { state: mockState } });
-        
+
         const players = wrapper.findAll("div#players-answered");
         // Alice is 9 away (<= 10) -> emerald
         const aliceScore = players[0]!.find(".text-emerald-400");
@@ -106,14 +110,13 @@ describe("ResultPhase.vue", () => {
         const wrapper = mount(ResultPhase, { props: { state: mockState } });
 
         // Button shouldn't be there yet
-        expect(wrapper.findComponent('button').exists()).toBe(false);
-
+        expect(wrapper.findComponent("button").exists()).toBe(false);
 
         // Finish animations
         vi.runAllTimers();
         await wrapper.vm.$nextTick();
 
-        const button = wrapper.findComponent('button');
+        const button = wrapper.findComponent("button");
         expect(button.exists()).toBe(true);
         expect(button.text()).toBe("Next Round");
     });
@@ -124,7 +127,7 @@ describe("ResultPhase.vue", () => {
         vi.runAllTimers();
         await wrapper.vm.$nextTick();
 
-        await wrapper.findComponent('button').trigger("click");
+        await wrapper.findComponent("button").trigger("click");
 
         expect(api.post).toHaveBeenCalledWith("/game/next-round/1234");
     });
@@ -139,6 +142,6 @@ describe("ResultPhase.vue", () => {
         vi.runAllTimers();
         await wrapper.vm.$nextTick();
 
-        expect(wrapper.findComponent('button').exists()).toBe(false);
+        expect(wrapper.findComponent("button").exists()).toBe(false);
     });
 });

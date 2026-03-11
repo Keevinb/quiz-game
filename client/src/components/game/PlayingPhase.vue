@@ -81,7 +81,10 @@ async function onSubmit(answer: number) {
             >
                 {{ secondsLeft }}
             </span>
-            <span class="text-sm font-semibold text-amber-400"> {{ playerScore }} pts </span>
+            <span v-if="isPlayer || isHostPlayer" class="text-sm font-semibold text-amber-400">
+                {{ playerScore }} pts
+            </span>
+            <span v-else class="text-sm font-semibold invisible">0 pts</span>
         </div>
 
         <!-- answering view -->
