@@ -121,7 +121,7 @@ async function handleNameSubmit(name: string) {
             v-model:visible="QRCodeClicked"
             :modal="true"
             :dismissableMask="true"
-            header="Scan code"
+            header="Scan to join"
             class="w-[90dvw] max-w-125 lg:max-w-170"
             contentClass="flex items-center justify-center p-0 overflow-hidden "
         >
