@@ -14,8 +14,8 @@ export const seedDatabase = async () => {
         await AdminModel.sync();
 
         // clear existing data
-        await QuestionModel.destroy({ where: {}, truncate: true });
-        await AdminModel.destroy({ where: {}, truncate: true });
+        await QuestionModel.truncate({ restartIdentity: true });
+        await AdminModel.truncate({ restartIdentity: true });
         console.log("Cleared old questions.");
 
         // insert new questions
