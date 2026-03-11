@@ -9,7 +9,7 @@ import QRCode from "@/components/lobby/QRCode.vue";
 import { ref } from "vue";
 import { useIsMobile } from "@/composables/isMobile";
 import { isLeaving, useLeaveGame } from "@/composables/leaveGame";
-import { onBeforeRouteLeave } from "vue-router";
+import { onBeforeRouteLeave, type NavigationGuardNext, type RouteLocationNormalized, type RouteLocationNormalizedLoadedGeneric } from "vue-router";
 
 const code = gameState.value.code;
 const QRCodeClicked = ref(false);
@@ -21,7 +21,7 @@ const joinURL = baseURL + "/join/" + code;
 
 const leaveGame = useLeaveGame();
 
-onBeforeRouteLeave((to, _from, next) => {
+const handleNavigationGuard = (to: RouteLocationNormalized, _from: RouteLocationNormalizedLoadedGeneric, next: NavigationGuardNext) => {
     if (isLeaving.value) {
         next();
         return;
@@ -34,6 +34,12 @@ onBeforeRouteLeave((to, _from, next) => {
 
     next(false);
     leaveGame();
+};
+onBeforeRouteLeave(handleNavigationGuard);
+
+// EXPOSE it specifically tests
+defineExpose({
+    handleNavigationGuard
 });
 
 function startGame() {

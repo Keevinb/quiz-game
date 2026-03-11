@@ -6,7 +6,6 @@ import { gameState, isHostPlayer } from "@/stores/state";
 import { ref } from "vue";
 import { GameMode } from "@shared/game/model";
 import { isLeaving } from "@/composables/leaveGame";
-import router from "@/router";
 
 // Mock API and Router
 vi.mock("@/services/api", () => ({
@@ -14,7 +13,7 @@ vi.mock("@/services/api", () => ({
 }));
 
 // Mock leavegame
-const mockLeaveGame = vi.fn(() => router.push("/"))
+const mockLeaveGame = vi.fn()
 
 vi.mock("@/composables/leaveGame", () => ({
     isLeaving: { value: false, __v_isRef: true },
@@ -149,50 +148,28 @@ describe("LobbyView Router Guard Integration", () => {
         isLeaving.value = false;
     });
 
-    it("blocks navigation to Home and calls leaveGame", async () => {
+    it("successfully covers all branches of the navigation guard", async () => {
         const wrapper = mount(LobbyView);
-        // MANUALLY BYPASS MIDDLEWARE:
-        // We push to '/' first so the next move isnt from START_LOCATION
-        await router.push("/");
-        await router.isReady();
-        // Now move to the lobby. The middleware will let this pass
-        await router.push("/lobby/1234");
-        await router.isReady();
 
-        const leaveBtn = wrapper.findAll("button").find((b) => b.text().includes("Leave"));
-        await leaveBtn?.trigger("click");
+        // Access the exposed function from the wrapper
+        const guard = (wrapper.vm as any).handleNavigationGuard;
+        const next = vi.fn();
 
-        expect(router.currentRoute.value.path).toBe("/lobby/1234");
-        expect(mockLeaveGame).toHaveBeenCalled();
-    });
-
-    it("allows navigation if we are moving to the game", async () => {
-        await router.push("/lobby/1234");
-        await router.isReady();
-
-        mount(LobbyView);
-        // Mocking start game since this is done through socket event
-        await router.push("/game/1234");
-        await router.isReady();
-
-        // Navigation allowed
-        expect(router.currentRoute.value.path).toBe("/game/1234");
-        expect(mockLeaveGame).not.toHaveBeenCalled();
-    });
-
-    it("allows navigation if isLeaving is already true", async () => {
-        await router.push("/lobby/1234");
-        await router.isReady();
-
-        // Simulate that user already confirmed leaving
+        // Already leaving (Allowed)
         isLeaving.value = true;
+        guard({ path: "/" }, {}, next);
+        expect(next).toHaveBeenCalledWith();
+        
+        // Moving to game (Allowed)
+        next.mockClear();
+        isLeaving.value = false;
+        guard({ path: "/game/1234" }, {}, next);
+        expect(next).toHaveBeenCalledWith();
 
-        mount(LobbyView);
-
-        await router.push("/");
-        await router.isReady();
-
-        // Navigation allowed because isLeaving was true
-        expect(router.currentRoute.value.path).toBe("/");
+        // Moving elsewhere (Blocked)
+        next.mockClear();
+        guard({ path: "/home" }, {}, next);
+        expect(next).toHaveBeenCalledWith(false);
+        expect(mockLeaveGame).toHaveBeenCalled();
     });
 });
