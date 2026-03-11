@@ -14,7 +14,7 @@ const code = route.params.code as string;
 
 async function createAsPlayer(playerName: string) {
     const response = await api.post(`/game/join/${code}`, { playerName } as JoinRequest);
-    console.log(response.statusText);
+
     const data = response.data as JoinResponse;
 
     yourPlayerId.value = data.playerId;
