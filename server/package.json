@@ -8,7 +8,7 @@
     "main": "./dist/index.js",
     "scripts": {
         "test": "vitest",
-        "seed": "tsx src/db/seed.ts",
+        "seed": "tsx src/db/run-seed.ts",
         "dev": "tsx watch src/index.ts",
         "build": "pkgroll",
         "lint": "eslint src test",
