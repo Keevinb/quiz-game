@@ -1,38 +1,8 @@
 [
     { "text": "How many states are in the USA?", "answer": 50, "difficulty": "easy" },
-    { "text": "How many minutes are in an hour?", "answer": 60, "difficulty": "easy" },
-    {
-        "text": "What is the freezing point of water in Celsius?",
-        "answer": 0,
-        "difficulty": "easy"
-    },
-    { "text": "How many strings does a standard guitar have?", "answer": 6, "difficulty": "easy" },
-    { "text": "How many legs does a spider have?", "answer": 8, "difficulty": "easy" },
-    { "text": "How many years are in a decade?", "answer": 10, "difficulty": "easy" },
-    {
-        "text": "How many cards are in a standard deck (excluding jokers)?",
-        "answer": 52,
-        "difficulty": "easy"
-    },
     { "text": "How many continents are there?", "answer": 7, "difficulty": "easy" },
-    { "text": "What is 10 times 10?", "answer": 100, "difficulty": "easy" },
     { "text": "How many colors are in a rainbow?", "answer": 7, "difficulty": "easy" },
-    {
-        "text": "How many players are on a soccer team on the field?",
-        "answer": 11,
-        "difficulty": "easy"
-    },
-    { "text": "How many hours are in a day?", "answer": 24, "difficulty": "easy" },
-    {
-        "text": "What is the boiling point of water in Celsius?",
-        "answer": 100,
-        "difficulty": "easy"
-    },
-    { "text": "How many centimeters are in a meter?", "answer": 100, "difficulty": "easy" },
-    { "text": "How many letters are in the English alphabet?", "answer": 26, "difficulty": "easy" },
-    { "text": "How many sides does an octagon have?", "answer": 8, "difficulty": "easy" },
-    { "text": "How many lives are cats famously said to have?", "answer": 9, "difficulty": "easy" },
-    { "text": "How many stars are on the flag of China?", "answer": 5, "difficulty": "medium" },
+    { "text": "How many stars are on the flag of China?", "answer": 5, "difficulty": "easy" },
     { "text": "How many keys are on a standard piano?", "answer": 88, "difficulty": "medium" },
     {
         "text": "How many squares are on a standard chessboard?",
@@ -45,23 +15,8 @@
         "difficulty": "medium"
     },
     { "text": "What is the atomic number of Gold?", "answer": 79, "difficulty": "medium" },
-    {
-        "text": "Wait, the last one was over 100. Let's fix that. How many stripes are on the US flag?",
-        "answer": 13,
-        "difficulty": "medium"
-    },
-    {
-        "text": "Actually, let's keep it under 100: How many pockets are on a pool table?",
-        "answer": 6,
-        "difficulty": "easy"
-    },
-    {
-        "text": "What is the speed limit in most US residential areas (mph)?",
-        "answer": 25,
-        "difficulty": "easy"
-    },
     { "text": "How many bones are in the adult human foot?", "answer": 26, "difficulty": "medium" },
-    { "text": "How many countries are in South America?", "answer": 12, "difficulty": "medium" },
+    { "text": "How many countries are in South America?", "answer": 12, "difficulty": "easy" },
     {
         "text": "What is the jersey number of basketball legend Michael Jordan?",
         "answer": 23,
@@ -73,31 +28,13 @@
         "difficulty": "hard"
     },
     { "text": "What is the atomic number of Oxygen?", "answer": 8, "difficulty": "medium" },
-    {
-        "text": "How many minutes is a standard rugby match half?",
-        "answer": 40,
-        "difficulty": "medium"
-    },
-    { "text": "How many millimeters are in a centimeter?", "answer": 10, "difficulty": "easy" },
     { "text": "How many bits are in 2 bytes?", "answer": 16, "difficulty": "easy" },
-    {
-        "text": "What is the number for 'pi' rounded to the nearest whole number?",
-        "answer": 3,
-        "difficulty": "easy"
-    },
-    { "text": "How many dots are on a single six-sided die?", "answer": 21, "difficulty": "hard" },
-    {
-        "text": "How many keys are in a standard computer function key row (F1 to F...)?",
-        "answer": 12,
-        "difficulty": "medium"
-    },
+    { "text": "How many dots are on a single six-sided die?", "answer": 21, "difficulty": "easy" },
     {
         "text": "What is the percentage of the Earth's atmosphere that is Nitrogen?",
         "answer": 78,
         "difficulty": "hard"
     },
-    { "text": "How many strings are on a cello?", "answer": 4, "difficulty": "medium" },
-    { "text": "What is 7 squared?", "answer": 49, "difficulty": "easy" },
     {
         "text": "How many years of marriage is a 'Silver' anniversary?",
         "answer": 25,
@@ -109,18 +46,8 @@
         "difficulty": "medium"
     },
     {
-        "text": "How many bottles of beer are in a standard small case?",
-        "answer": 24,
-        "difficulty": "easy"
-    },
-    {
         "text": "How many holes are played in a standard professional round of golf?",
         "answer": 18,
-        "difficulty": "easy"
-    },
-    {
-        "text": "How many Earths could fit inside the Sun (Wait, too big). How many Moons fit in Earth? No. How many Great Lakes are there?",
-        "answer": 5,
         "difficulty": "easy"
     },
     {
@@ -128,21 +55,254 @@
         "answer": 6,
         "difficulty": "easy"
     },
-    { "text": "How many provinces does Canada have?", "answer": 10, "difficulty": "medium" },
     {
-        "text": "What is the maximum number of players in a standard League of Legends match?",
-        "answer": 10,
+        "text": "How many procent of the Amazon rainforest is located in Brazil?",
+        "answer": 60,
+        "difficulty": "medium"
+    },
+    {
+        "text": "Approximately how many months would it take to walk the full length of the great wall of China?",
+        "answer": 17,
         "difficulty": "easy"
     },
-    { "text": "How many days are in February in a leap year?", "answer": 29, "difficulty": "easy" },
     {
-        "text": "How many amendments are in the US Bill of Rights?",
-        "answer": 10,
+        "text": "How much of South America's area is made up by Brazil?",
+        "answer": 48,
         "difficulty": "medium"
     },
     {
-        "text": "What is the Celsius equivalent of 32 degrees Fahrenheit?",
+        "text": "How many people had successfully climbed Mount Everest in 1950?",
         "answer": 0,
+        "difficulty": "easy"
+    },
+    {
+        "text": "How large is the population of Greenland? (in thousands)",
+        "answer": 56,
         "difficulty": "medium"
+    },
+    {
+        "text": "How many episodes were there in total in Game of Thrones?",
+        "answer": 73,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many members does the European Union have in 2026?",
+        "answer": 27,
+        "difficulty": "easy"
+    },
+    {
+        "text": "Approximately what percentage of people living in Dubai are of foregin descent as of 2026?",
+        "answer": 89,
+        "difficulty": "medium"
+    },
+    {
+        "text": "Approximately what precentage of the world's lakes are located in Canada?",
+        "answer": 62,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How old was Martin Luther King when he passed away?",
+        "answer": 39,
+        "difficulty": "easy"
+    },
+    {
+        "text": "How old was Michael Jackson when he passed away?",
+        "answer": 50,
+        "difficulty": "easy"
+    },
+    {
+        "text": "Approximately how many McDonald’s restaurants are there worldwide (in thousands)?",
+        "answer": 44,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many countries border Russia?",
+        "answer": 14,
+        "difficulty": "easy"
+    },
+    {
+        "text": "How many nations have Spanish as their primary language",
+        "answer": 14,
+        "difficulty": "easy"
+    },
+    {
+        "text": "If you celebrate iron wedding anniversary, how long have you been married?",
+        "answer": 70,
+        "difficulty": "hard"
+    },
+    {
+        "text": "During which year of the 1800s was the Eiffel Tower opened to the public?",
+        "answer": 89,
+        "difficulty": "medium"
+    },
+    {
+        "text": "What is the minimum age to become the president of the United States?",
+        "answer": 35,
+        "difficulty": "medium"
+    },
+    {
+        "text": "What year in the 1900s did India gain independence from Britain?",
+        "answer": 47,
+        "difficulty": "hard"
+    },
+    {
+        "text": "What percentage of Turkey is located in Asia?",
+        "answer": 97,
+        "difficulty": "medium"
+    },
+    {
+        "text": "As of 2025, how many officially recognized moons does Jupiter have?",
+        "answer": 95,
+        "difficulty": "hard"
+    },
+    {
+        "text": "How large is the Italian population in 2026? (in millions)",
+        "answer": 59,
+        "difficulty": "medium"
+    },
+    {
+        "text": "In the 1900s, what year did the first FIFA world cup take place?",
+        "answer": 30,
+        "difficulty": "medium"
+    },
+    {
+        "text": "For how many years was the Eiffel Tower the tallest building on earth?",
+        "answer": 41,
+        "difficulty": "hard"
+    },
+    {
+        "text": "In what year in the 1900s was the first Tour de France held?",
+        "answer": 3,
+        "difficulty": "medium"
+    },
+    {
+        "text": "What percentage of the coffee produced annually comes from Brazil?",
+        "answer": 35,
+        "difficulty": "medium"
+    },
+    {
+        "text": "In the 1900s, what year did The Beatles release their first album?",
+        "answer": 1963,
+        "difficulty": "easy"
+    },
+    {
+        "text": "What is the population of Monaco? (in thousands)",
+        "answer": 38,
+        "difficulty": "medium"
+    },
+    {
+        "text": "Approximately what percentage of the Earth's surface is desert?",
+        "answer": 33,
+        "difficulty": "medium"
+    },
+    {
+        "text": "What percentage of the brain is made up of water?",
+        "answer": 75,
+        "difficulty": "hard"
+    },
+    {
+        "text": "Approximately how many countries are there in Africa?",
+        "answer": 54,
+        "difficulty": "hard"
+    },
+    {
+        "text": "How many grams of sugar are there in a can of Coca-Cola? (33cl)",
+        "answer": 35,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many recognized countries are there in Europe?",
+        "answer": 44,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many recognized countries are there in Asia?",
+        "answer": 48,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many gigabytes of storage did the first Ipod have?",
+        "answer": 5,
+        "difficulty": "easy"
+    },
+    {
+        "text": "Approximately how long is Sweden from north to south in hundreds of km?",
+        "answer": 16,
+        "difficulty": "easy"
+    },
+    {
+        "text": "Approximately how many minutes does it take for sunlight to reach earth?",
+        "answer": 8,
+        "difficulty": "easy"
+    },
+    {
+        "text": "Approximately how many countries are there in the world as of 2026? 100 + ? ",
+        "answer": 95,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many countries have a population larger than 30 million as of 2026?",
+        "answer": 51,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many chromosome pairs does a human normally have?",
+        "answer": 23,
+        "difficulty": "easy"
+    },
+    {
+        "text": "How many years has Tesla the company existed?",
+        "answer": 23,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many years has IKEA existed?",
+        "answer": 82,
+        "difficulty": "medium"
+    },
+    {
+        "text": "For how many years was Gustav Vasa the king of Sweden?",
+        "answer": 37,
+        "difficulty": "medium"
+    },
+    {
+        "text": "Since 1789 how many individuals have been president of the United States?",
+        "answer": 45,
+        "difficulty": "medium"
+    },
+    {
+        "text": "Carl XVI Gustaf is the longest reigning king of Sweden, how long has he been king?",
+        "answer": 52,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many years did the Cold War last?",
+        "answer": 44,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many years after Microsoft was founded was Windows 95 released?",
+        "answer": 20,
+        "difficulty": "medium"
+    },
+    {
+        "text": "What is the life expectency of an elephant?",
+        "answer": 65,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How long is the Panama Canal? (km)",
+        "answer": 82,
+        "difficulty": "hard"
+    },
+    {
+        "text": "How fast can a Greyhound run? (km/h)",
+        "answer": 72,
+        "difficulty": "medium"
+    },
+    {
+        "text": "How many years does it take for Saturn to orbit the sun?",
+        "answer": 29,
+        "difficulty": "hard"
     }
 ]
