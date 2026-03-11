@@ -152,6 +152,7 @@ describe("LobbyView Router Guard Integration", () => {
         const wrapper = mount(LobbyView);
 
         // Access the exposed function from the wrapper
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const guard = (wrapper.vm as any).handleNavigationGuard;
         const next = vi.fn();
 
