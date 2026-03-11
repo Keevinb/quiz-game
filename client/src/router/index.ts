@@ -111,18 +111,18 @@ async function adminAuthentication(
     from: RouteLocationNormalizedLoadedGeneric,
     next: NavigationGuardNext,
 ) {
-    if (from !== START_LOCATION || to.query.redirected === 'true') return next();
-
+    // We dont want to run middleware if we was redirected from or pushed from /login
+    if (to.redirectedFrom?.path === "/login" || from.path === "/login") return next();
     try {
         const response = await api.post("/admin/verify");
         if (response.status === 204) {
             return next();
         } else {
-            return next({ path: "/login", query: { redirected: 'true' }});
+            return next({ path: "/login"});
         }
     } catch (error) {
         console.log(error);
-        return next({ path: "/login", query: { redirected: 'true' } });
+        return next({ path: "/login" });
     }
 }
 
@@ -131,12 +131,13 @@ async function isAdminLoggedIn(
     from: RouteLocationNormalizedLoadedGeneric,
     next: NavigationGuardNext,
 ) {
-    if (from !== START_LOCATION || to.query.redirected === 'true') return next();
+    //We dont want to run middleware if we was redirected from or pushed from /admin
+    if (to.redirectedFrom?.path === "/admin" || from.path === "/admin") return next();
     try {
         const response = await api.get("/admin/is-logged-in");
         if (response.status === 200) {
             if (response.data) {
-                return next({ path: "/admin", query: { redirected: 'true' }});
+                return next({ path: "/admin"});
             } else {
                 return next();
             }
