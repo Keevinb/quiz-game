@@ -1,7 +1,7 @@
 import { DEFAULT_GAME_STATE, gameState, setDefaultState } from "@/stores/state";
 import { DEFAULT_DURATION, DEFAULT_ROUNDS } from "@shared/constants";
 import { GameMode, GamePhase, PlayerStatus } from "@shared/game/model";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
 describe("set Default state", () => {
     beforeEach(() => {
