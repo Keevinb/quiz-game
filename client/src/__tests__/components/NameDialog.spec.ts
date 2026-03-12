@@ -34,7 +34,7 @@ describe("NameDialog", () => {
     });
     it("pressing enter on keyboard submits form", async () => {
         const wrapper = mount(NameDialog, {
-            props: { modelValue: true, boolean: false },
+            props: { modelValue: true, closable: false },
         });
 
         await wrapper.find("#name").setValue("Fred");
