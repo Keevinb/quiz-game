@@ -119,7 +119,7 @@
         "difficulty": "easy"
     },
     {
-        "text": "How many nations have Spanish as their primary language",
+        "text": "How many nations have Spanish as their primary language?",
         "answer": 14,
         "difficulty": "easy"
     },
@@ -180,7 +180,7 @@
     },
     {
         "text": "In the 1900s, what year did The Beatles release their first album?",
-        "answer": 1963,
+        "answer": 63,
         "difficulty": "easy"
     },
     {
@@ -189,7 +189,7 @@
         "difficulty": "medium"
     },
     {
-        "text": "Approximately what percentage of the Earth's surface is desert?",
+        "text": "Approximately what percentage of the Earth's land surface is desert?",
         "answer": 33,
         "difficulty": "medium"
     },
@@ -199,12 +199,7 @@
         "difficulty": "hard"
     },
     {
-        "text": "Approximately how many countries are there in Africa?",
-        "answer": 54,
-        "difficulty": "hard"
-    },
-    {
-        "text": "How many grams of sugar are there in a can of Coca-Cola? (33cl)",
+        "text": "How many grams of sugar are there in a regular can of Coca-Cola? (33cl)",
         "answer": 35,
         "difficulty": "medium"
     },
@@ -224,17 +219,17 @@
         "difficulty": "easy"
     },
     {
-        "text": "Approximately how long is Sweden from north to south in hundreds of km?",
+        "text": "How long is Sweden from north to south in hundreds of km?",
         "answer": 16,
         "difficulty": "easy"
     },
     {
-        "text": "Approximately how many minutes does it take for sunlight to reach earth?",
+        "text": "How many minutes does it take for sunlight to reach earth?",
         "answer": 8,
         "difficulty": "easy"
     },
     {
-        "text": "Approximately how many countries are there in the world as of 2026? 100 + ? ",
+        "text": "There are more than 100 recongnized countries in the world as of 2026. How many more?",
         "answer": 95,
         "difficulty": "medium"
     },
@@ -254,8 +249,8 @@
         "difficulty": "medium"
     },
     {
-        "text": "How many years has IKEA existed as of 2026?",
-        "answer": 82,
+        "text": "Which year in the 1900s was IKEA founded?",
+        "answer": 43,
         "difficulty": "medium"
     },
     {
@@ -269,7 +264,7 @@
         "difficulty": "medium"
     },
     {
-        "text": "Carl XVI Gustaf is the longest reigning king of Sweden, how long has he been king?",
+        "text": "Carl XVI Gustaf is the longest reigning king of Sweden, how long has he been king as of 2026?",
         "answer": 52,
         "difficulty": "medium"
     },
@@ -289,12 +284,12 @@
         "difficulty": "medium"
     },
     {
-        "text": "How long is the Panama Canal? (km)",
+        "text": "How long is the Panama Canal in kilometers?",
         "answer": 82,
         "difficulty": "hard"
     },
     {
-        "text": "How fast can a Greyhound run? (km/h)",
+        "text": "How fast can a Greyhound run in km/h?",
         "answer": 72,
         "difficulty": "medium"
     },
@@ -309,7 +304,7 @@
         "difficulty": "medium"
     },
     {
-        "text": "How many countries have a coastline with the Mediterranean Sea, including Palestian Gaza Strip?",
+        "text": "How many countries have a coastline with the Mediterranean Sea?",
         "answer": 22,
         "difficulty": "easy"
     },
@@ -344,7 +339,7 @@
         "difficulty": "hard"
     },
     {
-        "text": "What was the population of California in 2025, in millions, rounded to the nearest million?",
+        "text": "What was the population of California in 2025, rounded to the nearest million?",
         "answer": 39,
         "difficulty": "medium"
     },
