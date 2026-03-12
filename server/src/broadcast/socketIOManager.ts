@@ -2,6 +2,9 @@ import { Server } from "socket.io";
 import type { ClientEvents, ServerEvents } from "@shared/events.js";
 import type { Broadcaster } from "./broadcaster.js";
 
+/**
+ * Socket.IO implementation of Broadcaster for real-time game updates.
+ */
 export class SocketIOManager implements Broadcaster {
     private socketToPlayer = new Map<string, string>(); // socketId : playerId
     private playerToSocket = new Map<string, string>(); // playerId : socketId
