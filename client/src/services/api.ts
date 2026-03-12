@@ -1,6 +1,9 @@
 import { toastEvent } from "@/stores/toast";
 import axios from "axios";
 
+/**
+ * Preconfigured Axios instance used for all HTTP requests to the backend API.
+ */
 export const api = axios.create({
     baseURL: import.meta.env.VITE_SERVER_URL,
     withCredentials: true,

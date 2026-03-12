@@ -13,10 +13,14 @@ import router from "@/router";
 
 const URL = import.meta.env.VITE_SERVER_URL;
 
+/**
+ * Shared Socket.IO client instance used for real-time game updates.
+ */
 const socket: Socket<ServerEvents, ClientEvents> = io(URL, {
     autoConnect: false,
 });
 
+/** Joins the game room for a specific lobby code and player id. */
 export async function joinRoom(code: string, playerId: string): Promise<void> {
     if (socket.connected) {
         return new Promise((resolve) => {
