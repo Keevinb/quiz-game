@@ -4,6 +4,9 @@ import { AdminModel } from "./admin.db.js";
 import { QuestionModel } from "./questions.db.js";
 import questions from "./questions.json" with { type: "json" };
 
+/**
+ * Clears and repopulates the database with default questions and admin.
+ */
 export const seedDatabase = async () => {
     if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD) {
         throw new Error("ADMIN_USERNAME and/or ADMIN_PASSWORD env variables are undefined");

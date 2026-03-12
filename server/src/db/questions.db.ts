@@ -8,6 +8,9 @@ import {
 import { sequelize } from "./conn.js";
 import { Difficulty, type Question } from "@shared/question.js";
 
+/**
+ * Sequelize model for quiz questions.
+ */
 export class QuestionModel
     extends Model<InferAttributes<QuestionModel>, InferCreationAttributes<QuestionModel>>
     implements Question

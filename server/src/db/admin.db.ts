@@ -1,6 +1,9 @@
 import { Model, type InferAttributes, type InferCreationAttributes, DataTypes } from "sequelize";
 import { sequelize } from "./conn.js";
 
+/**
+ * Sequelize model for admin users.
+ */
 export class AdminModel extends Model<
     InferAttributes<AdminModel>,
     InferCreationAttributes<AdminModel>
