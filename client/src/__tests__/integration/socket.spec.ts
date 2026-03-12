@@ -2,8 +2,15 @@ import "@/__tests__/mockSocket"; // replaces socket.io-client
 import "@/services/socket"; // registers the events/callbacks on the mock
 import { mockSocket } from "@/__tests__/mockSocket";
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { connected, gameState } from "@/stores/state";
-import { GameMode, GamePhase, PlayerStatus } from "@shared/game/model";
+import {
+    answeredPlayers,
+    connected,
+    gameState,
+    isHost,
+    isHostPlayer,
+    yourPlayerId,
+} from "@/stores/state";
+import { GameMode, GamePhase, PlayerStatus, type Player } from "@shared/game/model";
 import { DEFAULT_DURATION, DEFAULT_ROUNDS } from "@shared/constants";
 import type { QuizFinished, QuizPlaying, QuizResults } from "@shared/game/quiz";
 import router from "@/router";
@@ -136,5 +143,37 @@ describe("socket events", () => {
         expect(mockSocket.connect).toHaveBeenCalledOnce();
         expect(mockSocket.emit).toHaveBeenCalledExactlyOnceWith("register", "2222", "playerId1");
         expect(connected.value).toBe(true);
+    });
+
+    it("adds playerId to answeredValues on player-answered", () => {
+        mockSocket.simulateEvent("player-answered", "playerId1");
+
+        expect(answeredPlayers.value.has("playerId1")).toBe(true);
+    });
+
+    it("player becomes new host if playerId = yourPlayerId", () => {
+        isHost.value = false;
+        isHostPlayer.value = false;
+        yourPlayerId.value = "playerId1";
+        mockSocket.simulateEvent("new-host", "playerId1");
+
+        expect(isHost.value).toBe(true);
+        expect(isHostPlayer.value).toBe(true);
+    });
+
+    it("changes player status on player-status", () => {
+        const player: Player = {
+            id: "playerId1",
+            name: "KevinB",
+            score: 0,
+            status: PlayerStatus.Playing,
+        };
+        gameState.value.players = [player];
+
+        mockSocket.simulateEvent("player-status", "playerId1", PlayerStatus.Lobby);
+
+        expect(gameState.value.players.find((p) => p.id === player.id)!.status).toBe(
+            PlayerStatus.Lobby,
+        );
     });
 });
