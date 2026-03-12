@@ -94,7 +94,7 @@ async function onJoin(playerName: string, code: string) {
 
         <JoinDialog v-model="showJoindialog" @join="onJoin" />
 
-        <NameDialog v-model="showNameDialog" @submit="createAsPlayer" />
+        <NameDialog v-model="showNameDialog" @submit="createAsPlayer" :closable="false" />
     </div>
 </template>
 
