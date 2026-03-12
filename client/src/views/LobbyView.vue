@@ -85,7 +85,7 @@ async function handleNameSubmit(name: string) {
 
 <template>
     <div class="flex flex-col items-center justify-start p-5 gap-y-3 h-screen">
-        <GameCode :code="gameState.code" />
+        <GameCode :code="gameState.code" class="mt-10 md:mt-0" />
 
         <QRCode
             :value="joinURL"
@@ -123,7 +123,7 @@ async function handleNameSubmit(name: string) {
 
         <PlayerList :players="gameState.players" class="flex-1 min-h-0 overflow-y-auto" />
 
-        <div class="flex flex-col w-full mb-30 items-center">
+        <div class="flex flex-col w-full mb-30 md:mb-20 items-center">
             <Button v-if="isHost" @click="startGame" class="w-full max-w-xs">Start Game</Button>
             <Button
                 @click="leaveGame()"
