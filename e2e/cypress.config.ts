@@ -4,7 +4,7 @@ export default defineConfig({
     allowCypressEnv: false,
 
     e2e: {
-        baseUrl: "http://localhost:5173",
+        baseUrl: "http://dat076.cse.chalmers.se:5025",
         setupNodeEvents(_on, _config) {
             // implement node event listeners here
         },

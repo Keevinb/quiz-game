@@ -1,5 +1,5 @@
 declare namespace Cypress {
     interface Chainable {
-        createGame: Chainable<void>;
+        createGame(): Chainable<void>;
     }
 }
