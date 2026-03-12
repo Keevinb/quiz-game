@@ -1,7 +1,12 @@
 import type { NextFunction, Request, Response } from "express";
 import { HttpError } from "@src/router/httpError.js";
 
-//_next is required by Express for error middleware signature
+/**
+ * Global Express error-handling middleware.
+ *
+ * @remarks
+ * Converts {@link HttpError} instances into structured responses and falls back to 500.
+ */
 export function ErrorHandler(
     err: unknown,
     _req: Request,
