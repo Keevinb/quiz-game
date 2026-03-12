@@ -168,12 +168,22 @@ describe("socket events", () => {
             score: 0,
             status: PlayerStatus.Playing,
         };
-        gameState.value.players = [player];
+        const sameStatusPlayer: Player = {
+            id: "playerId2",
+            name: "Kevin",
+            score: 0,
+            status: PlayerStatus.Playing,
+        };
+
+        gameState.value.players = [player, sameStatusPlayer];
 
         mockSocket.simulateEvent("player-status", "playerId1", PlayerStatus.Lobby);
 
         expect(gameState.value.players.find((p) => p.id === player.id)!.status).toBe(
             PlayerStatus.Lobby,
+        );
+        expect(gameState.value.players.find((p) => p.id === sameStatusPlayer.id)!.status).toBe(
+            PlayerStatus.Playing,
         );
     });
 });
