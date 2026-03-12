@@ -1,7 +1,7 @@
 import { defineConfig } from "cypress";
 
 export default defineConfig({
-    allowCypressEnv: false,
+    allowCypressEnv: true,
 
     e2e: {
         baseUrl: "http://dat076.cse.chalmers.se:5025",
