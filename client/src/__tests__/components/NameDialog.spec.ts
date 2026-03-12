@@ -32,4 +32,14 @@ describe("NameDialog", () => {
         expect(wrapper.emitted("submit")).toBeUndefined();
         expect(wrapper.text()).toContain("Player name is required");
     });
+    it("pressing enter on keyboard submits form", async () => {
+        const wrapper = mount(NameDialog, {
+            props: { modelValue: true, boolean: false },
+        });
+
+        await wrapper.find("#name").setValue("Fred");
+        await wrapper.find("#name").trigger("keypress", { key: "Enter" });
+
+        expect(wrapper.emitted("submit")?.[0]).toEqual(["Fred"]);
+    });
 });

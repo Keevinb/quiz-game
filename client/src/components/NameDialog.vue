@@ -25,13 +25,12 @@ function handleEnter(event: KeyboardEvent) {
 </script>
 
 <template>
-    <Dialog v-model:visible="visible" :closable="props.closable">
+    <Dialog v-model:visible="visible" :closable="props.closable" @keypress="handleEnter">
         <span class="block mb-8"> Enter your name </span>
-        <div class="flex items-center gap-4 mb-4">
+        <div class="flex items-center gap-4 mb-4" >
             <IftaLabel>
                 <InputText
                     v-model="playerName"
-                    @keydown="handleEnter"
                     :aria-multiline="false"
                     required
                     id="name"

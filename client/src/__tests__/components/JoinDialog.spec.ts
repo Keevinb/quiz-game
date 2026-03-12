@@ -17,4 +17,15 @@ describe("JoinDialog", () => {
 
         expect(wrapper.emitted("join")?.[0]).toEqual(["Fred", "2345"]);
     });
+    it("pressing enter on keyboard submits form", async () => {
+        const wrapper = mount(JoinDialog, {
+            props: { modelValue: true },
+        });
+
+        await wrapper.find("#playername").setValue("Fred");
+        await wrapper.find("#code").setValue("2345");
+        await wrapper.find("#code").trigger("keypress", { key: "Enter" });
+
+        expect(wrapper.emitted("join")?.[0]).toEqual(["Fred", "2345"]);
+    })
 });
