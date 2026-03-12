@@ -7,12 +7,17 @@ import { HttpError } from "@src/router/httpError.js";
 import type { GameModeStrategy } from "./gameModeStrategy.js";
 import type { IQuestionService } from "@src/service/questionInterface.js";
 
+/**
+ * Game mode strategy implementing the quiz gameplay.
+ */
 export class QuizGameMode implements GameModeStrategy {
+    /** Creates a new quiz game mode strategy. */
     constructor(
         private broadcaster: Broadcaster,
         private questionService: IQuestionService,
     ) {}
 
+    /** Prepares the game for starting by resetting players and generating rounds. */
     async initialize(game: Game): Promise<void> {
         if (game.players.size < 1) throw new HttpError("Can't start game without players", 400);
 
@@ -45,6 +50,7 @@ export class QuizGameMode implements GameModeStrategy {
         game.modeState.rounds = rounds;
     }
 
+    /** Starts the first round of the quiz game. */
     startGame(game: Game): void {
         if (game.phase !== GamePhase.Lobby) {
             throw new HttpError("Game can only be started from lobby", 400);
@@ -74,6 +80,7 @@ export class QuizGameMode implements GameModeStrategy {
         );
     }
 
+    /** Starts the next round of the quiz game if available. */
     startRound(game: Game): void {
         if (game.phase !== GamePhase.RoundResult) {
             throw new HttpError("Can't start next round", 400);
@@ -109,6 +116,11 @@ export class QuizGameMode implements GameModeStrategy {
         );
     }
 
+    /**
+     * Submits an answer for a player in the current round and updates scoring.
+     *
+     * @param answer - Answer value (0–100).
+     */
     submitAnswer(game: Game, playerId: string, answer: number): void {
         const player = game.players.get(playerId)!;
         if (player.status !== PlayerStatus.Playing) {
@@ -138,6 +150,7 @@ export class QuizGameMode implements GameModeStrategy {
         }
     }
 
+    /** Ends the current round and broadcasts the result to all players. */
     endRound(game: Game): void {
         if (game.phase !== GamePhase.Playing) return;
         if (game.roundTimer) {
@@ -161,6 +174,7 @@ export class QuizGameMode implements GameModeStrategy {
         );
     }
 
+    /** Marks a player as ready to play again by returning them to the lobby. */
     playAgain(game: Game, playerId: string): void {
         const player = game.players.get(playerId)!;
 

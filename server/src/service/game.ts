@@ -5,12 +5,24 @@ import type { GameModeProvider } from "./modes/gameModeProvider.js";
 import { StateMapper } from "@src/mapper/stateMapper.js";
 import type { Game } from "@src/model/game.js";
 
+/**
+ * Service responsible for running games after they have been created in a lobby.
+ *
+ * @remarks
+ * This delegates mode-specific behavior to a {@link GameModeProvider}.
+ */
 export class GameService {
+    /** Creates a new game service. */
     constructor(
         private gameManager: GameManager,
         private modeProvider: GameModeProvider,
     ) {}
 
+    /**
+     * Starts a game for the given lobby code if requested by the host.
+     *
+     * @throws {HttpError} If the caller is not the host or the game is missing.
+     */
     async startGame(code: string, hostId: string): Promise<void> {
         const game = this.getGameOrThrow(code);
 
@@ -23,6 +35,11 @@ export class GameService {
         mode.startGame(game);
     }
 
+    /**
+     * Submits an answer for the current round on behalf of a player.
+     *
+     * @param answer - Answer value (0–100).
+     */
     submitAnswer(code: string, playerId: string, answer: number): void {
         const game = this.getGameOrThrow(code);
 
@@ -32,6 +49,7 @@ export class GameService {
         mode.submitAnswer(game, playerId, answer);
     }
 
+    /** Starts the next round in an ongoing game. */
     startRound(code: string, hostId: string): void {
         const game = this.getGameOrThrow(code);
 
@@ -43,6 +61,7 @@ export class GameService {
         mode.startRound(game);
     }
 
+    /** Lets a player opt into playing again after the game has finished. */
     playAgain(code: string, playerId: string): void {
         const game = this.getGameOrThrow(code);
 
@@ -69,6 +88,11 @@ export class GameService {
         }
     }
 
+    /**
+     * Returns the client-safe representation of the game state for a given player.
+     *
+     * @throws {HttpError} If the player is not part of the game.
+     */
     getClientState(code: string, playerId: string): ClientGameState {
         const game = this.getGameOrThrow(code);
 
@@ -78,11 +102,13 @@ export class GameService {
         return StateMapper.toClientState(game);
     }
 
+    /** Checks whether the given player is the host of the game. */
     isHost(code: string, playerId: string): boolean {
         const game = this.getGameOrThrow(code);
         return playerId === game.hostId;
     }
 
+    /** Rejoins a running game, returning state and metadata that the client needs. */
     rejoinGame(
         code: string,
         playerId: string,

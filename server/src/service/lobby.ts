@@ -24,12 +24,21 @@ import { HttpError } from "@src/router/httpError.js";
 import { StateMapper } from "@src/mapper/stateMapper.js";
 import type { Game, QuizModeState } from "@src/model/game.js";
 
+/**
+ * Service responsible for creating games and managing the lobby phase.
+ */
 export class LobbyService {
+    /** Creates a new lobby service. */
     constructor(
         private broadcaster: Broadcaster,
         private gameManager: GameManager,
     ) {}
 
+    /**
+     * Creates a new game with a unique lobby code and host id.
+     *
+     * @returns A tuple of `[code, hostId]`.
+     */
     createGame(): [string, string] {
         const hostId = nanoid();
 
@@ -63,6 +72,7 @@ export class LobbyService {
         return [code, hostId];
     }
 
+    /** Adds a player to an existing lobby. */
     joinGame(code: string, playerName: string): { playerId: string; clientState: ClientGameState } {
         const game = this.getGameOrThrow(code);
         if (game.players.size >= MAX_PLAYERS) throw new HttpError("Lobby is full", 409);
@@ -88,6 +98,7 @@ export class LobbyService {
         return { playerId, clientState };
     }
 
+    /** Rejoins a lobby, returning the current client state and host flags. */
     rejoinLobby(
         code: string,
         playerId: string,
@@ -109,6 +120,7 @@ export class LobbyService {
         return { clientState, isHost, isHostPlayer };
     }
 
+    /** Updates game settings and mode, only allowed for the host. */
     updateSettings(code: string, hostId: string, mode: GameMode, settings: GameSettings): void {
         const game = this.getGameOrThrow(code);
         if (hostId !== game.hostId) throw new HttpError("Only the host can change settings", 403);
@@ -119,6 +131,7 @@ export class LobbyService {
         this.broadcaster.sendToRoom(code, "settings-updated", mode, settings);
     }
 
+    /** Ensures the host is also participating as a player in the lobby. */
     hostPlayer(code: string, hostId: string, name: string): void {
         const game = this.getGameOrThrow(code);
         if (game.phase !== GamePhase.Lobby) {
@@ -139,6 +152,7 @@ export class LobbyService {
         }
     }
 
+    /** Switches the host from being a player to being a presenter only. */
     hostPresenter(code: string, hostId: string): void {
         const game = this.getGameOrThrow(code);
         if (game.phase !== GamePhase.Lobby) {
@@ -152,6 +166,7 @@ export class LobbyService {
         }
     }
 
+    /** Removes a player from the lobby and reassigns or cleans up host state. */
     leaveLobby(code: string, playerId: string): void {
         const game = this.getGameOrThrow(code);
 

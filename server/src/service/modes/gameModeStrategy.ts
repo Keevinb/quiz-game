@@ -1,5 +1,8 @@
 import type { Game } from "@src/model/game.js";
 
+/**
+ * Strategy interface for mode-specific game logic.
+ */
 export interface GameModeStrategy {
     initialize(game: Game): Promise<void>;
     startGame(game: Game): void;

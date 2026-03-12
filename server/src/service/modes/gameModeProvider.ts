@@ -4,6 +4,9 @@ import type { GameModeStrategy } from "./gameModeStrategy.js";
 import { QuizGameMode } from "./quizMode.js";
 import type { IQuestionService } from "../questionInterface.js";
 
+/**
+ * Provides the game mode strategy for a given mode type.
+ */
 export class GameModeProvider {
     private quizMode: QuizGameMode;
 
