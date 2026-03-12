@@ -6,7 +6,7 @@ import { defineComponent, nextTick } from "vue";
 describe("useIsMobile", () => {
     // Helper to change window width in JSDOM
     function setWindowWidth(width: number) {
-        Object.defineProperty(window, 'innerWidth', {
+        Object.defineProperty(window, "innerWidth", {
             writable: true,
             configurable: true,
             value: width,
@@ -19,14 +19,14 @@ describe("useIsMobile", () => {
 
     it("should initialize with correct value", () => {
         setWindowWidth(500);
-        // We use a dummy component because onMounted/onUnmounted 
+        // We use a dummy component because onMounted/onUnmounted
         // need a component context to run.
         const TestComponent = defineComponent({
             setup() {
                 const isMobile = useIsMobile(640);
                 return { isMobile };
             },
-            template: "<div></div>"
+            template: "<div></div>",
         });
 
         const wrapper = mount(TestComponent);
@@ -39,7 +39,7 @@ describe("useIsMobile", () => {
                 const isMobile = useIsMobile(640);
                 return { isMobile };
             },
-            template: "<div></div>"
+            template: "<div></div>",
         });
 
         const wrapper = mount(TestComponent);
@@ -48,27 +48,27 @@ describe("useIsMobile", () => {
         //Resize to mobile
         setWindowWidth(500);
         window.dispatchEvent(new Event("resize"));
-        
+
         await nextTick();
         expect(wrapper.vm.isMobile).toBe(true);
 
         //Resize back to desktop
         setWindowWidth(1000);
         window.dispatchEvent(new Event("resize"));
-        
+
         await nextTick();
         expect(wrapper.vm.isMobile).toBe(false);
     });
 
     it("should cleanup event listener on unmount", () => {
         const removeSpy = vi.spyOn(window, "removeEventListener");
-        
+
         const TestComponent = defineComponent({
             setup() {
                 const isMobile = useIsMobile();
                 return { isMobile };
             },
-            template: "<div></div>"
+            template: "<div></div>",
         });
 
         const wrapper = mount(TestComponent);

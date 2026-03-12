@@ -118,7 +118,7 @@ async function adminAuthentication(
         if (response.status === 204) {
             return next();
         } else {
-            return next({ path: "/login"});
+            return next({ path: "/login" });
         }
     } catch (error) {
         console.log(error);
@@ -137,7 +137,7 @@ async function isAdminLoggedIn(
         const response = await api.get("/admin/is-logged-in");
         if (response.status === 200) {
             if (response.data) {
-                return next({ path: "/admin"});
+                return next({ path: "/admin" });
             } else {
                 return next();
             }

@@ -83,7 +83,7 @@ describe("GameView Router Guard Integration", () => {
     it("successfully covers all branches of the navigation guard", async () => {
         const wrapper = mount(GameView);
         // Access the exposed function from the wrapper
-        
+
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const guard = (wrapper.vm as any).handleNavigationGuard;
         const next = vi.fn();

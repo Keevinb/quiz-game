@@ -13,7 +13,7 @@ vi.mock("@/services/api", () => ({
 }));
 
 // Mock leavegame
-const mockLeaveGame = vi.fn()
+const mockLeaveGame = vi.fn();
 
 vi.mock("@/composables/leaveGame", () => ({
     isLeaving: { value: false, __v_isRef: true },
@@ -160,7 +160,7 @@ describe("LobbyView Router Guard Integration", () => {
         isLeaving.value = true;
         guard({ path: "/" }, {}, next);
         expect(next).toHaveBeenCalledWith();
-        
+
         // Moving to game (Allowed)
         next.mockClear();
         isLeaving.value = false;

@@ -39,7 +39,7 @@ describe("JoinView.vue", () => {
 
     it("renders the NameDialog by default", () => {
         const wrapper = mount(JoinView);
-        
+
         const dialog = wrapper.findComponent({ name: "NameDialog" });
         expect(dialog.exists()).toBe(true);
         expect(dialog.props("modelValue")).toBe(true);
@@ -52,8 +52,12 @@ describe("JoinView.vue", () => {
             statusText: "OK",
             data: {
                 playerId: "player-123",
-                clientState: { code: "1234", players: [{ id: "player-123", name: "Kevin", score: 0 }], status: "lobby" }
-            }
+                clientState: {
+                    code: "1234",
+                    players: [{ id: "player-123", name: "Kevin", score: 0 }],
+                    status: "lobby",
+                },
+            },
         };
         (api.post as Mock).mockResolvedValue(mockResponse);
 

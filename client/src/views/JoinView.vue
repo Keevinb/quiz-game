@@ -27,7 +27,7 @@ async function createAsPlayer(playerName: string) {
 
 <template>
     <div>
-        <NameDialog v-model="showDialog" @submit="createAsPlayer" :closable="false"/>
+        <NameDialog v-model="showDialog" @submit="createAsPlayer" :closable="false" />
     </div>
 </template>
 
