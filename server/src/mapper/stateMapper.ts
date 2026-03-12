@@ -2,7 +2,11 @@ import { GameMode, GamePhase, type ClientGameState } from "@shared/game/model.js
 import type { QuizState } from "@shared/game/quiz.js";
 import type { Game, QuizModeState } from "@src/model/game.js";
 
+/**
+ * Maps internal server game state to the client-safe representation.
+ */
 export class StateMapper {
+    /** Converts a server game instance to the client-safe state shape. */
     static toClientState(game: Game): ClientGameState {
         if (game.modeState.mode === GameMode.Quiz) {
             return this.mapQuizState(game);
