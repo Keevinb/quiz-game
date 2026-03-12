@@ -27,11 +27,15 @@ import {
 let lobbyService: LobbyService;
 let gameService: GameService;
 
+/** Initializes the game router with its required services. */
 export function initGameRouter(lobby: LobbyService, game: GameService) {
     lobbyService = lobby;
     gameService = game;
 }
 
+/**
+ * Express router exposing all player game and lobby endpoints.
+ */
 export const gameRouter = express.Router();
 
 gameRouter.post(

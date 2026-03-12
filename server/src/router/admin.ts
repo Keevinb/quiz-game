@@ -22,11 +22,16 @@ import {
 
 let adminService: AdminService;
 let questionService: IQuestionService;
+
+/** Initializes the admin router with its required services. */
 export function initAdminRouter(admin: AdminService, question: IQuestionService) {
     adminService = admin;
     questionService = question;
 }
 
+/**
+ * Express router exposing all admin-only endpoints.
+ */
 export const adminRouter = express.Router();
 
 adminRouter.post(
