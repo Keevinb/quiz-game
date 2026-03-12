@@ -123,7 +123,7 @@ async function handleNameSubmit(name: string) {
 
         <PlayerList :players="gameState.players" class="flex-1 min-h-0 overflow-y-auto" />
 
-        <div class="flex flex-col w-full mb-20 items-center">
+        <div class="flex flex-col w-full mb-30 items-center">
             <Button v-if="isHost" @click="startGame" class="w-full max-w-xs">Start Game</Button>
             <Button
                 @click="leaveGame()"
