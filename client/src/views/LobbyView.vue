@@ -9,7 +9,13 @@ import QRCode from "@/components/lobby/QRCode.vue";
 import { ref } from "vue";
 import { useIsMobile } from "@/composables/isMobile";
 import { isLeaving, useLeaveGame } from "@/composables/leaveGame";
-import { onBeforeRouteLeave, type NavigationGuardNext, type RouteLocationNormalized, type RouteLocationNormalizedLoadedGeneric } from "vue-router";
+import {
+    onBeforeRouteLeave,
+    type NavigationGuardNext,
+    type RouteLocationNormalized,
+    type RouteLocationNormalizedLoadedGeneric,
+} from "vue-router";
+import NameDialog from "@/components/NameDialog.vue";
 
 const code = gameState.value.code;
 const QRCodeClicked = ref(false);
@@ -21,7 +27,11 @@ const joinURL = baseURL + "/join/" + code;
 
 const leaveGame = useLeaveGame();
 
-const handleNavigationGuard = (to: RouteLocationNormalized, _from: RouteLocationNormalizedLoadedGeneric, next: NavigationGuardNext) => {
+const handleNavigationGuard = (
+    to: RouteLocationNormalized,
+    _from: RouteLocationNormalizedLoadedGeneric,
+    next: NavigationGuardNext,
+) => {
     if (isLeaving.value) {
         next();
         return;
@@ -39,7 +49,7 @@ onBeforeRouteLeave(handleNavigationGuard);
 
 // EXPOSE it specifically tests
 defineExpose({
-    handleNavigationGuard
+    handleNavigationGuard,
 });
 
 function startGame() {
@@ -136,7 +146,7 @@ async function handleNameSubmit(name: string) {
             </div>
         </Dialog>
 
-        <NameDialog v-model="showNameDialog" @submit="handleNameSubmit" />
+        <NameDialog v-model="showNameDialog" @submit="handleNameSubmit" :closable="true" />
     </div>
 </template>
 

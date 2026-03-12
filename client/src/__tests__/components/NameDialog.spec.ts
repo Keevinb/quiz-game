@@ -5,7 +5,7 @@ import NameDialog from "@/components/NameDialog.vue";
 describe("NameDialog", () => {
     it("emits submit with player name", async () => {
         const wrapper = mount(NameDialog, {
-            props: { modelValue: true },
+            props: { modelValue: true, closable: false },
         });
 
         await wrapper.find("input").setValue("Fred");
@@ -19,9 +19,10 @@ describe("NameDialog", () => {
 
     it("does not emit submit when name is only whitespace", async () => {
         const wrapper = mount(NameDialog, {
-            props: { modelValue: true },
+            props: { modelValue: true, closable: false },
         });
 
+        expect(wrapper.text()).not.toContain("Player name is required");
         await wrapper.find("input").setValue("     ");
         await wrapper
             .findAll("button")
@@ -29,5 +30,6 @@ describe("NameDialog", () => {
             ?.trigger("click");
 
         expect(wrapper.emitted("submit")).toBeUndefined();
+        expect(wrapper.text()).toContain("Player name is required");
     });
 });
