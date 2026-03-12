@@ -64,7 +64,7 @@ export class QuestionService implements IQuestionService {
      * @param id The ID of the question to update.
      * @param updates The fields to update.
      * @returns Promise resolving to the updated question.
-     * @throws HttpError if the question does not exist.
+     * @throws {HttpError} if the question does not exist.
      */
     async updateQuestion(id: number, updates: Partial<Omit<Question, "id">>): Promise<Question> {
         const question = await QuestionModel.findByPk(id);
@@ -76,7 +76,7 @@ export class QuestionService implements IQuestionService {
      * Deletes a question from the database.
      * @param id The ID of the question to delete.
      * @returns Promise that resolves when deletion is complete.
-     * @throws HttpError if the question does not exist.
+     * @throws {HttpError} if the question does not exist.
      */
     async deleteQuestion(id: number): Promise<void> {
         const question = await QuestionModel.findByPk(id);
