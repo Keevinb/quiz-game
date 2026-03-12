@@ -11,6 +11,8 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "cypress": "^15.11.0"
+    "@types/node": "^25.4.0",
+    "cypress": "^15.11.0",
+    "typescript": "^5.9.3"
   }
 }
