@@ -34,6 +34,14 @@ export function initAdminRouter(admin: AdminService, question: IQuestionService)
  */
 export const adminRouter = express.Router();
 
+/**
+ * @route   POST /login
+ * @desc    Authenticate admin and initialize session
+ * @body    {LoginRequest} username, password
+ * @res     {204} Success
+ * @res     {400} Validation Error
+ * @res     {401} Invalid credentials
+ */
 adminRouter.post(
     "/login",
     validateBody(LoginRequestSchema),
@@ -47,7 +55,11 @@ adminRouter.post(
     }),
 );
 
-//Endpoint used to check if admin is already logged in and to avoid error from requireAdmin
+/**
+ * @route   GET /is-logged-in
+ * @desc    Check if the current requester has an active admin session
+ * @res     {200} boolean
+ */
 adminRouter.get(
     "/is-logged-in",
     asyncHandler(async (req: Request, res: Response) => {
@@ -55,6 +67,13 @@ adminRouter.get(
     }),
 );
 
+/**
+ * @route   POST /verify
+ * @desc    Middleware-protected verification check
+ * @access  Admin Only
+ * @res     {204} Success
+ * @res     {401} Unauthorized
+ */
 adminRouter.post(
     "/verify",
     requireAdmin,
@@ -63,6 +82,13 @@ adminRouter.post(
     }),
 );
 
+/**
+ * @route   POST /logout
+ * @desc    Destroy admin session
+ * @access  Admin Only
+ * @res     {204} Success
+ * @res     {401} Unauthorized
+ */
 adminRouter.post(
     "/logout",
     requireAdmin,
@@ -72,6 +98,13 @@ adminRouter.post(
     }),
 );
 
+/**
+ * @route   GET /question
+ * @desc    Retrieve all questions
+ * @access  Admin Only
+ * @res     {200} QuestionsResponse (List of questions)
+ * @res     {401} Unauthorized
+ */
 adminRouter.get(
     "/question",
     requireAdmin,
@@ -82,6 +115,15 @@ adminRouter.get(
     }),
 );
 
+/**
+ * @route   POST /question
+ * @desc    Create a new question
+ * @access  Admin Only
+ * @body    {QuestionRequest} text: string, answer: number, difficulty: string
+ * @res     {201} QuestionResponse (id: number, text: string, answer: number, difficulty: string)
+ * @res     {400} Validation Error, Invalid question difficulty, answer or text
+ * @res     {401} Unauthorized
+ */
 adminRouter.post(
     "/question",
     requireAdmin,
@@ -99,6 +141,17 @@ adminRouter.post(
     ),
 );
 
+/**
+ * @route   PATCH /question/:id
+ * @desc    Update an existing question by ID
+ * @access  Admin Only
+ * @params  id: number
+ * @body    {UpdateQuestionRequest} (text: string, answer: number, difficulty: string)
+ * @res     {200} QuestionResponse (id: number, text: string, answer: number, difficulty: string)
+ * @res     {400} Validation Error, Invalid ID, Invalid question difficulty, answer or text
+ * @res     {401} Unauthorized
+ * @res     {404} Question not found
+ */
 adminRouter.patch(
     "/question/:id",
     requireAdmin,
@@ -116,6 +169,15 @@ adminRouter.patch(
     ),
 );
 
+/**
+ * @route   DELETE /question/:id
+ * @desc    Remove a question by ID
+ * @access  Admin Only
+ * @params  id: number
+ * @res     {204} Success
+ * @res     {400} Invalid ID format, Validation Error
+ * @res     {401} Unauthorized
+ */
 adminRouter.delete(
     "/question/:id",
     requireAdmin,
