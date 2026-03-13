@@ -9,9 +9,7 @@ sequenceDiagram
     note over Host, Player: Lobby
 
     Host->>Server: POST /game/create
-    Host->>Server: Socket: register
     Player->>Server: POST /game/join
-    Player->>Server: Socket: register
     Server-->>Host: player-joined
     Server-->>Player: player-joined
     Host->>Server: POST /game/settings
@@ -31,12 +29,12 @@ sequenceDiagram
         Server-->>Host: round-ended
         Server-->>Player: round-ended
         Host->>Server: POST /next-round
-        Server-->>Host: round-started
-        Server-->>Player: round-started
+        alt More rounds
+            Server-->>Host: round-started
+            Server-->>Player: round-started
+        else No more rounds
+            Server-->>Host: game-finished
+            Server-->>Player: game-finished
+        end
     end
-
-    note over Host, Player: Finisheds
-
-    Server-->>Host: game-finished
-    Server-->>Player: game-finished
 ```
