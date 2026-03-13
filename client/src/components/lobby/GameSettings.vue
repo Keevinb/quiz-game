@@ -61,7 +61,7 @@ function decTime() {
         </div>
 
         <div class="flex flex-col items-center">
-            <i class="pi pi-stopwatch text-xl! text-amber-400" title="Time per question"></i>
+            <i class="pi pi-stopwatch text-xl! text-amber-400" title="Time per question (seconds)"></i>
             <div class="flex items-center gap-2">
                 <i
                     v-if="isHost"
