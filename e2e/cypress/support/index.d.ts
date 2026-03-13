@@ -2,5 +2,8 @@ declare namespace Cypress {
     interface Chainable {
         createGame(): Chainable<void>;
         adminLogin(): Chainable<void>;
+        setupHostPlayer(name: string): Chainable<void>;
+        setupHostPresenter(): Chainable<void>;
+        configureSettings(): Chainable<void>;
     }
 }

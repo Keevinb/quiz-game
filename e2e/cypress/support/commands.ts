@@ -27,14 +27,38 @@
 Cypress.Commands.add("createGame", () => {
     cy.visit("/");
     cy.contains("Create Game").click();
+    cy.url().should("include", "/lobby/");
+});
+
+Cypress.Commands.add("setupHostPlayer", (name: string) => {
+    cy.get(".pi-user").click();
+    cy.get("input").type(name);
+    cy.contains("Continue").click();
+    cy.contains("span", name).should("be.visible");
+});
+
+Cypress.Commands.add("setupHostPresenter", () => {
+    cy.get(".pi-desktop").click();
+});
+
+Cypress.Commands.add("configureSettings", () => {
+    // go to 6 questions
+    cy.get(".pi-question-circle").parent().find(".pi-caret-left").click();
+    cy.get(".pi-question-circle").parent().find(".pi-caret-left").click();
+    cy.get(".pi-question-circle").parent().find(".pi-caret-left").click();
+
+    // go to 15 seconds
+    cy.get(".pi-stopwatch").parent().find(".pi-caret-left").click();
+    cy.get(".pi-stopwatch").parent().find(".pi-caret-left").click();
+    cy.get(".pi-stopwatch").parent().find(".pi-caret-left").click();
 });
 
 Cypress.Commands.add("adminLogin", () => {
     cy.visit("/login");
     //Have to use this deprecated Cypress.env because it won't work without it.
-    const username = Cypress.env('ADMIN_USERNAME');
-    const password = Cypress.env('ADMIN_PASSWORD');
+    const username = Cypress.env("ADMIN_USERNAME");
+    const password = Cypress.env("ADMIN_PASSWORD");
     cy.get("input#username").type(username);
     cy.get("input#password").type(password);
     cy.get("button").contains("Login").click();
-})
+});
