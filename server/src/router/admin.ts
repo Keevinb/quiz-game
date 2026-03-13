@@ -37,7 +37,7 @@ export const adminRouter = express.Router();
 /**
  * @route   POST /login
  * @desc    Authenticate admin and initialize session
- * @body    {LoginRequest} username, password
+ * @body    {LoginRequest} username: string, password: string
  * @res     {204} Success
  * @res     {400} Validation Error
  * @res     {401} Invalid credentials
@@ -102,7 +102,7 @@ adminRouter.post(
  * @route   GET /question
  * @desc    Retrieve all questions
  * @access  Admin Only
- * @res     {200} QuestionsResponse (List of questions)
+ * @res     {200} QuestionsResponse (questions: Question[])
  * @res     {401} Unauthorized
  */
 adminRouter.get(

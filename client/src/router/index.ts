@@ -3,7 +3,6 @@ import { joinRoom } from "@/services/socket";
 import {
     answeredPlayers,
     gameState,
-    hasAnswered,
     isHost,
     isHostPlayer,
     yourPlayerId,
@@ -48,7 +47,7 @@ async function reconnectLobby(
         const code = to.params.code as string;
         if (code) {
             try {
-                const response = await api.post(`/game/rejoin-lobby/${code}`);
+                const response = await api.get(`/game/rejoin-lobby/${code}`);
                 if (response.status === 200) {
                     const data = response.data as RejoinLobbyResponse;
                     joinRoom(code, data.playerId);
@@ -81,7 +80,7 @@ async function reconnectGame(
         const code = to.params.code as string;
         if (code) {
             try {
-                const response = await api.post(`/game/rejoin-game/${code}`);
+                const response = await api.get(`/game/rejoin-game/${code}`);
                 if (response.status === 200) {
                     const data = response.data as RejoinGameResponse;
                     joinRoom(code, data.playerId);
@@ -89,7 +88,6 @@ async function reconnectGame(
                     gameState.value = data.clientState;
                     isHost.value = data.isHost;
                     isHostPlayer.value = data.isHostPlayer;
-                    hasAnswered.value = data.hasAnswered;
                     answeredPlayers.value = new Set(data.answeredPlayers);
                     return next();
                 } else {

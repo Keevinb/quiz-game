@@ -48,7 +48,6 @@ export interface RejoinGameResponse {
     clientState: ClientGameState;
     isHost: boolean;
     isHostPlayer: boolean;
-    hasAnswered: boolean;
     answeredPlayers: string[];
 }
 

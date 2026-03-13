@@ -23,7 +23,6 @@ vi.mock("@/stores/state", () => ({
     gameState: { value: null, __v_isRef: true },
     isHost: { value: false, __v_isRef: true },
     isHostPlayer: { value: false, __v_isRef: true },
-    hasAnswered: { value: false, __v_isRef: true },
     answeredPlayers: { value: new Set(), __v_isRef: true },
 }));
 
@@ -45,7 +44,7 @@ describe("Router Guards", () => {
 
         it("should reconnect if initial load with valid code", async () => {
             // Mock successful response
-            (api.post as Mock).mockResolvedValue({
+            (api.get as Mock).mockResolvedValue({
                 status: 200,
                 data: {
                     playerId: "p1",
@@ -58,19 +57,19 @@ describe("Router Guards", () => {
             // Simulate navigation from START_LOCATION (Page Refresh)
             await resetRouter.push("/lobby/1234");
 
-            expect(api.post).toHaveBeenCalledWith("/game/rejoin-lobby/1234");
+            expect(api.get).toHaveBeenCalledWith("/game/rejoin-lobby/1234");
             expect(joinRoom).toHaveBeenCalledWith("1234", "p1");
             expect(yourPlayerId.value).toBe("p1");
             expect(isHost.value).toBe(true);
         });
 
         it("should redirect to home if rejoin fails", async () => {
-            (api.post as Mock).mockRejectedValue({ status: 400 }); // mock failed rejoin attempt
+            (api.get as Mock).mockRejectedValue({ status: 400 }); // mock failed rejoin attempt
             //Need to reset router in order to mock an initial load/refresh
 
             await resetRouter.push("/lobby/9999");
 
-            expect(api.post).toHaveBeenCalledWith("/game/rejoin-lobby/9999");
+            expect(api.get).toHaveBeenCalledWith("/game/rejoin-lobby/9999");
             expect(resetRouter.currentRoute.value.path).toBe("/");
         });
     });
@@ -84,7 +83,7 @@ describe("Router Guards", () => {
 
         it("should reconnect if initial load with valid code", async () => {
             // Mock successful response
-            (api.post as Mock).mockResolvedValue({
+            (api.get as Mock).mockResolvedValue({
                 status: 200,
                 data: {
                     playerId: "p1",
@@ -97,17 +96,17 @@ describe("Router Guards", () => {
             // Simulate navigation from START_LOCATION (Page Refresh)
             await resetRouter.push("/game/1234");
 
-            expect(api.post).toHaveBeenCalledWith("/game/rejoin-game/1234");
+            expect(api.get).toHaveBeenCalledWith("/game/rejoin-game/1234");
             expect(joinRoom).toHaveBeenCalledWith("1234", "p1");
             expect(yourPlayerId.value).toBe("p1");
             expect(isHost.value).toBe(true);
         });
 
         it("should redirect to home if rejoin fails", async () => {
-            (api.post as Mock).mockRejectedValue({ status: 400 }); // mock failed rejoin attempt
+            (api.get as Mock).mockRejectedValue({ status: 400 }); // mock failed rejoin attempt
 
             await resetRouter.push("/game/9999");
-            expect(api.post).toHaveBeenCalledWith("/game/rejoin-game/9999");
+            expect(api.get).toHaveBeenCalledWith("/game/rejoin-game/9999");
             expect(resetRouter.currentRoute.value.path).toBe("/");
         });
     });

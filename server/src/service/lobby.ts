@@ -125,6 +125,9 @@ export class LobbyService {
         const game = this.getGameOrThrow(code);
         if (hostId !== game.hostId) throw new HttpError("Only the host can change settings", 403);
         if (!this.settingsValid(settings)) throw new HttpError("invalid settings", 400);
+        if (game.phase !== GamePhase.Lobby) {
+            throw new HttpError("Can only change settings in the lobby", 400);
+        }
         game.modeState.mode = mode;
         game.settings = settings;
 
@@ -138,18 +141,21 @@ export class LobbyService {
             throw new HttpError("Can only swap to player in lobby", 400);
         }
         if (hostId !== game.hostId) throw new HttpError("Only host can swap to player", 403);
-
-        if (!game.players.has(hostId)) {
-            const player: Player = {
-                id: hostId,
-                name,
-                score: 0,
-                status: PlayerStatus.Lobby,
-            };
-
-            game.players.set(hostId, player);
-            this.broadcaster.sendToRoom(code, "player-joined", player);
+        if (game.players.values().some((p) => p.name === name)) {
+            throw new HttpError("Playername already exists", 409);
         }
+        if (game.players.has(hostId)) {
+            throw new HttpError("Host is already a player", 400);
+        }
+        const player: Player = {
+            id: hostId,
+            name,
+            score: 0,
+            status: PlayerStatus.Lobby,
+        };
+
+        game.players.set(hostId, player);
+        this.broadcaster.sendToRoom(code, "player-joined", player);
     }
 
     /** Switches the host from being a player to being a presenter only. */

@@ -33,8 +33,6 @@ export const yourPlayerId = ref("");
 /** Reactive reference to the current game state from the server. */
 export const gameState = ref<ClientGameState>(DEFAULT_GAME_STATE);
 
-/** Whether the current user has answered the active round. */
-export const hasAnswered = ref(false); // TODO: we can remove this, currently using computed hasAnswered from answeredPlayers
 /** Set of player ids that have submitted an answer for the current round. */
 export const answeredPlayers = ref<Set<string>>(new Set());
 
@@ -47,6 +45,5 @@ export function setDefaultState() {
     isHostPlayer.value = false;
     yourPlayerId.value = "";
     gameState.value = DEFAULT_GAME_STATE;
-    hasAnswered.value = false;
     answeredPlayers.value = new Set();
 }

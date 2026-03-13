@@ -116,7 +116,6 @@ export class GameService {
         clientState: ClientGameState;
         isHost: boolean;
         isHostPlayer: boolean;
-        hasAnswered: boolean;
         answeredPlayers: string[];
     } {
         const game = this.getGameOrThrow(code);
@@ -128,11 +127,10 @@ export class GameService {
         }
 
         const clientState = StateMapper.toClientState(game);
-        const hasAnswered = game.modeState.rounds[game.currentRoundIndex]!.answers.has(playerId);
         const answeredPlayers =
             game.modeState.rounds[game.currentRoundIndex]!.answers.keys().toArray();
 
-        return { clientState, isHost, isHostPlayer, hasAnswered, answeredPlayers };
+        return { clientState, isHost, isHostPlayer, answeredPlayers };
     }
 
     private getGameOrThrow(code: string): Game {

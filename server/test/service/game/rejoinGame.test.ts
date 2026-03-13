@@ -39,7 +39,6 @@ describe("GameService rejoinGame", () => {
 
         expect(states.isHost).toBe(false);
         expect(states.isHostPlayer).toBe(false);
-        expect(states.hasAnswered).toBe(true);
         expect(states.answeredPlayers).toContain(player.id);
         expect(states.clientState).toBeDefined();
     });
@@ -57,7 +56,6 @@ describe("GameService rejoinGame", () => {
 
         expect(states.isHost).toBe(false);
         expect(states.isHostPlayer).toBe(false);
-        expect(states.hasAnswered).toBe(false);
         expect(states.answeredPlayers).toEqual([]);
         expect(states.clientState).toBeDefined();
     });

@@ -19,7 +19,7 @@ test("/game/rejoin-lobby returns 200 with correct state for player", async () =>
     const playerAgent = SuperTest.agent(app);
     await playerAgent.post(`/game/join/${code}`).send({ playerName: "Kevin" } as JoinRequest);
 
-    const res2 = await playerAgent.post(`/game/rejoin-lobby/${code}`).send();
+    const res2 = await playerAgent.get(`/game/rejoin-lobby/${code}`).send();
     const body = res2.body as RejoinGameResponse;
 
     expect(res2.status).toBe(200);
@@ -37,7 +37,7 @@ test("/game/rejoin-lobby returns isHost true and isHostPlayer false for presente
     const playerAgent = SuperTest.agent(app);
     await playerAgent.post(`/game/join/${code}`).send({ playerName: "Kevin" });
 
-    const res2 = await hostAgent.post(`/game/rejoin-lobby/${code}`).send();
+    const res2 = await hostAgent.get(`/game/rejoin-lobby/${code}`).send();
     const body = res2.body as RejoinLobbyResponse;
 
     expect(res2.status).toBe(200);
@@ -52,7 +52,7 @@ test("/game/rejoin-lobby returns isHostPlayer true for player-host", async () =>
 
     await hostAgent.post(`/game/host-player/${code}`).send({ name: "Fred" });
 
-    const res2 = await hostAgent.post(`/game/rejoin-lobby/${code}`).send();
+    const res2 = await hostAgent.get(`/game/rejoin-lobby/${code}`).send();
     const body = res2.body as RejoinLobbyResponse;
 
     expect(res2.status).toBe(200);
@@ -68,7 +68,7 @@ test("/game/rejoin-lobby return 400 if playerId is missing from session", async 
     const code = (res1.body as CreateResponse).code;
 
     const noPlayerIdAgent = SuperTest.agent(app);
-    const res2 = await noPlayerIdAgent.post(`/game/rejoin-lobby/${code}`).send();
+    const res2 = await noPlayerIdAgent.get(`/game/rejoin-lobby/${code}`).send();
 
     expect(res2.status).toBe(400);
     expect((res2.body as ErrorResponse).error).toBeDefined();
@@ -80,7 +80,7 @@ test("/game/rejoin-lobby returns 404 if game doesn't exist", async () => {
     await agent.post("/game/create").send();
 
     const wrongCode = "1111";
-    const res = await agent.post(`/game/rejoin-lobby/${wrongCode}`).send();
+    const res = await agent.get(`/game/rejoin-lobby/${wrongCode}`).send();
 
     expect(res.status).toBe(404);
     expect((res.body as ErrorResponse).error).toBeDefined();
@@ -94,7 +94,7 @@ test("/game/rejoin-lobby returns 403 if player isnt in game or host", async () =
     const otherGameAgent = SuperTest.agent(app);
     await otherGameAgent.post("/game/create").send();
 
-    const res2 = await otherGameAgent.post(`/game/rejoin-lobby/${code}`).send();
+    const res2 = await otherGameAgent.get(`/game/rejoin-lobby/${code}`).send();
 
     expect(res2.status).toBe(403);
     expect((res2.body as ErrorResponse).error).toBeDefined();
