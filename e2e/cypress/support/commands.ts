@@ -62,3 +62,8 @@ Cypress.Commands.add("adminLogin", () => {
     cy.get("input#password").type(password);
     cy.get("button").contains("Login").click();
 });
+
+Cypress.Commands.add("startGame", () => {
+    cy.contains("Start Game").click();
+    cy.url().should("include", "/game/");
+});
