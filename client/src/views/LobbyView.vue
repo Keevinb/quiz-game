@@ -102,6 +102,7 @@ async function handleNameSubmit(name: string) {
                         : 'text-gray-400 hover:text-gray-200 cursor-pointer'
                 "
                 @click="!isHostPlayer && (showNameDialog = true)"
+                :title="isHostPlayer ? 'Player mode' : 'Switch to player mode'"
             ></i>
             <i
                 class="pi pi-desktop text-xl!"
@@ -111,6 +112,7 @@ async function handleNameSubmit(name: string) {
                         : 'text-sky-400'
                 "
                 @click="isHostPlayer && switchToPresenter()"
+                :title="isHostPlayer ? 'Switch to presenter mode' : 'Presenter mode'"
             ></i>
         </div>
 

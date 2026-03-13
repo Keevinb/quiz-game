@@ -36,7 +36,7 @@ function decTime() {
 <template>
     <div class="flex justify-center items-center gap-10 max-w-md touch-manipulation select-none">
         <div class="flex flex-col items-center">
-            <i class="pi pi-question-circle text-xl! text-violet-400"></i>
+            <i class="pi pi-question-circle text-xl! text-violet-400" title="Number question rounds"></i>
             <div class="flex items-center gap-2">
                 <i
                     v-if="isHost"
@@ -61,7 +61,7 @@ function decTime() {
         </div>
 
         <div class="flex flex-col items-center">
-            <i class="pi pi-stopwatch text-xl! text-amber-400"></i>
+            <i class="pi pi-stopwatch text-xl! text-amber-400" title="Time per question"></i>
             <div class="flex items-center gap-2">
                 <i
                     v-if="isHost"
