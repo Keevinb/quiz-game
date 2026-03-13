@@ -6,167 +6,49 @@
 npm install
 ```
 
+### Environment
+
+Create a `.env` file in server/ directory:
+
+```
+SESSION_SECRET="supersecret"
+CLIENT_URL="http://localhost:5173"
+DATABASE_URL="postgres://quiz-user:quiz-password@localhost:5432"
+PORT="8080"
+ADMIN_USERNAME="admin"
+ADMIN_PASSWORD="password"
+```
+
+\*Note: this is used for local development only.
+
+### Database
+
+Start a PostgreSQL container:
+
+```bash
+docker run -d --name quiz-db -p 5432:5432 -e POSTGRES_USER=quiz-user -e POSTGRES_PASSWORD=quiz-password postgres:18
+```
+
+Seed the database:
+
+```bash
+npm run seed
+```
+
 ### Scripts
 
 ```bash
 npm run dev         # start with hot reload
-npm run build
-npm run test
+npm run build       # type-check and build
+npm run test        # run tests
 npm run lint        # check for lint errors
-npm run lint:fix    # fix lint errors
-npm run format      # format code
+npm run seed        # seed the database
 ```
 
 ### Before committing
 
 ```bash
-npm run lint:fix    # fix remaining lint errors
+npm run lint        # fix lint errors
 npm run build       # fix build errors
-```
-
-### Editor
-
-Recommend VS Code with extensions in ../.vscode/extensions
-
-# Server architecture
-
-## Game
-
-### Overview
-
-```mermaid
-classDiagram
-    class GameRouter {
-        <<router>>
-        HTTP endpoints
-    }
-
-    class LobbyService {
-        Lobby phase
-    }
-
-    class GameService {
-        Playing phase
-    }
-
-    class GameManager {
-        Game storage
-    }
-
-    class Game {
-        <<interface>>
-        Game state
-    }
-
-    GameRouter --> LobbyService
-    GameRouter --> GameService
-
-    LobbyService --> GameManager
-    GameService --> GameManager
-
-    GameManager --> Game : stores
-```
-
-### Game Mode Strategy pattern
-
-```mermaid
-classDiagram
-    class GameService {
-        Uses modes
-    }
-
-    class GameModeProvider {
-        Selects mode
-    }
-
-    class GameModeStrategy {
-        <<interface>>
-    }
-
-    class QuizGameMode {
-        Quiz logic
-    }
-
-    class Game {
-        <<interface>>
-    }
-
-    class QuizModeState {
-        <<interface>>
-    }
-
-    GameService --> GameModeProvider
-    GameModeProvider --> QuizGameMode
-
-    QuizGameMode ..|> GameModeStrategy
-
-    QuizGameMode --> Game : operates on
-
-    Game --> QuizModeState
-```
-
-### Broadcasting
-
-```mermaid
-classDiagram
-    class LobbyService {
-        player-joined
-        player-left
-        settings-updated
-    }
-
-    class QuizGameMode {
-        game-started
-        game-finished
-        round-started
-        round-ended
-        player-answered
-    }
-
-    class Broadcaster {
-        <<interface>>
-    }
-
-    class SocketIOManager {
-        Socket.IO implementation
-        Sends WebSocket events
-    }
-
-    %% uses
-    LobbyService --> Broadcaster
-    QuizGameMode --> Broadcaster
-
-    %% implements
-    Broadcaster <|.. SocketIOManager : implements
-```
-
-## Error handling
-
-```mermaid
-flowchart TD
-    Client[Client Request]
-
-    Client --> Router[Router + asyncHandler]
-
-    Router --> Service[Service]
-
-    Service --> Validate{Valid?}
-
-    Validate -->|No| HttpErr[throw HttpError]
-    Validate -->|Yes| Logic[Execute]
-
-    Logic -->|Error| OtherErr[Unexpected error]
-    Logic -->|OK| Success[Response]
-
-    HttpErr --> ErrorHandler[ErrorHandler Middleware]
-    OtherErr --> ErrorHandler
-
-    ErrorHandler --> Check{HttpError?}
-
-    Check -->|Yes| Known[statusCode + message]
-    Check -->|No| Unknown[500]
-
-    Success --> Response[Client Response]
-    Known --> Response
-    Unknown --> Response
+npm run test        # ensure you didn't break tests
 ```

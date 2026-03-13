@@ -1,54 +1,42 @@
-# client
+## Client
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 frontend with PrimeVue components and Tailwind CSS.
 
-## Recommended IDE Setup
+### Setup
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### Environment
 
-```sh
-npm run dev
+Create a `.env` file in the client/ directory containing:
+
+```
+VITE_SERVER_URL="http://localhost:8080/"
 ```
 
-### Type-Check, Compile and Minify for Production
+For production create a `.env.production` in client/ directory:
 
-```sh
-npm run build
+```
+VITE_SERVER_URL=""
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+The production URL is empty because the frontend is served from the backend server.
 
-```sh
-npm run test:unit
+### Scripts
+
+```bash
+npm run dev     # start with hot reload
+npm run build   # type-check and build
+npm run test    # run unit tests
+npm run lint    # fix lint errors
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Before committing
 
-```sh
-npm run lint
+```bash
+npm run lint    # fix lint errors
+npm run build   # fix build errors
+npm run test    # ensure you didn't break tests
 ```
