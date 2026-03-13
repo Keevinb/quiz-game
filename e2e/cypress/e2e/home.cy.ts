@@ -5,7 +5,7 @@ describe("HomeView", () => {
     });
 
     it("should join game when clicking Join Game button and filling in valid name and code", () => {
-        cy.request("POST", "http://dat076.cse.chalmers.se:5025/game/create").then((res) => {
+        cy.request("POST", `${Cypress.env("API_URL")}/game/create`).then((res) => {
             const code = res.body.code;
 
             cy.visit("/");

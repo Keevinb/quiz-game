@@ -1,18 +1,21 @@
 {
-  "name": "e2e",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {
-    "@types/node": "^25.4.0",
-    "cypress": "^15.11.0",
-    "typescript": "^5.9.3"
-  }
+    "name": "e2e",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "cypress run",
+        "test:live": "CYPRESS_ENV=live cypress run",
+        "open": "cypress open",
+        "open:live": "CYPRESS_ENV=live cypress open"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "devDependencies": {
+        "@types/node": "^25.4.0",
+        "cypress": "^15.11.0",
+        "typescript": "^5.9.3"
+    }
 }

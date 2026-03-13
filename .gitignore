@@ -149,6 +149,8 @@ vite.config.ts.timestamp-*
 /cypress/videos/
 /cypress/screenshots/
 cypress.env.json
+screenshots
+cypress.env.live.json
 
 # Vitest
 __screenshots__/
@@ -159,6 +161,3 @@ __screenshots__/
 .DS_Store
 dist-ssr
 *.local
-
-# Cypress
-screenshots
