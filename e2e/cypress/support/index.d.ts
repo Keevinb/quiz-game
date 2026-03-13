@@ -6,5 +6,8 @@ declare namespace Cypress {
         setupHostPresenter(): Chainable<void>;
         configureSettings(): Chainable<void>;
         startGame(): Chainable<void>;
+        submitAnswer(): Chainable<void>;
+        nextRound(): Chainable<void>;
+        playAllRounds(rounds: number): Chainable<void>;
     }
 }

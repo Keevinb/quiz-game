@@ -67,3 +67,19 @@ Cypress.Commands.add("startGame", () => {
     cy.contains("Start Game").click();
     cy.url().should("include", "/game/");
 });
+
+Cypress.Commands.add("submitAnswer", () => {
+    cy.contains("Lock in answer").should("be.visible").click();
+    cy.contains("Next Round").should("be.visible");
+});
+
+Cypress.Commands.add("nextRound", () => {
+    cy.contains("Next Round").should("be.visible").click();
+});
+
+Cypress.Commands.add("playAllRounds", (rounds: number) => {
+    for (let i = 0; i < rounds; i++) {
+        cy.submitAnswer();
+        cy.nextRound();
+    }
+});
