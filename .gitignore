@@ -159,3 +159,6 @@ __screenshots__/
 .DS_Store
 dist-ssr
 *.local
+
+# Cypress
+screenshots

@@ -12,7 +12,7 @@ describe("HomeView", () => {
             cy.contains("Join Game").click();
 
             cy.get("input#playername").type("Kevin");
-            cy.get("input#code").type(`${code}`);
+            cy.get("input#code").clear().type(`${code}`);
 
             cy.get(".p-dialog-footer").contains("Join").click();
             cy.contains("span", "Kevin").should("be.visible");
@@ -25,7 +25,7 @@ describe("HomeView", () => {
         cy.contains("Join Game").click();
 
         cy.get("input#playername").type("Kevin");
-        cy.get("input#code").type("2345");
+        cy.get("input#code").clear().type("2345");
 
         cy.get(".p-dialog-footer").contains("Join").click();
 
