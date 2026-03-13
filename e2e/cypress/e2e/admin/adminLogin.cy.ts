@@ -8,5 +8,15 @@ describe("Login as admin", () => {
         cy.get("input#username").type(username);
         cy.get("input#password").type(password);
         cy.get("button").contains("Login").click();
+        cy.url().should("include", "/admin");
+    });
+    it("should not write the correct credentials and fail to login", () => {
+        cy.visit("/login");
+        cy.get("input#username").type("Kevin");
+        cy.get("input#password").type("1234");
+        cy.get("button").contains("Login").click();
+        cy.get(".p-toast").should("be.visible");
+        cy.get(".p-toast").should("contain", "Error");
+        cy.url().should("include", "/login");
     });
 });

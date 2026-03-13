@@ -94,12 +94,12 @@ function addNewQuestion() {
                     v-model="form.text"
                     required
                     rows="4"
-                    id="text"
+                    id="question"
                     class="w-full"
                     autocomplete="off"
                     :invalid="questionsInvalid"
                 />
-                <label for="text" class="font-semibold w-24">Question</label>
+                <label for="question" class="font-semibold w-24">Question</label>
                 <Message v-if="questionsInvalid" severity="error" variant="simple" size="small"
                     >Question length must be longer than 4 characters</Message
                 >
