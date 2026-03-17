@@ -116,7 +116,7 @@ async function onSubmit(answer: number) {
             <div class="flex-2 flex flex-col w-full items-center">
                 <h2 class="text-lg font-bold text-center text-gray-200">Waiting for</h2>
 
-                <div class="flex flex-wrap gap-2 justify-center mt-3">
+                <div class="flex flex-wrap gap-2 justify-center mt-3 max-w-4xl">
                     <div
                         v-for="player in playersNotAnswered"
                         :key="player.id"
