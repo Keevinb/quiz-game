@@ -52,13 +52,16 @@ const visibleCount = ref(0);
 
 onMounted(() => {
     const total = playerAnswers.value.length;
+    let delay = 300;
+
     for (let i = 0; i < total; i++) {
-        setTimeout(
-            () => {
-                visibleCount.value = i + 1;
-            },
-            300 + i * Math.max(300 - i * 20, 50),
-        );
+        const currentDelay = delay;
+
+        setTimeout(() => {
+            visibleCount.value = i + 1;
+        }, currentDelay);
+
+        delay += Math.max(300 - i * 20, 50);
     }
 });
 </script>
