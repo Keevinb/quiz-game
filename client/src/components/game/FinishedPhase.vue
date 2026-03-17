@@ -31,33 +31,32 @@ onMounted(() => {
     const bottomPlayers = players.slice(3);
     const bottomCount = bottomPlayers.length;
 
+    let delay = 200;
     for (let i = 0; i < bottomCount; i++) {
-        setTimeout(
-            () => {
-                visibleCount.value = i + 1;
-            },
-            i * Math.max(200 - i * 20, 50),
-        );
-    }
+        const currentDelay = delay;
 
-    const lastReavealTime =
-        bottomCount > 0 ? (bottomCount - 1) * Math.max(200 - (bottomCount - 1) * 20, 50) : 0;
+        setTimeout(() => {
+            visibleCount.value = i + 1;
+        }, currentDelay);
+
+        delay += Math.max(200 - i * 2, 50);
+    }
 
     setTimeout(() => {
         podiumCount.value = 1;
-    }, lastReavealTime + 600);
+    }, delay + 600);
 
     setTimeout(() => {
         podiumCount.value = 2;
-    }, lastReavealTime + 900);
+    }, delay + 900);
 
     setTimeout(() => {
         podiumCount.value = 3;
-    }, lastReavealTime + 1200);
+    }, delay + 1200);
 
     setTimeout(() => {
         showButton.value = true;
-    }, lastReavealTime + 1800);
+    }, delay + 1800);
 });
 
 function isVisible(index: number) {
